@@ -13,15 +13,15 @@ import org.sadiframework.utils.RdfUtils;
 import org.sadiframework.service.ontology.ServiceOntologyException;
 import org.sadiframework.service.ontology.ServiceOntologyHelper;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.rdf.model.Statement;
-import com.hp.hpl.jena.shared.PropertyNotFoundException;
-import com.hp.hpl.jena.vocabulary.RDF;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.shared.PropertyNotFoundException;
+import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.RDFS;
 
 /**
  * @author Luke McCarthy
@@ -43,7 +43,7 @@ public abstract class AbstractServiceOntologyHelper implements ServiceOntologyHe
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.service.ontology.ServiceOntologyHelper#getServiceBean(com.hp.hpl.jena.rdf.model.Resource)
+	 * @see org.sadiframework.service.ontology.ServiceOntologyHelper#getServiceBean(org.apache.jena.rdf.model.Resource)
 	 */
 	@Override
 	public ServiceDescription getServiceDescription(Resource serviceRoot) throws ServiceOntologyException
@@ -52,7 +52,7 @@ public abstract class AbstractServiceOntologyHelper implements ServiceOntologyHe
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.sadiframework.service.ontology.ServiceOntologyHelper#copyServiceDescription(com.hp.hpl.jena.rdf.model.Resource, org.sadiframework.beans.ServiceBean)
+	 * @see org.sadiframework.service.ontology.ServiceOntologyHelper#copyServiceDescription(org.apache.jena.rdf.model.Resource, org.sadiframework.beans.ServiceBean)
 	 */
 	@Override
 	public ServiceBean copyServiceDescription(Resource serviceRoot, ServiceBean serviceBean) throws ServiceOntologyException
@@ -143,7 +143,7 @@ public abstract class AbstractServiceOntologyHelper implements ServiceOntologyHe
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.service.ontology.ServiceOntologyHelper#getServiceNode(com.hp.hpl.jena.rdf.model.Model, org.sadiframework.ServiceDescription)
+	 * @see org.sadiframework.service.ontology.ServiceOntologyHelper#getServiceNode(org.apache.jena.rdf.model.Model, org.sadiframework.ServiceDescription)
 	 */
 	@Override
 	public Resource createServiceNode(ServiceDescription service, Model model)

@@ -7,15 +7,15 @@ import org.sadiframework.decompose.RestrictionAdapter;
 import org.sadiframework.decompose.VisitingDecomposer;
 
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntProperty;
-import com.hp.hpl.jena.ontology.OntResource;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.Statement;
-import com.hp.hpl.jena.vocabulary.OWL;
-import com.hp.hpl.jena.vocabulary.RDF;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntProperty;
+import org.apache.jena.ontology.OntResource;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.vocabulary.OWL;
+import org.apache.jena.vocabulary.RDF;
 
 public class DummyInstanceCreator extends RestrictionAdapter implements ClassVisitor
 {
@@ -39,7 +39,7 @@ public class DummyInstanceCreator extends RestrictionAdapter implements ClassVis
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.ClassVisitor#ignore(com.hp.hpl.jena.ontology.OntClass)
+	 * @see org.sadiframework.decompose.ClassVisitor#ignore(org.apache.jena.ontology.OntClass)
 	 */
 	@Override
 	public boolean ignore(OntClass c)
@@ -51,7 +51,7 @@ public class DummyInstanceCreator extends RestrictionAdapter implements ClassVis
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.ClassVisitor#visitPreDecompose(com.hp.hpl.jena.ontology.OntClass)
+	 * @see org.sadiframework.decompose.ClassVisitor#visitPreDecompose(org.apache.jena.ontology.OntClass)
 	 */
 	@Override
 	public void visitPreDecompose(OntClass c)
@@ -61,14 +61,14 @@ public class DummyInstanceCreator extends RestrictionAdapter implements ClassVis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.ClassVisitor#visitPostDecompose(com.hp.hpl.jena.ontology.OntClass)
+	 * @see org.sadiframework.decompose.ClassVisitor#visitPostDecompose(org.apache.jena.ontology.OntClass)
 	 */
 	public void visitPostDecompose(OntClass c)
 	{
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.RestrictionAdapter#onProperty(com.hp.hpl.jena.ontology.OntProperty)
+	 * @see org.sadiframework.decompose.RestrictionAdapter#onProperty(org.apache.jena.ontology.OntProperty)
 	 */
 	@Override
 	public void onProperty(OntProperty onProperty)
@@ -82,7 +82,7 @@ public class DummyInstanceCreator extends RestrictionAdapter implements ClassVis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.RestrictionAdapter#minCardinality(com.hp.hpl.jena.ontology.OntProperty, int)
+	 * @see org.sadiframework.decompose.RestrictionAdapter#minCardinality(org.apache.jena.ontology.OntProperty, int)
 	 */
 	@Override
 	public void minCardinality(OntProperty onProperty, int minCardinality)
@@ -91,7 +91,7 @@ public class DummyInstanceCreator extends RestrictionAdapter implements ClassVis
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.RestrictionAdapter#cardinality(com.hp.hpl.jena.ontology.OntProperty, int)
+	 * @see org.sadiframework.decompose.RestrictionAdapter#cardinality(org.apache.jena.ontology.OntProperty, int)
 	 */
 	@Override
 	public void cardinality(OntProperty onProperty, int cardinality)
@@ -101,7 +101,7 @@ public class DummyInstanceCreator extends RestrictionAdapter implements ClassVis
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.RestrictionAdapter#hasValue(com.hp.hpl.jena.ontology.OntProperty, com.hp.hpl.jena.rdf.model.RDFNode)
+	 * @see org.sadiframework.decompose.RestrictionAdapter#hasValue(org.apache.jena.ontology.OntProperty, org.apache.jena.rdf.model.RDFNode)
 	 */
 	@Override
 	public void hasValue(OntProperty onProperty, RDFNode hasValue)
@@ -113,7 +113,7 @@ public class DummyInstanceCreator extends RestrictionAdapter implements ClassVis
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.RestrictionAdapter#valuesFrom(com.hp.hpl.jena.ontology.OntProperty, com.hp.hpl.jena.ontology.OntResource)
+	 * @see org.sadiframework.decompose.RestrictionAdapter#valuesFrom(org.apache.jena.ontology.OntProperty, org.apache.jena.ontology.OntResource)
 	 */
 	public void valuesFrom(OntProperty onProperty, OntResource valuesFrom)
 	{

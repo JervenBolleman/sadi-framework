@@ -7,7 +7,7 @@ import java.util.Set;
 import org.sadiframework.utils.graph.SearchNode;
 
 
-import com.hp.hpl.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntClass;
 
 public class SuperClassSearchNode extends SearchNode<OntClass>
 {

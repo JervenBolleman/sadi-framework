@@ -3,17 +3,18 @@ package org.sadiframework.restrictiontree;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.beans.RestrictionBean;
 import org.sadiframework.utils.LabelUtils;
 import org.sadiframework.utils.OwlUtils;
 
 import ca.elmonline.util.swing.lazytree.LazyLoadingTreeNode;
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntProperty;
-import com.hp.hpl.jena.ontology.OntResource;
-import com.hp.hpl.jena.ontology.Restriction;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntProperty;
+import org.apache.jena.ontology.OntResource;
+import org.apache.jena.ontology.Restriction;
 
 /**
  * 
@@ -21,7 +22,7 @@ import com.hp.hpl.jena.ontology.Restriction;
  */
 public class RestrictionTreeNode extends LazyLoadingTreeNode<RestrictionTreeNode>
 {
-	private static final Logger log = Logger.getLogger(RestrictionTreeNode.class);
+	private static final Logger log = LoggerFactory.getLogger(RestrictionTreeNode.class);
 	
 	OntProperty onProperty;
 	OntResource valuesFrom;

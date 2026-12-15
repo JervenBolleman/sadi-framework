@@ -25,7 +25,7 @@ import javax.swing.tree.TreeCellEditor;
 import javax.swing.tree.TreeCellRenderer;
 import javax.swing.tree.TreePath;
 
-import org.apache.commons.lang.ObjectUtils;
+import org.apache.commons.lang3.ObjectUtils;
 import org.sadiframework.SADIException;
 import org.sadiframework.rdfpath.RDFPath;
 import org.sadiframework.rdfpath.RDFPathElement;
@@ -33,10 +33,10 @@ import org.sadiframework.utils.OnymizeUtils;
 import org.sadiframework.utils.OwlUtils;
 
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.OntModelSpec;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.OntModelSpec;
+import org.apache.jena.rdf.model.ModelFactory;
 
 /**
  * 

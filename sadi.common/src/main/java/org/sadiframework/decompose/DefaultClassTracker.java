@@ -3,7 +3,7 @@ package org.sadiframework.decompose;
 import java.util.HashSet;
 import java.util.Set;
 
-import com.hp.hpl.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntClass;
 
 /**
  * @author Luke McCarthy
@@ -25,7 +25,7 @@ public class DefaultClassTracker implements ClassTracker
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.ClassTracker#seen(com.hp.hpl.jena.ontology.OntClass)
+	 * @see org.sadiframework.decompose.ClassTracker#seen(org.apache.jena.ontology.OntClass)
 	 */
 	@Override
 	public boolean seen(OntClass c)

@@ -8,12 +8,14 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.apache.commons.configuration.BaseConfiguration;
-import org.apache.commons.configuration.CompositeConfiguration;
-import org.apache.commons.configuration.Configuration;
-import org.apache.commons.configuration.ConfigurationException;
-import org.apache.commons.configuration.PropertiesConfiguration;
-import org.apache.log4j.Logger;
+import org.apache.commons.configuration2.BaseConfiguration;
+import org.apache.commons.configuration2.CompositeConfiguration;
+import org.apache.commons.configuration2.Configuration;
+import org.apache.commons.configuration2.PropertiesConfiguration;
+import org.apache.commons.configuration2.builder.fluent.Configurations;
+import org.apache.commons.configuration2.ex.ConfigurationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import ca.elmonline.util.IterableIterator;
 
@@ -30,7 +32,7 @@ public class Config extends CompositeConfiguration
 	protected static final String DEFAULT_PROPERTIES_FILENAME = "sadi.common.properties";
 	protected static final String LOCAL_PROPERTIES_FILENAME = "sadi.properties";
 	
-	private static final Logger log = Logger.getLogger(Config.class);
+	private static final Logger log = LoggerFactory.getLogger(Config.class);
 	private static final Class<?>[] CONSTRUCTOR_SIGNATURE = new Class<?>[]{ Configuration.class };
 	private static final Config theInstance = new Config(DEFAULT_PROPERTIES_FILENAME, LOCAL_PROPERTIES_FILENAME);
 	
@@ -68,18 +70,19 @@ public class Config extends CompositeConfiguration
 		super();
 		
 		Configuration baseConfig = getBaseConfiguration();
-		
+		Configurations configs = new Configurations();
+
 		Configuration defaultConfig;
 		try {
-			defaultConfig = new PropertiesConfiguration(defaultPropertiesFile);
+			defaultConfig = configs.properties(defaultPropertiesFile);
 		} catch (ConfigurationException e) {
 			log.error(e.getMessage()); // looks like "Cannot locate configuration source %s"
 			defaultConfig = new PropertiesConfiguration();
 		}
-		
+
 		Configuration localConfig;
 		try {
-			localConfig = new PropertiesConfiguration(localPropertiesFile);
+			localConfig = configs.properties(localPropertiesFile);
 		} catch (ConfigurationException e) {
 			log.debug(String.format("no user-space configuration source %s", localPropertiesFile));
 			localConfig = new PropertiesConfiguration();
@@ -95,8 +98,8 @@ public class Config extends CompositeConfiguration
 		/* process environment variables in the configuration.
 		 */
 		Pattern regex = Pattern.compile("\\$\\{env:([^}]+)\\}");
-		for (Object key: new IterableIterator<Object>(this.getKeys())) {
-			Object o = this.getProperty((String)key);
+		for (String key: new IterableIterator<String>(this.getKeys())) {
+			Object o = this.getProperty(key);
 			if (o instanceof String) {
 				String value = (String)o;
 				Matcher matcher = regex.matcher(value);
@@ -107,7 +110,7 @@ public class Config extends CompositeConfiguration
 							.concat(value.substring(matcher.end()));
 					matcher = regex.matcher(value);
 				}
-				this.setProperty((String)key, value);
+				this.setProperty(key, value);
 			}
 		}
 	}

@@ -11,8 +11,9 @@ import java.util.Set;
 import javax.swing.tree.TreePath;
 
 import org.apache.commons.beanutils.BeanUtils;
-import org.apache.commons.lang.builder.HashCodeBuilder;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.beans.RestrictionBean;
 import org.sadiframework.rdfpath.RDFPath;
 import org.sadiframework.rdfpath.RDFPathElement;
@@ -25,7 +26,7 @@ import org.sadiframework.utils.JsonUtils;
  */
 public class RestrictionTreeUtils
 {
-	private static final Logger log = Logger.getLogger(RestrictionTreeUtils.class);
+	private static final Logger log = LoggerFactory.getLogger(RestrictionTreeUtils.class);
 	
 	public static RDFPath convertTreePathToRDFPath(TreePath treePath)
 	{

@@ -1,39 +1,40 @@
 package org.sadiframework.owl2sparql;
 
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-import org.apache.log4j.Logger;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.utils.OwlUtils;
 import org.sadiframework.utils.RdfUtils;
 
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.query.QueryExecution;
-import com.hp.hpl.jena.query.QueryExecutionFactory;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.vocabulary.RDF;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.query.QueryExecution;
+import org.apache.jena.query.QueryExecutionFactory;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.vocabulary.RDF;
 
 public class QueryGeneratingDecomposerTest
 {
-	private static final Logger log = Logger.getLogger(QueryGeneratingDecomposerTest.class);
+	private static final Logger log = LoggerFactory.getLogger(QueryGeneratingDecomposerTest.class);
 	private static final String NS = "http://sadiframework.org/ontologies/dummy#";
 	private static Model model;
 	private static OntModel ontModel;
 	
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 		model = ModelFactory.createDefaultModel();
@@ -44,7 +45,7 @@ public class QueryGeneratingDecomposerTest
 		ontModel.rebind(); // might not be necessary...
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
 		model.close();
@@ -53,12 +54,12 @@ public class QueryGeneratingDecomposerTest
 		ontModel = null;
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception
 	{
 	}
@@ -100,8 +101,8 @@ public class QueryGeneratingDecomposerTest
 			instances.add(model.getResource(NS + resourceName));
 		}
 		for (Resource r: instances) {
-			assertTrue(String.format("missing instance %s of class %s", r, c), 
-					r.inModel(results).hasProperty(RDF.type, c));	
+			assertTrue(r.inModel(results).hasProperty(RDF.type, c),
+					String.format("missing instance %s of class %s", r, c));
 		}
 		for (Iterator<Resource> i = results.listSubjectsWithProperty(RDF.type, c); i.hasNext(); ) {
 			Resource r = i.next();

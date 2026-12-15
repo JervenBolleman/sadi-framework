@@ -7,12 +7,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.log4j.Logger;
-import org.codehaus.jackson.JsonGenerationException;
-import org.codehaus.jackson.JsonParseException;
-import org.codehaus.jackson.map.JsonMappingException;
-import org.codehaus.jackson.map.ObjectMapper;
-import org.sadiframework.utils.JsonUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import com.fasterxml.jackson.core.JsonGenerationException;
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 
 /**
@@ -24,7 +24,7 @@ import org.sadiframework.utils.JsonUtils;
  */
 public class JsonUtils
 {
-	private static final Logger log = Logger.getLogger(JsonUtils.class);
+	private static final Logger log = LoggerFactory.getLogger(JsonUtils.class);
 	
 	private static ObjectMapper mapper = new ObjectMapper();
 	

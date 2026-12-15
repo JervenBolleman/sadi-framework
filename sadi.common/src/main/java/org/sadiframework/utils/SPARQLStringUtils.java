@@ -11,21 +11,20 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.print.URIException;
-
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.utils.RdfUtils;
-import org.sadiframework.utils.SPARQLStringUtils;
 
 
-import com.hp.hpl.jena.datatypes.xsd.XSDDatatype;
-import com.hp.hpl.jena.graph.Node;
-import com.hp.hpl.jena.graph.Triple;
-import com.hp.hpl.jena.query.Query;
-import com.hp.hpl.jena.sparql.syntax.ElementTriplesBlock;
-import com.hp.hpl.jena.sparql.syntax.TemplateGroup;
-import com.hp.hpl.jena.util.URIref;
+import org.apache.jena.datatypes.xsd.XSDDatatype;
+import org.apache.jena.graph.Node;
+import org.apache.jena.graph.Triple;
+import org.apache.jena.query.Query;
+import org.apache.jena.sparql.core.BasicPattern;
+import org.apache.jena.sparql.syntax.ElementTriplesBlock;
+import org.apache.jena.sparql.syntax.Template;
+import org.apache.jena.util.URIref;
 
 /*********************************************************
  * Various routines for building SPARQL query strings
@@ -40,7 +39,7 @@ import com.hp.hpl.jena.util.URIref;
 
 public class SPARQLStringUtils
 {	
-	public final static Logger log = Logger.getLogger(SPARQLStringUtils.class);
+	public final static Logger log = LoggerFactory.getLogger(SPARQLStringUtils.class);
 
 	static Pattern CONVERSION_SPECIFIERS = Pattern.compile("%[usv]%");
 	
@@ -296,11 +295,11 @@ public class SPARQLStringUtils
 		Query constructQuery = new Query();
 		constructQuery.setQueryConstructType();
 		
-		TemplateGroup constructTemplate = new TemplateGroup();
-		for(Triple triple : constructClause) { 
-			constructTemplate.addTriple(triple);
+		BasicPattern constructPattern = new BasicPattern();
+		for(Triple triple : constructClause) {
+			constructPattern.add(triple);
 		}
-		constructQuery.setConstructTemplate(constructTemplate);
+		constructQuery.setConstructTemplate(new Template(constructPattern));
 
 		ElementTriplesBlock queryPattern = new ElementTriplesBlock();
 		for(Triple triple : whereClause) {

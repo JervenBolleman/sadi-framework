@@ -1,23 +1,23 @@
 package org.sadiframework.utils;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.SADIException;
 import org.sadiframework.utils.LSRNUtils;
 
 
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.OntModelSpec;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.vocabulary.RDF;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.OntModelSpec;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.vocabulary.RDF;
 
 /**
  * @author Luke McCarthy
@@ -29,7 +29,7 @@ public class LSRNUtilsTest
 	/**
 	 * @throws java.lang.Exception
 	 */
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 		testModel = ModelFactory.createMemModelMaker().createFreshModel();
@@ -39,7 +39,7 @@ public class LSRNUtilsTest
 	/**
 	 * @throws java.lang.Exception
 	 */
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
 	}
@@ -47,7 +47,7 @@ public class LSRNUtilsTest
 	/**
 	 * @throws java.lang.Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 	}
@@ -55,13 +55,13 @@ public class LSRNUtilsTest
 	/**
 	 * @throws java.lang.Exception
 	 */
-	@After
+	@AfterEach
 	public void tearDown() throws Exception
 	{
 	}
 
 	/**
-	 * Test method for {@link org.sadiframework.utils.LSRNUtils#getInstance(com.hp.hpl.jena.ontology.OntClass, java.lang.String)}.
+	 * Test method for {@link org.sadiframework.utils.LSRNUtils#getInstance(org.apache.jena.ontology.OntClass, java.lang.String)}.
 	 */
 	@Test
 	public void testCreateInstance() throws SADIException
@@ -69,10 +69,10 @@ public class LSRNUtilsTest
 		OntModel model = ModelFactory.createOntologyModel(OntModelSpec.OWL_MEM);
 		Resource c = model.createResource("http://purl.oclc.org/SADI/LSRN/UniProt_Record");
 		Resource instance = LSRNUtils.createInstance(c, "P12345");
-		assertTrue(String.format("new instance has incorrect URI %s", instance.getURI()),
-				instance.getURI().equals("http://lsrn.org/UniProt:P12345"));
-		assertTrue("new instance does not have the correct type",
-				instance.hasProperty(RDF.type, c));
+		assertTrue(instance.getURI().equals("http://lsrn.org/UniProt:P12345"),
+				String.format("new instance has incorrect URI %s", instance.getURI()));
+		assertTrue(instance.hasProperty(RDF.type, c),
+				"new instance does not have the correct type");
 	}
 
 	@Test

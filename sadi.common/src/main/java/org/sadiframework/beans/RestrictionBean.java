@@ -2,16 +2,16 @@ package org.sadiframework.beans;
 
 import java.io.Serializable;
 
-import org.apache.commons.lang.builder.EqualsBuilder;
-import org.apache.commons.lang.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.sadiframework.utils.LabelUtils;
 import org.sadiframework.utils.OwlUtils;
 
-import com.hp.hpl.jena.ontology.ConversionException;
-import com.hp.hpl.jena.ontology.DataRange;
-import com.hp.hpl.jena.ontology.OntResource;
-import com.hp.hpl.jena.ontology.Restriction;
-import com.hp.hpl.jena.vocabulary.OWL;
+import org.apache.jena.ontology.ConversionException;
+import org.apache.jena.ontology.DataRange;
+import org.apache.jena.ontology.OntResource;
+import org.apache.jena.ontology.Restriction;
+import org.apache.jena.vocabulary.OWL;
 
 /**
  * A simple class describing a property restriction.

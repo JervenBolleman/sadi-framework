@@ -9,16 +9,17 @@ import javax.swing.event.TreeSelectionEvent;
 import javax.swing.event.TreeSelectionListener;
 import javax.swing.tree.TreePath;
 
-import org.apache.commons.lang.ObjectUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.ObjectUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.rdfpath.RDFPath;
 import org.sadiframework.utils.LabelUtils;
 import org.sadiframework.utils.OwlUtils;
 
 import ca.elmonline.util.swing.lazytree.LazyLoadingTreeModel;
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.Restriction;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.Restriction;
 
 /**
  * 
@@ -26,7 +27,7 @@ import com.hp.hpl.jena.ontology.Restriction;
  */
 public class RestrictionTreeModel extends LazyLoadingTreeModel<RestrictionTreeNode>
 {
-	private static final Logger log = Logger.getLogger(RestrictionTreeModel.class);
+	private static final Logger log = LoggerFactory.getLogger(RestrictionTreeModel.class);
 	
 	private EventListenerList eventListeners;
 	
@@ -165,7 +166,7 @@ public class RestrictionTreeModel extends LazyLoadingTreeModel<RestrictionTreeNo
 	 */
 	protected static class RestrictionTreeRootNode extends RestrictionTreeNode
 	{
-		private static final Logger log = Logger.getLogger(RestrictionTreeRootNode.class);
+		private static final Logger log = LoggerFactory.getLogger(RestrictionTreeRootNode.class);
 		
 		OntClass relativeTo;
 		

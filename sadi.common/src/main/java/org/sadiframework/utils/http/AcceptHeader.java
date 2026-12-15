@@ -4,11 +4,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class AcceptHeader
 {
-	private static final Logger log = Logger.getLogger(AcceptHeader.class);
+	private static final Logger log = LoggerFactory.getLogger(AcceptHeader.class);
 	
 	private List<ContentTypeQualityPair> contentTypes;
 

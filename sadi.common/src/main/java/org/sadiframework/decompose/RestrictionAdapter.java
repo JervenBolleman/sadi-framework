@@ -1,10 +1,10 @@
 package org.sadiframework.decompose;
 
-import com.hp.hpl.jena.ontology.OntProperty;
-import com.hp.hpl.jena.ontology.OntResource;
-import com.hp.hpl.jena.ontology.Restriction;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.ontology.OntProperty;
+import org.apache.jena.ontology.OntResource;
+import org.apache.jena.ontology.Restriction;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
 
 /**
  * @author Luke McCarthy
@@ -12,7 +12,7 @@ import com.hp.hpl.jena.rdf.model.Resource;
 public class RestrictionAdapter implements RestrictionVisitor
 {
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.RestrictionVisitor#visit(com.hp.hpl.jena.ontology.Restriction)
+	 * @see org.sadiframework.decompose.RestrictionVisitor#visit(org.apache.jena.ontology.Restriction)
 	 */
 	public void visit(Restriction restriction)
 	{

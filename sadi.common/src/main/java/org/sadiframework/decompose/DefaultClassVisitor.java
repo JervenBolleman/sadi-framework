@@ -1,7 +1,7 @@
 package org.sadiframework.decompose;
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.vocabulary.OWL;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.vocabulary.OWL;
 
 /**
  * @author Luke McCarthy
@@ -13,7 +13,7 @@ public class DefaultClassVisitor implements ClassVisitor
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.ClassVisitor#ignore(com.hp.hpl.jena.ontology.OntClass)
+	 * @see org.sadiframework.decompose.ClassVisitor#ignore(org.apache.jena.ontology.OntClass)
 	 */
 	@Override
 	public boolean ignore(OntClass c)
@@ -25,7 +25,7 @@ public class DefaultClassVisitor implements ClassVisitor
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.ClassVisitor#visitPreDecompose(com.hp.hpl.jena.ontology.OntClass)
+	 * @see org.sadiframework.decompose.ClassVisitor#visitPreDecompose(org.apache.jena.ontology.OntClass)
 	 */
 	@Override
 	public void visitPreDecompose(OntClass c)
@@ -33,7 +33,7 @@ public class DefaultClassVisitor implements ClassVisitor
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.ClassVisitor#visitPostDecompose(com.hp.hpl.jena.ontology.OntClass)
+	 * @see org.sadiframework.decompose.ClassVisitor#visitPostDecompose(org.apache.jena.ontology.OntClass)
 	 */
 	@Override
 	public void visitPostDecompose(OntClass c)

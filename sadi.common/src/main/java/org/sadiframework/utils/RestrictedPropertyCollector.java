@@ -3,17 +3,18 @@ package org.sadiframework.utils;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.decompose.RestrictionVisitor;
 
 
-import com.hp.hpl.jena.ontology.ConversionException;
-import com.hp.hpl.jena.ontology.OntProperty;
-import com.hp.hpl.jena.ontology.Restriction;
+import org.apache.jena.ontology.ConversionException;
+import org.apache.jena.ontology.OntProperty;
+import org.apache.jena.ontology.Restriction;
 
 public class RestrictedPropertyCollector implements RestrictionVisitor
 {
-	private static final Logger log = Logger.getLogger(RestrictedPropertyCollector.class);
+	private static final Logger log = LoggerFactory.getLogger(RestrictedPropertyCollector.class);
 	
 	private Set<OntProperty> properties;
 	
@@ -28,7 +29,7 @@ public class RestrictedPropertyCollector implements RestrictionVisitor
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.RestrictionVisitor#visit(com.hp.hpl.jena.ontology.Restriction)
+	 * @see org.sadiframework.decompose.RestrictionVisitor#visit(org.apache.jena.ontology.Restriction)
 	 */
 	public void visit(Restriction restriction)
 	{

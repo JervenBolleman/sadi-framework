@@ -1,6 +1,6 @@
 package org.sadiframework.decompose;
 
-import com.hp.hpl.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntClass;
 
 /**
  * @author Luke McCarthy

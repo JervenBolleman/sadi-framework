@@ -16,32 +16,35 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.UUID;
 
-import org.apache.commons.configuration.Configuration;
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.configuration2.Configuration;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.Config;
 
-import com.hp.hpl.jena.datatypes.RDFDatatype;
-import com.hp.hpl.jena.datatypes.TypeMapper;
-import com.hp.hpl.jena.graph.Node;
-import com.hp.hpl.jena.graph.Triple;
-import com.hp.hpl.jena.rdf.model.Literal;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.rdf.model.Statement;
-import com.hp.hpl.jena.rdf.model.StmtIterator;
-import com.hp.hpl.jena.util.iterator.ExtendedIterator;
-import com.hp.hpl.jena.util.iterator.MapFilter;
-import com.hp.hpl.jena.util.iterator.MapFilterIterator;
-import com.hp.hpl.jena.vocabulary.RDF;
+import org.apache.jena.datatypes.RDFDatatype;
+import org.apache.jena.datatypes.TypeMapper;
+import org.apache.jena.graph.Node;
+import org.apache.jena.graph.Triple;
+import org.apache.jena.rdf.model.AnonId;
+import org.apache.jena.rdf.model.Literal;
+import org.apache.jena.shared.PrefixMapping;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.rdf.model.StmtIterator;
+import org.apache.jena.util.iterator.ExtendedIterator;
+import org.apache.jena.util.iterator.MapFilter;
+import org.apache.jena.util.iterator.MapFilterIterator;
+import org.apache.jena.vocabulary.RDF;
 
 public class RdfUtils
 {
-	private static final Logger log = Logger.getLogger(RdfUtils.class);
+	private static final Logger log = LoggerFactory.getLogger(RdfUtils.class);
 	
 	/**
 	 * Convert a collection of Jena Triples to a Jena Model.
@@ -67,7 +70,7 @@ public class RdfUtils
 		StmtIterator i = model.listStatements();
 		while(i.hasNext()) {
 			Statement stmt = i.next();
-			Triple triple = new Triple(
+			Triple triple = Triple.create(
 					stmt.getSubject().asNode(),
 					stmt.getPredicate().asNode(),
 					stmt.getObject().asNode());
@@ -100,7 +103,7 @@ public class RdfUtils
 	public static Resource getResource(Model model, Node node)
 	{
 		if (node.isBlank())
-			return model.createResource(node.getBlankNodeId());
+			return model.createResource(AnonId.create(node.getBlankNodeLabel()));
 		else if (node.isURI())
 			return model.createResource(node.getURI());
 		else
@@ -318,7 +321,13 @@ public class RdfUtils
 			return ResourceFactory.createPlainLiteral(jenaToString);
 		
 		String value = jenaToString.substring(0, splitPoint);
+		if (value.startsWith("\"") && value.endsWith("\""))
+			value = value.substring(1, value.length() - 1);
 		String datatypeURI = jenaToString.substring(splitPoint+2);
+		// Literal.toString() quotes the lexical form and abbreviates well-known
+		// datatype URIs (e.g. "xsd:int") using the standard prefix mapping, so
+		// undo both of those here to get back to a parseable value/URI pair...
+		datatypeURI = PrefixMapping.Standard.expandPrefix(datatypeURI);
 		RDFDatatype datatype = TypeMapper.getInstance().getTypeByName(datatypeURI);
 		return ResourceFactory.createTypedLiteral(value, datatype);
 	}
@@ -520,7 +529,7 @@ public class RdfUtils
 	 * @param bnode the source BNode
 	 * @param uri the URI of the new Resource
 	 * @return
-	 * @deprecated use com.hp.hpl.jena.util.ResourceUtils.renameResource instead...
+	 * @deprecated use org.apache.jena.util.ResourceUtils.renameResource instead...
 	 */
 	public static Resource createNamedClone(Resource bnode, String uri)
 	{

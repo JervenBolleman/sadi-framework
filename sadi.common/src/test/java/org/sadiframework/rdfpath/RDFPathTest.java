@@ -1,9 +1,9 @@
 package org.sadiframework.rdfpath;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -11,13 +11,14 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.rdfpath.RDFPath;
 import org.sadiframework.rdfpath.RDFPath.PropertyValueIterator;
 import org.sadiframework.utils.LSRNUtils;
@@ -25,31 +26,31 @@ import org.sadiframework.utils.RdfUtils;
 import org.sadiframework.vocab.MyGrid;
 
 
-import com.hp.hpl.jena.datatypes.xsd.XSDDatatype;
-import com.hp.hpl.jena.rdf.model.Literal;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.sparql.vocabulary.FOAF;
-import com.hp.hpl.jena.vocabulary.RDF;
-import com.hp.hpl.jena.vocabulary.RDFS;
-import com.hp.hpl.jena.vocabulary.XSD;
+import org.apache.jena.datatypes.xsd.XSDDatatype;
+import org.apache.jena.rdf.model.Literal;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.sparql.vocabulary.FOAF;
+import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.RDFS;
+import org.apache.jena.vocabulary.XSD;
 
 /**
  * @author Luke McCarthy
  */
 public class RDFPathTest
 {
-	private static final Logger log = Logger.getLogger(RDFPathTest.class);
+	private static final Logger log = LoggerFactory.getLogger(RDFPathTest.class);
 	private static final String NS = "http://sadi.wilkinsonlab.ca/RDFPathTest.rdf#";
 	
 	/**
 	 * @throws java.lang.Exception
 	 */
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 	}
@@ -57,7 +58,7 @@ public class RDFPathTest
 	/**
 	 * @throws java.lang.Exception
 	 */
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
 	}
@@ -65,7 +66,7 @@ public class RDFPathTest
 	/**
 	 * @throws java.lang.Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 	}
@@ -73,7 +74,7 @@ public class RDFPathTest
 	/**
 	 * @throws java.lang.Exception
 	 */
-	@After
+	@AfterEach
 	public void tearDown() throws Exception
 	{
 	}
@@ -121,7 +122,7 @@ public class RDFPathTest
 	}
 	
 	/**
-	 * Test method for {@link org.sadiframework.rdfpath.RDFPath#collectNodesOfType(java.util.Iterator, com.hp.hpl.jena.rdf.model.Resource, java.util.Collection)}.
+	 * Test method for {@link org.sadiframework.rdfpath.RDFPath#collectNodesOfType(java.util.Iterator, org.apache.jena.rdf.model.Resource, java.util.Collection)}.
 	 */
 	@Test
 	public void testCollectNodesOfType()
@@ -131,7 +132,10 @@ public class RDFPathTest
 		Resource c2 = model.createResource(NS + "c2");
 		Resource c1instance = model.createResource(NS + "c1instance", c1);
 		Resource c2instance = model.createResource(NS + "c2instance", c2);
-		Literal plainLiteral = model.createLiteral("plain literal");
+		// under RDF 1.1 semantics a plain (untagged) string literal is indistinguishable
+		// from an xsd:string-typed one, so use a language-tagged literal (rdf:langString)
+		// here to get a literal whose datatype is genuinely not xsd:string...
+		Literal plainLiteral = model.createLiteral("plain literal", "en");
 		Literal typedLiteral = model.createTypedLiteral("typed literal");
 		Resource root = model.createResource(NS + "root");
 		Property p = model.createProperty(NS + "p");
@@ -249,9 +253,9 @@ public class RDFPathTest
 		Resource root = model.createResource();
 		Resource r1 = path.createResourceRootedAt(root, "http://example.com/testing");
 		Resource r2 = root.getPropertyResourceValue(RDF.value);
-		assertNotNull("no resource created", r2);
-		assertEquals("created resource is wrong", r1, r2);
-		assertFalse("created resource is typed", r2.hasProperty(RDF.type));
+		assertNotNull(r2, "no resource created");
+		assertEquals(r1, r2, "created resource is wrong");
+		assertFalse(r2.hasProperty(RDF.type), "created resource is typed");
 	}
 	
 	private static void assertCollectionContains(Collection<?> collection, Object item)

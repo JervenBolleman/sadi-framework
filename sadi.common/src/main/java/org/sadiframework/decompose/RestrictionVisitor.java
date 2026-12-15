@@ -1,6 +1,6 @@
 package org.sadiframework.decompose;
 
-import com.hp.hpl.jena.ontology.Restriction;
+import org.apache.jena.ontology.Restriction;
 
 /**
  * @author Luke McCarthy

@@ -1,25 +1,26 @@
 package org.sadiframework;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.apache.commons.configuration.Configuration;
-import org.apache.log4j.Logger;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.apache.commons.configuration2.Configuration;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.Config;
 
 public class ConfigTest
 {
-	private static Logger log = Logger.getLogger(ConfigTest.class);
+	private static Logger log = LoggerFactory.getLogger(ConfigTest.class);
 	
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception
 	{
 	}
@@ -28,12 +29,12 @@ public class ConfigTest
 	public void testGetConfiguration()
 	{
 		Configuration config = Config.getConfiguration();
-		assertTrue("Config missing global key", config.containsKey("sadi.defaultReasoner"));
-		assertTrue("Config missing local key", config.containsKey("sadi.localKey"));
-		assertEquals("Config did not expand property variable",
-				config.getString("sadi.defaultReasoner"), config.getString("sadi.localKey"));
-		assertEquals("Config did not expand environment variable",
-				System.getenv("HOME"), config.getString("sadi.home"));
+		assertTrue(config.containsKey("sadi.defaultReasoner"), "Config missing global key");
+		assertTrue(config.containsKey("sadi.localKey"), "Config missing local key");
+		assertEquals(config.getString("sadi.defaultReasoner"), config.getString("sadi.localKey"),
+				"Config did not expand property variable");
+		assertEquals(System.getenv("HOME"), config.getString("sadi.home"),
+				"Config did not expand environment variable");
 	}
 	
 	@Test

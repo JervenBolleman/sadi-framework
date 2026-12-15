@@ -1,25 +1,47 @@
 package org.sadiframework.utils;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
-import org.apache.log4j.Logger;
-import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.utils.OwlUtils;
 
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.OntModelSpec;
-import com.hp.hpl.jena.ontology.OntProperty;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
+import java.util.Set;
+
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.OntModelSpec;
+import org.apache.jena.ontology.OntProperty;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
 
 public class OwlUtilsIT
 {
-	private static final Logger log = Logger.getLogger(OwlUtilsIT.class);
-	
+	private static final Logger log = LoggerFactory.getLogger(OwlUtilsIT.class);
+
+	@SuppressWarnings("deprecation")
+	@Test
+	public void testListRestrictedPropertiesString() throws Exception
+	{
+		String NS = "http://sadiframework.org/ontologies/test.owl#";
+		Set<OntProperty> properties = OwlUtils.listRestrictedProperties(NS + "ClassWithRestriction");
+		assertTrue(propertyCollectionContains(properties, NS + "restrictedProperty"),
+				"class did not provide expected predicate");
+	}
+
+	private boolean propertyCollectionContains(Set<OntProperty> properties, String uri)
+	{
+		for (Property p: properties)
+			if (p.getURI().equals(uri))
+				return true;
+		return false;
+	}
+
 	@Test
 	public void testLoadMinimalOntologyForUri() throws Exception
 	{
@@ -28,11 +50,11 @@ public class OwlUtilsIT
 		String qURI = "http://sadiframework.org/ontologies/test/InversePropertyTest.owl#q";
 		OwlUtils.loadMinimalOntologyForUri(model, pURI);
 		OntProperty p = model.getOntProperty(pURI);
-		assertNotNull(String.format("minimal model missing property %s", p), p);
+		assertNotNull(p, String.format("minimal model missing property %s", p));
 		OntProperty q = model.getOntProperty(qURI);
-		assertNotNull(String.format("minimal model missing property %s", q), q);
-		assertTrue(String.format("%s is not an inverse of %s", p, q), p.isInverseOf(q));
-		assertTrue(String.format("%s is not an inverse of %s", q, p), q.isInverseOf(p));
+		assertNotNull(q, String.format("minimal model missing property %s", q));
+		assertTrue(p.isInverseOf(q), String.format("%s is not an inverse of %s", p, q));
+		assertTrue(q.isInverseOf(p), String.format("%s is not an inverse of %s", q, p));
 	}
 
 	@Test
@@ -56,17 +78,17 @@ public class OwlUtilsIT
 			OwlUtils.loadMinimalOntologyForUri(ontModel, rootUri);
 			
 			// stuff that the minimal model should have
-			assertTrue(String.format("minimal ontology is missing %s", classA), ontModel.containsResource(classA));
-			assertTrue(String.format("minimal ontology is missing %s", classB), ontModel.containsResource(classB));
-			assertTrue(String.format("minimal ontology is missing %s", classD), ontModel.containsResource(classD));
-			assertTrue(String.format("minimal ontology is missing %s", propA), ontModel.containsResource(propA));
-			assertTrue(String.format("minimal ontology is missing %s", propB), ontModel.containsResource(propB));
-			assertTrue(String.format("minimal ontology is missing %s", propC), ontModel.containsResource(propC));
-			assertTrue(String.format("minimal ontology is missing %s", propD), ontModel.containsResource(propD));
+			assertTrue(ontModel.containsResource(classA), String.format("minimal ontology is missing %s", classA));
+			assertTrue(ontModel.containsResource(classB), String.format("minimal ontology is missing %s", classB));
+			assertTrue(ontModel.containsResource(classD), String.format("minimal ontology is missing %s", classD));
+			assertTrue(ontModel.containsResource(propA), String.format("minimal ontology is missing %s", propA));
+			assertTrue(ontModel.containsResource(propB), String.format("minimal ontology is missing %s", propB));
+			assertTrue(ontModel.containsResource(propC), String.format("minimal ontology is missing %s", propC));
+			assertTrue(ontModel.containsResource(propD), String.format("minimal ontology is missing %s", propD));
 
 			// stuff that the minimal model shouldn't have
-			assertFalse(String.format("minimal ontology should not contain %s", classC), ontModel.containsResource(classC));
-			assertFalse(String.format("minimal ontology should not contain %s", propE), ontModel.containsResource(propE));
+			assertFalse(ontModel.containsResource(classC), String.format("minimal ontology should not contain %s", classC));
+			assertFalse(ontModel.containsResource(propE), String.format("minimal ontology should not contain %s", propE));
 			
 		} catch(Exception e) {
 			log.error("failed to load minimal ontology for %s", e);
@@ -83,6 +105,6 @@ public class OwlUtilsIT
 //		Resource instance = OwlUtils.createDummyInstance(clazz);
 //		System.out.println(RdfUtils.logStatements(instance.getModel()));
 //		model.addSubModel(instance.getModel());
-//		assertTrue(String.format("dummy is not an instance of %s", clazz), clazz.listInstances().toSet().contains(instance));
+//		assertTrue(clazz.listInstances().toSet().contains(instance), String.format("dummy is not an instance of %s", clazz));
 //	}
 }

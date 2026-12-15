@@ -3,28 +3,29 @@ package org.sadiframework.utils;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.decompose.ClassTracker;
 import org.sadiframework.decompose.ClassVisitor;
 import org.sadiframework.decompose.RestrictionAdapter;
 import org.sadiframework.decompose.VisitingDecomposer;
 import org.sadiframework.utils.LabelUtils;
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntProperty;
-import com.hp.hpl.jena.ontology.OntResource;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.Statement;
-import com.hp.hpl.jena.vocabulary.OWL;
-import com.hp.hpl.jena.vocabulary.RDF;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntProperty;
+import org.apache.jena.ontology.OntResource;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.vocabulary.OWL;
+import org.apache.jena.vocabulary.RDF;
 
 
 public class MinimalModelDecomposer extends VisitingDecomposer
 {
-	private static final Logger log = Logger.getLogger(MinimalModelDecomposer.class);
+	private static final Logger log = LoggerFactory.getLogger(MinimalModelDecomposer.class);
 	
 	private Model model;
 	private Resource subject;
@@ -82,7 +83,7 @@ public class MinimalModelDecomposer extends VisitingDecomposer
 		}
 
 		/* (non-Javadoc)
-		 * @see org.sadiframework.decompose.RestrictionAdapter#hasValue(com.hp.hpl.jena.ontology.OntProperty, com.hp.hpl.jena.rdf.model.RDFNode)
+		 * @see org.sadiframework.decompose.RestrictionAdapter#hasValue(org.apache.jena.ontology.OntProperty, org.apache.jena.rdf.model.RDFNode)
 		 */
 		public void hasValue(OntProperty onProperty, RDFNode hasValue)
 		{
@@ -92,7 +93,7 @@ public class MinimalModelDecomposer extends VisitingDecomposer
 		}
 
 		/* (non-Javadoc)
-		 * @see org.sadiframework.decompose.RestrictionAdapter#valuesFrom(com.hp.hpl.jena.ontology.OntProperty, com.hp.hpl.jena.ontology.OntResource)
+		 * @see org.sadiframework.decompose.RestrictionAdapter#valuesFrom(org.apache.jena.ontology.OntProperty, org.apache.jena.ontology.OntResource)
 		 */
 		public void valuesFrom(OntProperty onProperty, OntResource valuesFrom)
 		{
@@ -124,7 +125,7 @@ public class MinimalModelDecomposer extends VisitingDecomposer
 	private class MinimalModelClassTracker implements ClassTracker
 	{
 		/* (non-Javadoc)
-		 * @see org.sadiframework.decompose.ClassTracker#seen(com.hp.hpl.jena.ontology.OntClass)
+		 * @see org.sadiframework.decompose.ClassTracker#seen(org.apache.jena.ontology.OntClass)
 		 */
 		@Override
 		public boolean seen(OntClass c)
@@ -146,7 +147,7 @@ public class MinimalModelDecomposer extends VisitingDecomposer
 	private class MinimalModelClassVisitor implements ClassVisitor
 	{
 		/* (non-Javadoc)
-		 * @see org.sadiframework.decompose.ClassVisitor#ignore(com.hp.hpl.jena.ontology.OntClass)
+		 * @see org.sadiframework.decompose.ClassVisitor#ignore(org.apache.jena.ontology.OntClass)
 		 */
 		@Override
 		public boolean ignore(OntClass c)
@@ -158,7 +159,7 @@ public class MinimalModelDecomposer extends VisitingDecomposer
 		}
 
 		/* (non-Javadoc)
-		 * @see org.sadiframework.decompose.ClassVisitor#visitPreDecompose(com.hp.hpl.jena.ontology.OntClass)
+		 * @see org.sadiframework.decompose.ClassVisitor#visitPreDecompose(org.apache.jena.ontology.OntClass)
 		 */
 		@Override
 		public void visitPreDecompose(OntClass c)
@@ -174,7 +175,7 @@ public class MinimalModelDecomposer extends VisitingDecomposer
 		}
 		
 		/* (non-Javadoc)
-		 * @see org.sadiframework.decompose.ClassVisitor#visitPostDecompose(com.hp.hpl.jena.ontology.OntClass)
+		 * @see org.sadiframework.decompose.ClassVisitor#visitPostDecompose(org.apache.jena.ontology.OntClass)
 		 */
 		public void visitPostDecompose(OntClass c)
 		{

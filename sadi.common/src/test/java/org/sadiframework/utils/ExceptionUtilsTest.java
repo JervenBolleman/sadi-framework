@@ -1,27 +1,28 @@
 package org.sadiframework.utils;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.log4j.Logger;
-import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.utils.ExceptionUtils;
 import org.sadiframework.utils.RdfUtils;
 import org.sadiframework.vocab.SADI;
 
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.RDFList;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.RDFList;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.vocabulary.RDFS;
 
 public class ExceptionUtilsTest
 {
-	private static final Logger log = Logger.getLogger(ExceptionUtils.class);
+	private static final Logger log = LoggerFactory.getLogger(ExceptionUtils.class);
 	
 	@Test
 	public void testCreateExceptionModel() throws Exception
@@ -50,9 +51,9 @@ public class ExceptionUtilsTest
 		}
 		
 		for (String s: stackTraceFromJava)
-			assertTrue(String.format("missing stack trace element %s", s), stackTraceFromRDF.contains(s));
+			assertTrue(stackTraceFromRDF.contains(s), String.format("missing stack trace element %s", s));
 		for (String s: stackTraceFromRDF)
-			assertTrue(String.format("superfluous stack trace element %s", s), stackTraceFromJava.contains(s));
+			assertTrue(stackTraceFromJava.contains(s), String.format("superfluous stack trace element %s", s));
 	}
 
 	@Test

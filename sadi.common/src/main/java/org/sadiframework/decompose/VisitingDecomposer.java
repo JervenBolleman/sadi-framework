@@ -3,28 +3,29 @@ package org.sadiframework.decompose;
 import java.util.Iterator;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.Config;
 import org.sadiframework.SADIException;
 import org.sadiframework.utils.LabelUtils;
 import org.sadiframework.utils.OwlUtils;
 
 
-import com.hp.hpl.jena.ontology.ComplementClass;
-import com.hp.hpl.jena.ontology.ConversionException;
-import com.hp.hpl.jena.ontology.IntersectionClass;
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.OntProperty;
-import com.hp.hpl.jena.ontology.Restriction;
-import com.hp.hpl.jena.ontology.UnionClass;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.vocabulary.OWL;
+import org.apache.jena.ontology.ComplementClass;
+import org.apache.jena.ontology.ConversionException;
+import org.apache.jena.ontology.IntersectionClass;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.OntProperty;
+import org.apache.jena.ontology.Restriction;
+import org.apache.jena.ontology.UnionClass;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.vocabulary.OWL;
 
 public class VisitingDecomposer
 {
-	private static final Logger log = Logger.getLogger(VisitingDecomposer.class);
+	private static final Logger log = LoggerFactory.getLogger(VisitingDecomposer.class);
 	
 	protected ClassTracker tracker;
 	protected ClassVisitor classVisitor;

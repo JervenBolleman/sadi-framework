@@ -7,8 +7,9 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.Config;
 import org.sadiframework.SADIException;
 import org.sadiframework.decompose.VisitingDecomposer;
@@ -21,29 +22,29 @@ import org.sadiframework.utils.graph.BreadthFirstIterator;
 import org.sadiframework.utils.graph.OpenGraphIterator;
 
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.OntModelSpec;
-import com.hp.hpl.jena.ontology.OntProperty;
-import com.hp.hpl.jena.ontology.OntResource;
-import com.hp.hpl.jena.ontology.Restriction;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.RDFList;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.Statement;
-import com.hp.hpl.jena.shared.DoesNotExistException;
-import com.hp.hpl.jena.shared.JenaException;
-import com.hp.hpl.jena.util.iterator.ExtendedIterator;
-import com.hp.hpl.jena.vocabulary.OWL;
-import com.hp.hpl.jena.vocabulary.RDF;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.OntModelSpec;
+import org.apache.jena.ontology.OntProperty;
+import org.apache.jena.ontology.OntResource;
+import org.apache.jena.ontology.Restriction;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.RDFList;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.shared.DoesNotExistException;
+import org.apache.jena.shared.JenaException;
+import org.apache.jena.util.iterator.ExtendedIterator;
+import org.apache.jena.vocabulary.OWL;
+import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.RDFS;
 
 public class OwlUtils 
 {
-	private static final Logger log = Logger.getLogger( OwlUtils.class );
+	private static final Logger log = LoggerFactory.getLogger( OwlUtils.class );
 	
 	private static final OntModel owlModel = ModelFactory.createOntologyModel(OntModelSpec.OWL_MEM);
 	
@@ -199,7 +200,7 @@ public class OwlUtils
 	 * Returns the concatentation of the human-readable labels for the 
 	 * specified resources. 
 	 * The component labels will be those returned by
-	 * <code>OwlUtils.getLabel(com.hp.hpl.jena.rdf.model.Resource)</code>.
+	 * <code>OwlUtils.getLabel(org.apache.jena.rdf.model.Resource)</code>.
 	 * @param resources
 	 * @return the concatentation of the human-readable labels for the specified resources
 	 * @deprecated use {@link LabelUtils.getLabel(Resource)} and a mapping function
@@ -724,9 +725,9 @@ public class OwlUtils
 	{
 		/* TODO this is causing a problem with Maven; to wit:
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:2.3.2:compile (default-compile) on project sadi-common: Compilation failure
-[ERROR] /Users/luke/Code/eclipse-cocoa-64/sadi.common/src/main/java/ca/wilkinsonlab/sadi/utils/OwlUtils.java:[812,49] incompatible types; inferred type argument(s) com.hp.hpl.jena.rdf.model.Resource do not conform to bounds of type variable(s) T
-[ERROR] found   : <T>com.hp.hpl.jena.util.iterator.ExtendedIterator<T>
-[ERROR] required: com.hp.hpl.jena.util.iterator.ExtendedIterator<? extends com.hp.hpl.jena.rdf.model.Resource>
+[ERROR] /Users/luke/Code/eclipse-cocoa-64/sadi.common/src/main/java/ca/wilkinsonlab/sadi/utils/OwlUtils.java:[812,49] incompatible types; inferred type argument(s) org.apache.jena.rdf.model.Resource do not conform to bounds of type variable(s) T
+[ERROR] found   : <T>org.apache.jena.util.iterator.ExtendedIterator<T>
+[ERROR] required: org.apache.jena.util.iterator.ExtendedIterator<? extends org.apache.jena.rdf.model.Resource>
 		 * this change shouldn't affect functionality, but it's annoying...
 		 */
 //		if (individual instanceof Individual)
@@ -807,7 +808,7 @@ public class OwlUtils
 //		}
 //
 //		/* (non-Javadoc)
-//		 * @see org.sadiframework.decompose.ClassTracker#seen(com.hp.hpl.jena.ontology.OntClass)
+//		 * @see org.sadiframework.decompose.ClassTracker#seen(org.apache.jena.ontology.OntClass)
 //		 */
 //		@Override
 //		public boolean seen(OntClass c)
@@ -833,7 +834,7 @@ public class OwlUtils
 //		}
 //
 //		/* (non-Javadoc)
-//		 * @see org.sadiframework.decompose.ClassVisitor#ignore(com.hp.hpl.jena.ontology.OntClass)
+//		 * @see org.sadiframework.decompose.ClassVisitor#ignore(org.apache.jena.ontology.OntClass)
 //		 */
 //		@Override
 //		public boolean ignore(OntClass c)
@@ -845,7 +846,7 @@ public class OwlUtils
 //		}
 //
 //		/* (non-Javadoc)
-//		 * @see org.sadiframework.decompose.ClassVisitor#visitPreDecompose(com.hp.hpl.jena.ontology.OntClass)
+//		 * @see org.sadiframework.decompose.ClassVisitor#visitPreDecompose(org.apache.jena.ontology.OntClass)
 //		 */
 //		@Override
 //		public void visitPreDecompose(OntClass c)
@@ -860,14 +861,14 @@ public class OwlUtils
 //		}
 //		
 //		/* (non-Javadoc)
-//		 * @see org.sadiframework.decompose.ClassVisitor#visitPostDecompose(com.hp.hpl.jena.ontology.OntClass)
+//		 * @see org.sadiframework.decompose.ClassVisitor#visitPostDecompose(org.apache.jena.ontology.OntClass)
 //		 */
 //		public void visitPostDecompose(OntClass c)
 //		{
 //		}
 //
 //		/* (non-Javadoc)
-//		 * @see org.sadiframework.decompose.RestrictionAdapter#onProperty(com.hp.hpl.jena.ontology.OntProperty)
+//		 * @see org.sadiframework.decompose.RestrictionAdapter#onProperty(org.apache.jena.ontology.OntProperty)
 //		 */
 //		public void onProperty(OntProperty onProperty)
 //		{
@@ -879,7 +880,7 @@ public class OwlUtils
 //		}
 //
 //		/* (non-Javadoc)
-//		 * @see org.sadiframework.decompose.RestrictionAdapter#hasValue(com.hp.hpl.jena.ontology.OntProperty, com.hp.hpl.jena.rdf.model.RDFNode)
+//		 * @see org.sadiframework.decompose.RestrictionAdapter#hasValue(org.apache.jena.ontology.OntProperty, org.apache.jena.rdf.model.RDFNode)
 //		 */
 //		public void hasValue(OntProperty onProperty, RDFNode hasValue)
 //		{
@@ -889,7 +890,7 @@ public class OwlUtils
 //		}
 //
 //		/* (non-Javadoc)
-//		 * @see org.sadiframework.decompose.RestrictionAdapter#valuesFrom(com.hp.hpl.jena.ontology.OntProperty, com.hp.hpl.jena.ontology.OntResource)
+//		 * @see org.sadiframework.decompose.RestrictionAdapter#valuesFrom(org.apache.jena.ontology.OntProperty, org.apache.jena.ontology.OntResource)
 //		 */
 //		public void valuesFrom(OntProperty onProperty, OntResource valuesFrom)
 //		{

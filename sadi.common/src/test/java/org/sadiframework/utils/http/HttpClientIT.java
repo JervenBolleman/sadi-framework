@@ -1,22 +1,22 @@
 package org.sadiframework.utils.http;
 
+import static org.junit.jupiter.api.Assertions.fail;
+
 import java.io.IOException;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
 
-import junit.framework.TestCase;
-
-import org.apache.http.HttpResponse;
-import org.apache.log4j.Logger;
-import org.junit.Test;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.utils.ExceptionUtils;
-import org.sadiframework.utils.http.HttpClient;
 
 
-public class HttpClientIT extends TestCase {
+public class HttpClientIT {
 
-	protected static final Logger log = Logger.getLogger(HttpClientIT.class);
+	protected static final Logger log = LoggerFactory.getLogger(HttpClientIT.class);
 
 	protected static final String TEST_URL = "http://dev.biordf.net/sparql";
 	protected static final String TEST_QUERY = "SELECT * WHERE { ?s ?p ?o } LIMIT 1";
@@ -26,7 +26,7 @@ public class HttpClientIT extends TestCase {
 	@Test
 	public void testGET() {
 		try {
-			HttpResponse response = theClient.GET(new URL(TEST_URL));
+			CloseableHttpResponse response = theClient.GET(new URL(TEST_URL));
 			response.getEntity().getContent().close();
 		} catch (IOException e) {
 			fail("HTTP request failed: " + ExceptionUtils.getStackTrace(e));
@@ -38,7 +38,7 @@ public class HttpClientIT extends TestCase {
 		try {
 			Map<String,String> params = new HashMap<String,String>();
 			params.put("query", TEST_QUERY);
-			HttpResponse response = theClient.POST(new URL(TEST_URL), params);
+			CloseableHttpResponse response = theClient.POST(new URL(TEST_URL), params);
 			response.getEntity().getContent().close();
 		} catch(IOException e) {
 			fail("HTTP request failed: " + ExceptionUtils.getStackTrace(e));

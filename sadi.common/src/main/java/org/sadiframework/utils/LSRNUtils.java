@@ -11,18 +11,19 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.apache.commons.configuration.Configuration;
-import org.apache.commons.configuration.ConfigurationException;
-import org.apache.commons.configuration.PropertiesConfiguration;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.apache.commons.configuration2.Configuration;
+import org.apache.commons.configuration2.PropertiesConfiguration;
+import org.apache.commons.configuration2.builder.fluent.Configurations;
+import org.apache.commons.configuration2.ex.ConfigurationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.vocab.SIO;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.rdf.model.Statement;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.rdf.model.Statement;
 
 /**
  * Utility class encapsulating methods useful for converting simple LSRN
@@ -31,7 +32,7 @@ import com.hp.hpl.jena.rdf.model.Statement;
  */
 public class LSRNUtils
 {
-	protected static final Log log = LogFactory.getLog(LSRNUtils.class);
+	protected static final Logger log = LoggerFactory.getLogger(LSRNUtils.class);
 
 	public static final Pattern TYPE_PATTERN = Pattern.compile("http://purl.oclc.org/SADI/LSRN/(.+?)_Record");
 	public static final String OUTPUT_TYPE_PATTERN = "http://purl.oclc.org/SADI/LSRN/$NS_Record";
@@ -308,7 +309,7 @@ public class LSRNUtils
 
 	public static class Config
 	{
-		public static final Log log = LogFactory.getLog(Config.class);
+		public static final Logger log = LoggerFactory.getLogger(Config.class);
 		public static final String CONFIG_FILENAME = "lsrn.properties";
 		public static final String ROOT_CONFIG_KEY = "lsrn";
 		public static final String URI_PATTERN_CONFIG_KEY = "uripattern";
@@ -329,7 +330,7 @@ public class LSRNUtils
 		protected Config()
 		{
 			try {
-				config = new PropertiesConfiguration(CONFIG_FILENAME);
+				config = new Configurations().properties(CONFIG_FILENAME);
 			} catch (ConfigurationException e) {
 				log.warn(String.format("error reading %s: %s", CONFIG_FILENAME, e));
 				config = new PropertiesConfiguration();

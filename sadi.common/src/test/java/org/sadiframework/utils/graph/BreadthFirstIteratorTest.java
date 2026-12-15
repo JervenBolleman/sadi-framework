@@ -1,6 +1,6 @@
 package org.sadiframework.utils.graph;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -8,15 +8,16 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-import org.apache.log4j.Logger;
-import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.utils.graph.BreadthFirstIterator;
 import org.sadiframework.utils.graph.SearchNode;
 import org.sadiframework.utils.graph.OpenGraphIterator.NodeVisitationConstraint;
 
 public class BreadthFirstIteratorTest extends GraphIteratorTest {
 
-	protected static final Logger log = Logger.getLogger( BreadthFirstIteratorTest.class );
+	protected static final Logger log = LoggerFactory.getLogger( BreadthFirstIteratorTest.class );
 
 	@Test
 	public void testBreadthFirstIterator() {

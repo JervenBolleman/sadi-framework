@@ -9,11 +9,11 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.RDFReader;
-import com.hp.hpl.jena.rdf.model.RDFWriter;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.RDFReaderI;
+import org.apache.jena.rdf.model.RDFWriterI;
 
 public enum ContentType
 {
@@ -104,19 +104,19 @@ public enum ContentType
 	
 	public void writeModel(Model model, Writer writer, String base)
 	{
-		RDFWriter rdf = model.getWriter(getJenaLanguage());
+		RDFWriterI rdf = model.getWriter(getJenaLanguage());
 		rdf.write(model, writer, base);
 	}
 	
 	public void writeModel(Model model, OutputStream out, String base)
 	{
-		RDFWriter rdf = model.getWriter(getJenaLanguage());
+		RDFWriterI rdf = model.getWriter(getJenaLanguage());
 		rdf.write(model, out, base);
 	}
 	
 	public void readModel(Model model, InputStream in, String base)
 	{
-		RDFReader rdf = model.getReader(getJenaLanguage());
+		RDFReaderI rdf = model.getReader(getJenaLanguage());
 		rdf.read(model, in, base);
 	}
 }

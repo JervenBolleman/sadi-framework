@@ -3,7 +3,8 @@ package org.sadiframework.owl2sparql;
 import java.util.Iterator;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.decompose.ClassTracker;
 import org.sadiframework.decompose.DefaultClassTracker;
 import org.sadiframework.decompose.RestrictionAdapter;
@@ -12,14 +13,14 @@ import org.sadiframework.utils.OwlUtils;
 import org.sadiframework.utils.RdfUtils;
 
 
-import com.hp.hpl.jena.ontology.OntProperty;
-import com.hp.hpl.jena.ontology.OntResource;
-import com.hp.hpl.jena.ontology.Restriction;
-import com.hp.hpl.jena.rdf.model.RDFNode;
+import org.apache.jena.ontology.OntProperty;
+import org.apache.jena.ontology.OntResource;
+import org.apache.jena.ontology.Restriction;
+import org.apache.jena.rdf.model.RDFNode;
 
 public class QueryGeneratingRestrictionVisitor extends RestrictionAdapter
 {
-	private static final Logger log = Logger.getLogger(QueryGeneratingRestrictionVisitor.class);
+	private static final Logger log = LoggerFactory.getLogger(QueryGeneratingRestrictionVisitor.class);
 	
 	private ClassTracker tracker;
 	private StringBuilder construct;

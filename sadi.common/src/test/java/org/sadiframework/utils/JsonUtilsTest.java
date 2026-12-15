@@ -1,36 +1,36 @@
 package org.sadiframework.utils;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.utils.JsonUtils;
 
 public class JsonUtilsTest
 {
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception
 	{
 	}
@@ -42,8 +42,8 @@ public class JsonUtilsTest
 		before.put("foo", "FOO");
 		before.put("bar", "BAR");
 		String s = JsonUtils.write(before);
-		assertFalse("JSON string is empty", s.isEmpty());
+		assertFalse(s.isEmpty(), "JSON string is empty");
 		Map<?, ?> after = (Map<?, ?>)JsonUtils.read(s);
-		assertEquals("decoded object not equal to encoded object", before, after);
+		assertEquals(before, after, "decoded object not equal to encoded object");
 	}
 }

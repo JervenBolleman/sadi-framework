@@ -8,7 +8,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * A class that simplifies spawning, tracking and cleaning up background
@@ -18,7 +19,7 @@ import org.apache.log4j.Logger;
  */
 public class TaskManager implements UncaughtExceptionHandler
 {
-	private static final Logger log = Logger.getLogger(TaskManager.class);
+	private static final Logger log = LoggerFactory.getLogger(TaskManager.class);
 	
 	private static final TaskManager theInstance = new TaskManager();
 	

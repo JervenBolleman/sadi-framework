@@ -10,16 +10,15 @@ import java.io.PipedOutputStream;
 import java.net.URL;
 import java.util.Map;
 
-import javax.xml.ws.http.HTTPException;
-
-import org.apache.http.HttpResponse;
-import org.apache.log4j.Logger;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.utils.ContentType;
 import org.sadiframework.utils.JsonUtils;
 import org.sadiframework.utils.SPARQLStringUtils;
 
 
-import com.hp.hpl.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Model;
 
 /**
  * <p>Provides convenience methods for issuing HTTP GET/POST requests, and 
@@ -35,34 +34,34 @@ import com.hp.hpl.jena.rdf.model.Model;
  */
 public class HttpUtils
 {
-	private static final Logger log = Logger.getLogger(HttpUtils.class);
+	private static final Logger log = LoggerFactory.getLogger(HttpUtils.class);
 	protected static final String ENCODING_UTF8 = "UTF-8";
 	
-	static public HttpResponse GET(URL url) throws IOException	{
+	static public CloseableHttpResponse GET(URL url) throws IOException	{
 		return new HttpClient().GET(url);
 	}
 
-	static public HttpResponse GET(URL url, Map<String,String> params) throws IOException {
+	static public CloseableHttpResponse GET(URL url, Map<String,String> params) throws IOException {
 		return new HttpClient().GET(url, params);
 	}
 
-	static public HttpResponse GET(URL url, Map<String,String> params, Map<String,String> headers) throws IOException {
+	static public CloseableHttpResponse GET(URL url, Map<String,String> params, Map<String,String> headers) throws IOException {
 		return new HttpClient().GET(url, params, headers);
 	}
 	
-	static HttpResponse POST(URL url, InputStream postData, String contentType) throws IOException {
+	static CloseableHttpResponse POST(URL url, InputStream postData, String contentType) throws IOException {
 		return new HttpClient().POST(url, postData, contentType);
 	}
 
-	static HttpResponse POST(URL url, InputStream postData, String contentType, Map<String,String> headers) throws IOException {
+	static CloseableHttpResponse POST(URL url, InputStream postData, String contentType, Map<String,String> headers) throws IOException {
 		return new HttpClient().POST(url, postData, contentType, headers);
 	}
 
-	static public HttpResponse POST(URL url, Map<String,String> params) throws IOException {
+	static public CloseableHttpResponse POST(URL url, Map<String,String> params) throws IOException {
 		return new HttpClient().POST(url, params);
 	}
 	
-	static public HttpResponse POST(URL url, Map<String,String> params, Map<String,String> headers) throws IOException {
+	static public CloseableHttpResponse POST(URL url, Map<String,String> params, Map<String,String> headers) throws IOException {
 		return new HttpClient().POST(url, params, headers);
 	}
 	
@@ -72,9 +71,9 @@ public class HttpUtils
 	}
 	
 	static public boolean isHttpServerError(Throwable e) {
-		if(e instanceof HTTPException) {
-			HTTPException asHTTPException = (HTTPException)e;
-			if(asHTTPException.getStatusCode() >= 500 && asHTTPException.getStatusCode() <= 600) {
+		if(e instanceof HttpStatusException) {
+			HttpStatusException asHttpStatusException = (HttpStatusException)e;
+			if(asHttpStatusException.getStatusCode() >= 500 && asHttpStatusException.getStatusCode() <= 600) {
 				return true;
 			}
 		}
@@ -89,8 +88,8 @@ public class HttpUtils
 		PipedInputStream in = new PipedInputStream();
 		PipedOutputStream out = new PipedOutputStream(in);
 		new Thread(new ModelWriter(data, out, rdfXML.getJenaLanguage())).start();
-		HttpResponse response = POST(url, in, rdfXML.getHTTPHeader());
-		int statusCode = response.getStatusLine().getStatusCode();
+		CloseableHttpResponse response = POST(url, in, rdfXML.getHTTPHeader());
+		int statusCode = response.getCode();
 		if (isHttpError(statusCode)) 
 			throw new HttpStatusException(statusCode);
 		return response.getEntity().getContent();
@@ -101,8 +100,8 @@ public class HttpUtils
 	{
 		log.trace(String.format("posting form data to %s\n%s", url, params));
 
-		HttpResponse response = POST(url, params);
-		int statusCode = response.getStatusLine().getStatusCode();
+		CloseableHttpResponse response = POST(url, params);
+		int statusCode = response.getCode();
 		if (isHttpError(statusCode)) 
 			throw new HttpStatusException(statusCode);
 		InputStream is = response.getEntity().getContent();
@@ -117,8 +116,8 @@ public class HttpUtils
 	
 	public static BufferedReader getReader(String url) throws IOException
 	{
-		HttpResponse response = GET(new URL(url));
-		int statusCode = response.getStatusLine().getStatusCode();
+		CloseableHttpResponse response = GET(new URL(url));
+		int statusCode = response.getCode();
 		if (isHttpError(statusCode)) 
 			throw new HttpStatusException(statusCode);
 		
@@ -176,7 +175,7 @@ public class HttpUtils
 	 */
 	public static final class ModelWriter implements Runnable
 	{
-		private static final Logger log = Logger.getLogger(ModelWriter.class);
+		private static final Logger log = LoggerFactory.getLogger(ModelWriter.class);
 		
 		private Model model;
 		private OutputStream out;

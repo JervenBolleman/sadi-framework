@@ -1,45 +1,46 @@
 package org.sadiframework.utils;
 
-import org.apache.log4j.Logger;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.SADIException;
 
 
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.OntModelSpec;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.OntModelSpec;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
 
 public class MinimalModelDecomposerTest
 {
 	@SuppressWarnings("unused")
-	private static final Logger log = Logger.getLogger(MinimalModelDecomposerTest.class);
+	private static final Logger log = LoggerFactory.getLogger(MinimalModelDecomposerTest.class);
 	
 	private Model model;
 	private OntModel ontModel;
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 		model = ModelFactory.createDefaultModel();
 		ontModel = ModelFactory.createOntologyModel(OntModelSpec.OWL_MEM_MICRO_RULE_INF);
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception
 	{
 		model.close();

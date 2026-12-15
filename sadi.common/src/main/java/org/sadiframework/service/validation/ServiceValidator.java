@@ -2,7 +2,7 @@ package org.sadiframework.service.validation;
 
 import java.util.Collection;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.validator.EmailValidator;
 import org.sadiframework.SADIException;
 import org.sadiframework.beans.ServiceBean;
@@ -11,12 +11,12 @@ import org.sadiframework.service.ontology.ServiceOntologyException;
 import org.sadiframework.utils.QueryableErrorHandler;
 
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.shared.DoesNotExistException;
-import com.hp.hpl.jena.shared.JenaException;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.shared.DoesNotExistException;
+import org.apache.jena.shared.JenaException;
 
 public class ServiceValidator
 {
@@ -24,7 +24,7 @@ public class ServiceValidator
 	{
 		Model model = ModelFactory.createDefaultModel();
 		QueryableErrorHandler errorHandler = new QueryableErrorHandler();
-		model.getReader().setErrorHandler(errorHandler);
+		model.getReader("RDF/XML").setErrorHandler(errorHandler);
 		try {
 			model.read(serviceURI);
 		} catch (JenaException e) {

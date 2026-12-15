@@ -1,20 +1,20 @@
 package org.sadiframework.utils;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.IOException;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.utils.RdfUtils;
 
-import com.hp.hpl.jena.rdf.model.Literal;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.vocabulary.RDF;
+import org.apache.jena.rdf.model.Literal;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.vocabulary.RDF;
 
 public class RdfUtilsTest
 {
@@ -38,7 +38,7 @@ public class RdfUtilsTest
             "       </hello:SecondaryParameters>\n" + 
             "</rdf:RDF>";
 		
-		assertFalse(String.format("%s is not a URI", notURI), RdfUtils.isURI(notURI));
+		assertFalse(RdfUtils.isURI(notURI), String.format("%s is not a URI", notURI));
 		
 		String URL = "http://sadiframework.org/registry";
 		String URN = "urn:isbn:096139210x";
@@ -61,10 +61,10 @@ public class RdfUtilsTest
 	@Test
 	public void testCreateTypedLiteral()
 	{
-		assertTrue("failed for integer", createTypedLiteralIsEqual(17));
-		assertTrue("failed for double", createTypedLiteralIsEqual(17.23));
-		assertTrue("failed for boolean", createTypedLiteralIsEqual(true));
-		assertTrue("failed for string", createTypedLiteralIsEqual("testing"));
+		assertTrue(createTypedLiteralIsEqual(17), "failed for integer");
+		assertTrue(createTypedLiteralIsEqual(17.23), "failed for double");
+		assertTrue(createTypedLiteralIsEqual(true), "failed for boolean");
+		assertTrue(createTypedLiteralIsEqual("testing"), "failed for string");
 		try {
 			RdfUtils.createTypedLiteral("0^^invalidDatatype");
 		} catch (Exception e) {

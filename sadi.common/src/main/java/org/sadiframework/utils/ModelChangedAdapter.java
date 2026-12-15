@@ -2,18 +2,19 @@ package org.sadiframework.utils;
 
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.utils.ModelChangedAdapter;
 
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelChangedListener;
-import com.hp.hpl.jena.rdf.model.Statement;
-import com.hp.hpl.jena.rdf.model.StmtIterator;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelChangedListener;
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.rdf.model.StmtIterator;
 
 public abstract class ModelChangedAdapter implements ModelChangedListener
 {
-	private static final Logger log = Logger.getLogger(ModelChangedAdapter.class);
+	private static final Logger log = LoggerFactory.getLogger(ModelChangedAdapter.class);
 	
 	public abstract void addedStatement(Statement s);
 

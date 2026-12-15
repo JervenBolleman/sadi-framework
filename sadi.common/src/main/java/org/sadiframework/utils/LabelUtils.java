@@ -9,31 +9,33 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import com.hp.hpl.jena.ontology.ConversionException;
-import com.hp.hpl.jena.ontology.DataRange;
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntResource;
-import com.hp.hpl.jena.ontology.Restriction;
-import com.hp.hpl.jena.rdf.model.Literal;
-import com.hp.hpl.jena.rdf.model.RDFList;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.Statement;
-import com.hp.hpl.jena.util.iterator.ExtendedIterator;
-import com.hp.hpl.jena.util.iterator.Filter;
-import com.hp.hpl.jena.util.iterator.MapFilter;
-import com.hp.hpl.jena.util.iterator.MapFilterIterator;
-import com.hp.hpl.jena.util.iterator.NullIterator;
-import com.hp.hpl.jena.vocabulary.DC;
-import com.hp.hpl.jena.vocabulary.OWL;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.ontology.ConversionException;
+import org.apache.jena.ontology.DataRange;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntResource;
+import org.apache.jena.ontology.Restriction;
+import org.apache.jena.rdf.model.Literal;
+import org.apache.jena.rdf.model.RDFList;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Statement;
+import java.util.function.Predicate;
+
+import org.apache.jena.util.iterator.ExtendedIterator;
+import org.apache.jena.util.iterator.MapFilter;
+import org.apache.jena.util.iterator.MapFilterIterator;
+import org.apache.jena.util.iterator.NullIterator;
+import org.apache.jena.vocabulary.DC;
+import org.apache.jena.vocabulary.OWL;
+import org.apache.jena.vocabulary.RDFS;
 
 public class LabelUtils
 {
-	private static final Logger log = Logger.getLogger(LabelUtils.class);
+	private static final Logger log = LoggerFactory.getLogger(LabelUtils.class);
 	
 	/**
 	 * Returns an iterator over the labels for the specified subject
@@ -293,7 +295,7 @@ public class LabelUtils
 
 	/**
      * Answer true if the desired lang tag matches the target lang tag.
-     * {@link com.hp.hpl.jena.ontology.impl.OntResourceImpl#langTagMatch(String, String)}
+     * {@link org.apache.jena.ontology.impl.OntResourceImpl#langTagMatch(String, String)}
      * is protected so we have to re-implement here...
      */
     static boolean langTagMatch( String desired, String target ) {
@@ -361,7 +363,7 @@ public class LabelUtils
 		{
 			if (!statement.getPredicate().equals(RDFS.label))
 				return null;
-			else if (languageFilter != null && !languageFilter.accept(statement))
+			else if (languageFilter != null && !languageFilter.test(statement))
 				return null;
 			else
 				return new Label(statement.getString(), statement.getLanguage());
@@ -369,15 +371,15 @@ public class LabelUtils
 	}
 	
 	/**
-	 * {@link com.hp.hpl.jena.ontology.impl.OntResourceImpl$LangTagFilter} is protected 
+	 * {@link org.apache.jena.ontology.impl.OntResourceImpl$LangTagFilter} is protected 
 	 * so we have to re-implement here...
 	 */
-	private static class LangTagFilter extends Filter<Statement>
+	private static class LangTagFilter implements Predicate<Statement>
     {
         protected String m_lang;
         public LangTagFilter( String lang ) { m_lang = lang; }
         @Override
-        public boolean accept( Statement x ) {
+        public boolean test( Statement x ) {
             RDFNode o = x.getObject();
             return o.isLiteral() && langTagMatch( m_lang, ((Literal) o).getLanguage() );
         }

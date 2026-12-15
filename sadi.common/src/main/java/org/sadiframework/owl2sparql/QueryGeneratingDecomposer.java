@@ -8,9 +8,9 @@ import org.sadiframework.decompose.DefaultClassTracker;
 import org.sadiframework.decompose.VisitingDecomposer;
 
 
-import com.hp.hpl.jena.ontology.ComplementClass;
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.UnionClass;
+import org.apache.jena.ontology.ComplementClass;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.UnionClass;
 
 public class QueryGeneratingDecomposer extends VisitingDecomposer 
 {

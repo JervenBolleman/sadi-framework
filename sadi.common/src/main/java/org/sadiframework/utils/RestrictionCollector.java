@@ -3,16 +3,17 @@ package org.sadiframework.utils;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.decompose.RestrictionVisitor;
 import org.sadiframework.utils.LabelUtils;
 
 
-import com.hp.hpl.jena.ontology.Restriction;
+import org.apache.jena.ontology.Restriction;
 
 public class RestrictionCollector implements RestrictionVisitor
 {
-	private static final Logger log = Logger.getLogger(RestrictionCollector.class);
+	private static final Logger log = LoggerFactory.getLogger(RestrictionCollector.class);
 	
 	private Set<Restriction> restrictions;
 	
@@ -35,7 +36,7 @@ public class RestrictionCollector implements RestrictionVisitor
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.RestrictionVisitor#visit(com.hp.hpl.jena.ontology.Restriction)
+	 * @see org.sadiframework.decompose.RestrictionVisitor#visit(org.apache.jena.ontology.Restriction)
 	 */
 	public void visit(Restriction restriction)
 	{

@@ -1,28 +1,28 @@
 package org.sadiframework.restrictiontree;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.rdfpath.RDFPath;
 import org.sadiframework.restrictiontree.RestrictionTreeModel;
 import org.sadiframework.restrictiontree.RestrictionTreeNode;
 
 
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.OntModelSpec;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.OntModelSpec;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
 
 public class RestrictionTreeModelTest
 {
@@ -35,7 +35,7 @@ public class RestrictionTreeModelTest
 	private static Property q;
 	private static Resource qRange;
 	
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 		ontModel = ModelFactory.createOntologyModel(OntModelSpec.OWL_MEM_MICRO_RULE_INF);
@@ -47,7 +47,7 @@ public class RestrictionTreeModelTest
 		qRange = ontModel.getResource(NS + "qRange");
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
 		ontModel.close();
@@ -58,13 +58,13 @@ public class RestrictionTreeModelTest
 		qRange = null;
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 		treeModel.clearSelectedPaths();
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception
 	{
 	}

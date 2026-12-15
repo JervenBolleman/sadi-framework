@@ -1,13 +1,13 @@
 package org.sadiframework.service.ontology;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.ServiceDescription;
 import org.sadiframework.beans.ServiceBean;
 import org.sadiframework.service.ontology.MyGridServiceOntologyHelper;
@@ -16,10 +16,10 @@ import org.sadiframework.utils.ModelDiff;
 import org.sadiframework.utils.RdfUtils;
 
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.vocabulary.RDFS;
 
 /**
  * @author Luke McCarthy
@@ -32,7 +32,7 @@ public class MyGridServiceOntologyHelperTest
 	/**
 	 * @throws java.lang.Exception
 	 */
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 		String serviceURI = "http://sadiframework.org/examples/linear";
@@ -58,7 +58,7 @@ public class MyGridServiceOntologyHelperTest
 	/**
 	 * @throws java.lang.Exception
 	 */
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
 		serviceNode.getModel().close();
@@ -70,7 +70,7 @@ public class MyGridServiceOntologyHelperTest
 	/**
 	 * @throws java.lang.Exception
 	 */
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 	}
@@ -78,30 +78,30 @@ public class MyGridServiceOntologyHelperTest
 	/**
 	 * @throws java.lang.Exception
 	 */
-	@After
+	@AfterEach
 	public void tearDown() throws Exception
 	{
 	}
 
 	/**
-	 * Test method for {@link org.sadiframework.service.ontology.AbstractServiceOntologyHelper#getServiceDescription(com.hp.hpl.jena.rdf.model.Resource)}.
+	 * Test method for {@link org.sadiframework.service.ontology.AbstractServiceOntologyHelper#getServiceDescription(org.apache.jena.rdf.model.Resource)}.
 	 */
 	@Test
 	public void testGetServiceDescription() throws ServiceOntologyException
 	{
 		ServiceDescription service = new MyGridServiceOntologyHelper().getServiceDescription(serviceNode);
-		assertEquals("incorrect name", serviceDescription.getName(), service.getName());
-		assertEquals("incorrect description", serviceDescription.getDescription(), service.getDescription());
-		assertEquals("incorrect service provider", serviceDescription.getServiceProvider(), service.getServiceProvider());
-		assertEquals("incorrect contact email", serviceDescription.getContactEmail(), service.getContactEmail());
-		assertEquals("incorrect authoritative", serviceDescription.isAuthoritative(), service.isAuthoritative());
-		assertEquals("incorrect input class", serviceDescription.getInputClassURI(), service.getInputClassURI());
-		assertEquals("incorrect output class", serviceDescription.getOutputClassURI(), service.getOutputClassURI());
-		assertEquals("incorrect parameter class", serviceDescription.getParameterClassURI(), service.getParameterClassURI());
+		assertEquals(serviceDescription.getName(), service.getName(), "incorrect name");
+		assertEquals(serviceDescription.getDescription(), service.getDescription(), "incorrect description");
+		assertEquals(serviceDescription.getServiceProvider(), service.getServiceProvider(), "incorrect service provider");
+		assertEquals(serviceDescription.getContactEmail(), service.getContactEmail(), "incorrect contact email");
+		assertEquals(serviceDescription.isAuthoritative(), service.isAuthoritative(), "incorrect authoritative");
+		assertEquals(serviceDescription.getInputClassURI(), service.getInputClassURI(), "incorrect input class");
+		assertEquals(serviceDescription.getOutputClassURI(), service.getOutputClassURI(), "incorrect output class");
+		assertEquals(serviceDescription.getParameterClassURI(), service.getParameterClassURI(), "incorrect parameter class");
 	}
 
 	/**
-	 * Test method for {@link org.sadiframework.service.ontology.AbstractServiceOntologyHelper#createServiceNode(org.sadiframework.ServiceDescription, com.hp.hpl.jena.rdf.model.Model)}.
+	 * Test method for {@link org.sadiframework.service.ontology.AbstractServiceOntologyHelper#createServiceNode(org.sadiframework.ServiceDescription, org.apache.jena.rdf.model.Model)}.
 	 */
 	@Test
 	public void testCreateServiceNode() throws ServiceOntologyException

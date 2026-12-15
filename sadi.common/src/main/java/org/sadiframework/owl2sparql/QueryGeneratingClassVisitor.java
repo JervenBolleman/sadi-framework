@@ -4,8 +4,8 @@ import java.util.Iterator;
 
 import org.sadiframework.decompose.DefaultClassVisitor;
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.vocabulary.OWL;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.vocabulary.OWL;
 
 
 public class QueryGeneratingClassVisitor extends DefaultClassVisitor
@@ -23,7 +23,7 @@ public class QueryGeneratingClassVisitor extends DefaultClassVisitor
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.DefaultClassVisitor#visitPreDecompose(com.hp.hpl.jena.ontology.OntClass)
+	 * @see org.sadiframework.decompose.DefaultClassVisitor#visitPreDecompose(org.apache.jena.ontology.OntClass)
 	 */
 	@Override
 	public void visitPreDecompose(OntClass c)
@@ -47,7 +47,7 @@ public class QueryGeneratingClassVisitor extends DefaultClassVisitor
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.sadiframework.decompose.DefaultClassVisitor#visitPostDecompose(com.hp.hpl.jena.ontology.OntClass)
+	 * @see org.sadiframework.decompose.DefaultClassVisitor#visitPostDecompose(org.apache.jena.ontology.OntClass)
 	 */
 	@Override
 	public void visitPostDecompose(OntClass c)

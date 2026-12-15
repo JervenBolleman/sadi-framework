@@ -3,8 +3,8 @@ package org.sadiframework.service.ontology;
 import org.sadiframework.ServiceDescription;
 import org.sadiframework.beans.ServiceBean;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Resource;
 
 /**
  * An interface that reads/writes service configuration from/to an RDF model.
