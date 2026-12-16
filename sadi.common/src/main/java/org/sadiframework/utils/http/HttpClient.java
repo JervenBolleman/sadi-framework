@@ -12,6 +12,7 @@ import java.util.Map;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.hc.client5.http.auth.AuthScope;
+import org.apache.hc.client5.http.config.RequestConfig;
 import org.apache.hc.client5.http.auth.Credentials;
 import org.apache.hc.client5.http.auth.UsernamePasswordCredentials;
 import org.apache.hc.client5.http.classic.methods.HttpGet;
@@ -63,6 +64,7 @@ public class HttpClient
 	protected final boolean useChunked;
 	protected final CloseableHttpClient delegate;
 	protected final BasicCredentialsProvider credentialsProvider;
+	protected RequestConfig requestConfig = RequestConfig.DEFAULT;
 
 	public HttpClient()
 	{
@@ -181,9 +183,21 @@ public class HttpClient
 		credentialsProvider.setCredentials(authScope, credentials);
 	}
 
+	/**
+	 * Controls whether this client automatically follows HTTP redirects.
+	 * @param followRedirects if false, redirect responses are returned as-is
+	 *                        instead of being followed
+	 */
+	public void setFollowRedirects(boolean followRedirects)
+	{
+		requestConfig = RequestConfig.copy(requestConfig).setRedirectsEnabled(followRedirects).build();
+	}
+
 	protected CloseableHttpResponse execute(org.apache.hc.core5.http.ClassicHttpRequest request) throws IOException
 	{
-		return delegate.execute(request, HttpClientContext.create());
+		HttpClientContext context = HttpClientContext.create();
+		context.setRequestConfig(requestConfig);
+		return delegate.execute(request, context);
 	}
 
 	static protected List<NameValuePair> mapToNameValuePairs(Map<String,String> map)
