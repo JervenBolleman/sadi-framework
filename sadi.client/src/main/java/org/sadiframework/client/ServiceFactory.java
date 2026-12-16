@@ -3,8 +3,8 @@ package org.sadiframework.client;
 import org.sadiframework.SADIException;
 import org.sadiframework.service.ontology.MyGridServiceOntologyHelper;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Resource;
 
 
 public class ServiceFactory

@@ -10,10 +10,10 @@ import org.sadiframework.utils.ModelDiff;
 import org.sadiframework.utils.RdfUtils;
 
 
-import com.hp.hpl.jena.ontology.Individual;
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.Restriction;
-import com.hp.hpl.jena.rdf.model.Model;
+import org.apache.jena.ontology.Individual;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.Restriction;
+import org.apache.jena.rdf.model.Model;
 
 public class ServiceTester
 {

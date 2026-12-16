@@ -5,7 +5,7 @@ import java.util.Map;
 
 import org.sadiframework.SADIException;
 
-import com.hp.hpl.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Model;
 
 /**
  * A generic interface for classes that execute SPARQL queries and return a

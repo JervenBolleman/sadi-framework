@@ -7,21 +7,22 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.commons.configuration.Configuration;
-import org.apache.log4j.Logger;
+import org.apache.commons.configuration2.Configuration;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.SADIException;
 import org.sadiframework.beans.RestrictionBean;
 import org.sadiframework.utils.OwlUtils;
 import org.sadiframework.utils.QueryExecutor;
 
 
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.util.ResourceUtils;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.util.ResourceUtils;
+import org.apache.jena.vocabulary.RDFS;
 
 /**
  * A registry of SADI services.
@@ -29,7 +30,7 @@ import com.hp.hpl.jena.vocabulary.RDFS;
  */
 public class RegistryImpl extends RegistryBase
 {
-	private static final Logger log = Logger.getLogger(RegistryImpl.class);
+	private static final Logger log = LoggerFactory.getLogger(RegistryImpl.class);
 	
 	private Model model;
 	
@@ -109,7 +110,7 @@ public class RegistryImpl extends RegistryBase
 	}
 
 	/* (non-Javadoc)
-     * @see org.sadiframework.client.Registry#findServices(com.hp.hpl.jena.rdf.model.Resource, java.lang.String)
+     * @see org.sadiframework.client.Registry#findServices(org.apache.jena.rdf.model.Resource, java.lang.String)
      */
 	@Override
 	public Collection<Service> findServices(Resource subject, String predicate) throws SADIException
@@ -127,7 +128,7 @@ public class RegistryImpl extends RegistryBase
 	}
 
 	/* (non-Javadoc)
-     * @see org.sadiframework.client.Registry#findPredicatesBySubject(com.hp.hpl.jena.rdf.model.Resource)
+     * @see org.sadiframework.client.Registry#findPredicatesBySubject(org.apache.jena.rdf.model.Resource)
      */
 	@Override
 	public Collection<String> findPredicatesBySubject(Resource subject) throws SADIException
@@ -136,7 +137,7 @@ public class RegistryImpl extends RegistryBase
 	}
 	
 	/* (non-Javadoc)
-     * @see org.sadiframework.client.Registry#discoverServices(com.hp.hpl.jena.rdf.model.Resource)
+     * @see org.sadiframework.client.Registry#discoverServices(org.apache.jena.rdf.model.Resource)
      */
 	@Override
 	public Collection<Service> discoverServices(Resource subject) throws SADIException
@@ -145,7 +146,7 @@ public class RegistryImpl extends RegistryBase
 	}
 	
 	/* (non-Javadoc)
-     * @see org.sadiframework.client.Registry#discoverServices(com.hp.hpl.jena.rdf.model.Model)
+     * @see org.sadiframework.client.Registry#discoverServices(org.apache.jena.rdf.model.Model)
      */
 	@Override
 	public Collection<ServiceInputPair> discoverServices(Model inputModel) throws SADIException

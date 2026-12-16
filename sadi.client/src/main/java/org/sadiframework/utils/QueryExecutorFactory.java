@@ -7,24 +7,23 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.commons.configuration.Configuration;
+import org.apache.commons.configuration2.Configuration;
 import org.sadiframework.SADIException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.hp.hpl.jena.db.DBConnection;
-import com.hp.hpl.jena.db.IDBConnection;
-import com.hp.hpl.jena.query.QueryExecution;
-import com.hp.hpl.jena.query.QueryExecutionFactory;
-import com.hp.hpl.jena.query.QuerySolution;
-import com.hp.hpl.jena.query.ResultSet;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.ModelMaker;
-import com.hp.hpl.jena.shared.DoesNotExistException;
-import com.hp.hpl.jena.update.UpdateAction;
-import com.hp.hpl.jena.update.UpdateFactory;
-import com.hp.hpl.jena.update.UpdateRequest;
+import org.apache.jena.query.QueryExecution;
+import org.apache.jena.query.QueryExecutionFactory;
+import org.apache.jena.query.QueryFactory;
+import org.apache.jena.query.QuerySolution;
+import org.apache.jena.query.ResultSet;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.riot.RDFDataMgr;
+import org.apache.jena.riot.RDFFormat;
+import org.apache.jena.update.UpdateAction;
+import org.apache.jena.update.UpdateFactory;
+import org.apache.jena.update.UpdateRequest;
 
 /**
  * @author Luke McCarthy
@@ -33,12 +32,8 @@ public class QueryExecutorFactory
 {
 	private static final Logger log = LoggerFactory.getLogger(QueryExecutorFactory.class);
 	
-	protected static final String DRIVER_KEY = "driver";
 	protected static final String SPARQL_ENDPOINT_KEY = "endpoint";
 	protected static final String SPARQL_GRAPH_KEY = "graph";
-	protected static final String DSN_KEY = "dsn";
-	protected static final String USERNAME_KEY = "username";
-	protected static final String PASSWORD_KEY = "password";
 	protected static final String FILE_KEY = "file";
 	
 	/**
@@ -50,16 +45,11 @@ public class QueryExecutorFactory
 	{
 		String endpointURL = config.getString(SPARQL_ENDPOINT_KEY);
 		String graphName = config.getString(SPARQL_GRAPH_KEY);
-		String dsn = config.getString(DSN_KEY);
 		String file = config.getString(FILE_KEY);
 		if (endpointURL != null) {
 			if (log.isDebugEnabled())
 				log.debug(String.format("creating Virtuoso-backed registry model from %s(%s)", endpointURL, graphName));
 			return QueryExecutorFactory.createSPARQLEndpointQueryExecutor(endpointURL, graphName);
-		} else if (dsn != null) {
-			if (log.isDebugEnabled())
-				log.debug(String.format("creating JDBC-backed registry model from %s(%s)", dsn, graphName));
-			return QueryExecutorFactory.createJDBCJenaModelQueryExecutor(config.getString(DRIVER_KEY), dsn, config.getString(USERNAME_KEY), config.getString(PASSWORD_KEY), graphName);
 		} else if (file != null) {
 			if (log.isDebugEnabled())
 				log.debug(String.format("creating file-backed registry model from %s", file));
@@ -77,11 +67,11 @@ public class QueryExecutorFactory
 	 */
 	public static QueryExecutor createJenaModelQueryExecutor()
 	{
-		return new JenaModelQueryExecutor(ModelFactory.createMemModelMaker(), null);
+		return new JenaModelQueryExecutor(null);
 	}
 
 	/**
-	 * 
+	 *
 	 * @param path the path to the file containing the registry RDF
 	 * @return
 	 */
@@ -93,55 +83,10 @@ public class QueryExecutorFactory
 			parentDirectory = new File(".");
 		if (!parentDirectory.isDirectory())
 			parentDirectory.mkdirs();
-		
-		return new JenaModelQueryExecutor(
-				ModelFactory.createFileModelMaker(parentDirectory.getAbsolutePath()),
-				registryFile.getName());
+
+		return new JenaModelQueryExecutor(registryFile);
 	}
 
-	/**
-	 * 
-	 * @param driver the database driver class name
-	 * @param dsn the data source name
-	 * @param username the username to access the database
-	 * @param password the password to access the database
-	 * @return
-	 */
-	public static QueryExecutor createJDBCJenaModelQueryExecutor(String driver, String dsn, String username, String password)
-	{
-		return createJDBCJenaModelQueryExecutor(driver, dsn, username, password, null);
-	}
-	
-	/**
-	 * 
-	 * @param driver the database driver class name
-	 * @param dsn the data source name
-	 * @param username the username to access the database
-	 * @param password the password to access the database
-	 * @param graphName the name of a graph, or null
-	 * @return
-	 */
-	public static QueryExecutor createJDBCJenaModelQueryExecutor(String driver, String dsn, String username, String password, String graphName)
-	{
-		// load the driver class
-		try {
-			Class.forName(driver);
-		} catch ( ClassNotFoundException e ) {
-			throw new RuntimeException(e);
-		}
-		
-		// create a database connection
-		IDBConnection conn = new DBConnection(
-				dsn,
-				username,
-				password,
-				driver.matches("(?i).*mysql.*") ? "MySQL" : null
-		);
-		
-		// create a model maker with the given connection parameters
-		return new JenaModelQueryExecutor(ModelFactory.createModelRDBMaker(conn), graphName);
-	}
-	
 	/**
 	 * 
 	 * @param endpointURL the URL of the SPARQL endpoint
@@ -178,32 +123,49 @@ public class QueryExecutorFactory
 		return ourBindings;
 	}
 	
+	/**
+	 * A QueryExecutor backed by either a single RDF file (if constructed with
+	 * a non-null File) or a transient in-memory model (if constructed with
+	 * null). Jena's old ModelMaker abstraction, which this class used to be
+	 * built on, was removed years ago, along with the RDB (JDBC-backed)
+	 * model implementation it also supported; there's no replacement for the
+	 * latter, so JDBC-backed registries are no longer supported here.
+	 */
 	public static class JenaModelQueryExecutor implements QueryExecutor, UpdateQueryExecutor
 	{
-		private ModelMaker modelMaker;
-		private String modelName;
-		
-		public JenaModelQueryExecutor(ModelMaker modelMaker, String modelName)
+		private final File file;
+		private Model transientModel;
+
+		public JenaModelQueryExecutor(File file)
 		{
-			this.modelMaker = modelMaker;
-			this.modelName = modelName;
+			this.file = file;
 		}
-		
+
 		public Model getModel()
 		{
-			if (modelName != null) {
-				// this could possibly be replaced by maker.createModel(modelName, false);
-				try {	
-					return modelMaker.openModel(modelName);
-				} catch (DoesNotExistException e) {
-					return modelMaker.createModel(modelName);
-				}
+			if (file != null) {
+				Model model = ModelFactory.createDefaultModel();
+				if (file.isFile())
+					RDFDataMgr.read(model, file.getAbsolutePath());
+				return model;
 			} else {
-				// according to the JavaDoc, "Multiple calls will yield the *same* model"
-				return modelMaker.createDefaultModel();
+				if (transientModel == null)
+					transientModel = ModelFactory.createDefaultModel();
+				return transientModel;
 			}
 		}
-		
+
+		private void writeToFile(Model model) throws SADIException
+		{
+			if (file == null)
+				return;
+			try (java.io.OutputStream out = new java.io.FileOutputStream(file)) {
+				RDFDataMgr.write(out, model, RDFFormat.RDFXML_PRETTY);
+			} catch (java.io.IOException e) {
+				throw new SADIException(String.format("error writing registry model to %s", file), e);
+			}
+		}
+
 		/* (non-Javadoc)
 		 * @see org.sadiframework.utils.QueryExecutor#executeQuery(java.lang.String)
 		 */
@@ -221,8 +183,6 @@ public class QueryExecutorFactory
 				}
 			} catch (RuntimeException e) { // probably JenaException...
 				throw new SADIException(e.getMessage(), e);
-			} finally {
-				model.close();
 			}
 		}
 
@@ -242,8 +202,6 @@ public class QueryExecutorFactory
 				}
 			} catch (RuntimeException e) { // probably JenaException...
 				throw new SADIException(e.getMessage(), e);
-			} finally {
-				model.close();
 			}
 		}
 
@@ -257,20 +215,19 @@ public class QueryExecutorFactory
 			try {
 				UpdateRequest request = UpdateFactory.create(query);
 				UpdateAction.execute(request, model);
+				writeToFile(model);
 			} catch (RuntimeException e) { // probably JenaException...
 				throw new SADIException(e.getMessage(), e);
-			} finally {
-				model.close();
 			}
 		}
-		
+
 		/* (non-Javadoc)
 		 * @see java.lang.Object#toString()
 		 */
 		@Override
 		public String toString()
 		{
-			return String.format("%s(%s)", modelMaker.getClass(), modelName);
+			return file != null ? String.format("file(%s)", file) : "transient";
 		}
 	}
 	
@@ -293,9 +250,7 @@ public class QueryExecutorFactory
 		@Override
 		public List<Map<String, String>> executeQuery(String query) throws SADIException
 		{
-			QueryExecution qe = graphName != null ?
-					QueryExecutionFactory.sparqlService(endpointURL, query, graphName) :
-					QueryExecutionFactory.sparqlService(endpointURL, query);
+			QueryExecution qe = buildServiceQueryExecution(query);
 			try {
 				ResultSet resultSet = qe.execSelect();
 				return convertResults(resultSet);
@@ -313,9 +268,7 @@ public class QueryExecutorFactory
 		@Override
 		public Model executeConstructQuery(String query) throws SADIException
 		{
-			QueryExecution qe = graphName != null ?
-					QueryExecutionFactory.sparqlService(endpointURL, query, graphName) :
-					QueryExecutionFactory.sparqlService(endpointURL, query);
+			QueryExecution qe = buildServiceQueryExecution(query);
 			try {
 				return qe.execConstruct();
 			} catch (Exception e) {
@@ -324,6 +277,14 @@ public class QueryExecutorFactory
 			} finally {
 				qe.close();
 			}
+		}
+
+		private QueryExecution buildServiceQueryExecution(String queryString)
+		{
+			org.apache.jena.query.Query query = QueryFactory.create(queryString);
+			return graphName != null ?
+					QueryExecution.service(endpointURL).query(query).addDefaultGraphURI(graphName).build() :
+					QueryExecution.service(endpointURL).query(query).build();
 		}
 		
 		/* (non-Javadoc)

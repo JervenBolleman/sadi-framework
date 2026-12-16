@@ -1,32 +1,29 @@
 package org.sadiframework.client;
 
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.Collection;
 
-import org.apache.log4j.Logger;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.SADIException;
 import org.sadiframework.client.ServiceImpl;
-import org.sadiframework.utils.OwlUtils;
 
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.Restriction;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.ontology.Restriction;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
 
 public class ServiceImplTest
 {
 	@SuppressWarnings("unused")
-	private static final Logger log = Logger.getLogger(ServiceImplTest.class);
+	private static final Logger log = LoggerFactory.getLogger(ServiceImplTest.class);
 
 	private static final String DUMMY_SERVICE = "http://localhost/dummy";
 	private static final String DUMMY_NS = "http://sadiframework.org/test/dummy.owl#";
@@ -41,14 +38,14 @@ public class ServiceImplTest
 	static ServiceImpl service;
 	static Model inputModel;
 	
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 		service = createDummyService();
 		inputModel = createInputModel();
 	}
 	
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
 		service = null;
@@ -83,24 +80,10 @@ public class ServiceImplTest
 		return model;
 	}
 	
-	@Test
-	public void testOntology() throws Exception
-	{
-		OntModel model = OwlUtils.createDefaultReasoningModel();
-//		model.read(DUMMY_NS);
-//		OntClass inputClass = model.getOntClass(DUMMY_INPUT_CLASS);
-		OntClass inputClass = OwlUtils.getOntClassWithLoad(model, DUMMY_INPUT_CLASS);
-		assertNotNull(String.format("input class %s is undefined", DUMMY_INPUT_CLASS), inputClass);
-//		OntClass outputClass = model.getOntClass(DUMMY_OUTPUT_CLASS);
-		OntClass outputClass = OwlUtils.getOntClassWithLoad(model, DUMMY_OUTPUT_CLASS);
-		assertNotNull(String.format("output class %s is undefined", DUMMY_OUTPUT_CLASS), outputClass);
-		model.add(inputModel);
-		assertTrue(String.format("direct instance %s does not have type %s", DIRECT_INSTANCE, DUMMY_INPUT_CLASS),
-				model.getIndividual(DIRECT_INSTANCE).hasOntClass(inputClass));
-		assertTrue(String.format("indirect instance %s does not have type %s", INFERRED_INSTANCE, DUMMY_INPUT_CLASS),
-				model.getIndividual(INFERRED_INSTANCE).hasOntClass(inputClass));
-	}
-	
+	// see ServiceImplIT#testOntology for the equivalent test exercising
+	// OwlUtils.getOntClassWithLoad's network fetch of an undefined class's
+	// defining ontology...
+
 	@Test
 	public void testGetRestrictions() throws Exception
 	{
@@ -115,17 +98,17 @@ public class ServiceImplTest
 	@Test
 	public void testIsInputInstance() throws Exception
 	{
-		assertTrue("unrecognized direct input instance", service.isInputInstance(inputModel.getResource(DIRECT_INSTANCE)));
-		assertTrue("unrecognized inferred input instance", service.isInputInstance(inputModel.getResource(INFERRED_INSTANCE)));
-//		assertFalse("recognized input instance with no properties", service.isInputInstance(inputModel.getResource(DIRECT_INSTANCE_NO_PROPERTY)));
+		assertTrue(service.isInputInstance(inputModel.getResource(DIRECT_INSTANCE)), "unrecognized direct input instance");
+		assertTrue(service.isInputInstance(inputModel.getResource(INFERRED_INSTANCE)), "unrecognized inferred input instance");
+//		assertFalse(service.isInputInstance(inputModel.getResource(DIRECT_INSTANCE_NO_PROPERTY)), "recognized input instance with no properties");
 	}
 	
 	@Test
 	public void testDiscoverInputInstances() throws Exception
 	{
 		Collection<Resource> instances = service.discoverInputInstances(inputModel);
-		assertTrue("direct input instance not discovered", instances.contains(inputModel.getResource(DIRECT_INSTANCE)));
-		assertTrue("inferred input instance not discovered", instances.contains(inputModel.getResource(INFERRED_INSTANCE)));
-//		assertFalse("input instance with no properties discovered", instances.contains(inputModel.getResource(DIRECT_INSTANCE_NO_PROPERTY)));
+		assertTrue(instances.contains(inputModel.getResource(DIRECT_INSTANCE)), "direct input instance not discovered");
+		assertTrue(instances.contains(inputModel.getResource(INFERRED_INSTANCE)), "inferred input instance not discovered");
+//		assertFalse(instances.contains(inputModel.getResource(DIRECT_INSTANCE_NO_PROPERTY)), "input instance with no properties discovered");
 	}
 }

@@ -1,21 +1,22 @@
 package org.sadiframework.client;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.apache.commons.lang.time.StopWatch;
-import org.apache.log4j.Logger;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.apache.commons.lang3.time.StopWatch;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.client.Registry;
 import org.sadiframework.client.RegistryImpl;
 import org.sadiframework.client.Service;
@@ -24,16 +25,16 @@ import org.sadiframework.client.ServiceStatus;
 import org.sadiframework.utils.QueryExecutorFactory;
 
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.util.LocationMapper;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.util.LocationMapper;
 
-public class RegistryImplTest
+public class RegistryImplIT
 {
-	private static final Logger log = Logger.getLogger(RegistryImplTest.class);
+	private static final Logger log = LoggerFactory.getLogger(RegistryImplIT.class);
 	
 	private static final String TEST_REGISTRY_ENDPOINT = "http://biordf.net/sparql";
 	private static final String TEST_REGISTRY_GRAPH = "http://sadiframework.org/test/registry/";
@@ -48,24 +49,24 @@ public class RegistryImplTest
 	
 	StopWatch timer;
 	
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
-		LocationMapper.get().addAltEntry("http://sadiframework.org/examples/regression.owl", RegistryImplTest.class.getResource("/regression.owl").toExternalForm());
+		LocationMapper.get().addAltEntry("http://sadiframework.org/examples/regression.owl", RegistryImplIT.class.getResource("/regression.owl").toExternalForm());
 		registry = new RegistryImpl(QueryExecutorFactory.createSPARQLEndpointQueryExecutor(TEST_REGISTRY_ENDPOINT, TEST_REGISTRY_GRAPH));
 		
-		inputModel = ModelFactory.createMemModelMaker().createFreshModel();
-		inputModel.read( RegistryImplTest.class.getResourceAsStream("regression-input.rdf"), "");
+		inputModel = ModelFactory.createDefaultModel();
+		inputModel.read( RegistryImplIT.class.getResourceAsStream("regression-input.rdf"), "");
 	}
 	
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 		timer = new StopWatch();
 		timer.start();
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception
 	{
 		timer.stop();
@@ -75,13 +76,13 @@ public class RegistryImplTest
 	@Test
 	public void testGetService() throws Exception
 	{
-		assertNotNull(String.format("failed to find service %s", SERVICE_URI), registry.getService(SERVICE_URI));
+		assertNotNull(registry.getService(SERVICE_URI), String.format("failed to find service %s", SERVICE_URI));
 	}
 	
 	@Test
 	public void testGetAllServices() throws Exception
 	{
-		assertFalse("no services found in registry", registry.getAllServices().isEmpty());
+		assertFalse(registry.getAllServices().isEmpty(), "no services found in registry");
 	}
 	
 	@Test
@@ -106,57 +107,49 @@ public class RegistryImplTest
 	@Test
 	public void testGetServiceStatus() throws Exception
 	{
-		assertEquals("no service status in registry", ServiceStatus.OK, registry.getServiceStatus(SERVICE_URI));
+		assertEquals(ServiceStatus.OK, registry.getServiceStatus(SERVICE_URI), "no service status in registry");
 	}
 
 	@Test
 	public void testFindServicesByAttachedProperty() throws Exception
 	{
-		assertTrue(String.format("failed to find service %s matching predicate %s", SERVICE_URI, SERVICE_PREDICATE),
-				serviceCollectionContains(registry.findServicesByAttachedProperty(ResourceFactory.createProperty(SERVICE_PREDICATE)), SERVICE_URI));
+		assertTrue(serviceCollectionContains(registry.findServicesByAttachedProperty(ResourceFactory.createProperty(SERVICE_PREDICATE)), SERVICE_URI), String.format("failed to find service %s matching predicate %s", SERVICE_URI, SERVICE_PREDICATE));
 	}
 	
 	@Test
 	public void testFindServicesByInputClass() throws Exception
 	{
 		OntClass inputClass = registry.getService(SERVICE_URI).getInputClass();
-		assertTrue(String.format("failed to find service %s matching input class %s", SERVICE_URI, inputClass),
-				serviceCollectionContains(registry.findServicesByInputClass(inputClass), SERVICE_URI));
+		assertTrue(serviceCollectionContains(registry.findServicesByInputClass(inputClass), SERVICE_URI), String.format("failed to find service %s matching input class %s", SERVICE_URI, inputClass));
 	}
 	
 //	@Test
 //	public void testFindServicesByOutputClass() throws Exception
 //	{
 //		OntClass outputClass = registry.getService(SERVICE_URI).getOutputClass();
-//		assertTrue(String.format("failed to find service %s matching output class %s", SERVICE_URI, outputClass),
-//				serviceCollectionContains(registry.findServicesByOutputClass(outputClass), SERVICE_URI));
+//		assertTrue(//				serviceCollectionContains(registry.findServicesByOutputClass(outputClass), SERVICE_URI), String.format("failed to find service %s matching output class %s", SERVICE_URI, outputClass));
 //	}
 	
 	@Test
 	public void testFindServicesByConnectedClass() throws Exception
 	{
 		OntClass connectedClass = registry.getService(SERVICE_URI).getOutputClass().getOntModel().getOntClass(CONNECTED_CLASS);
-		assertTrue(String.format("failed to find service %s matching connected class %s", SERVICE_URI, connectedClass),
-				serviceCollectionContains(registry.findServicesByConnectedClass(connectedClass), SERVICE_URI));
+		assertTrue(serviceCollectionContains(registry.findServicesByConnectedClass(connectedClass), SERVICE_URI), String.format("failed to find service %s matching connected class %s", SERVICE_URI, connectedClass));
 	}
 	
 	@Test
 	public void testDiscoverServicesResource() throws Exception
 	{
-		assertTrue(String.format("failed to find service %s from input %s", SERVICE_URI, DIRECT_INPUT_INSTANCE),
-				serviceCollectionContains(registry.discoverServices(inputModel.getResource(DIRECT_INPUT_INSTANCE)), SERVICE_URI));
-		assertTrue(String.format("failed to find service %s from input %s", SERVICE_URI, INFERRED_INPUT_INSTANCE),
-				serviceCollectionContains(registry.discoverServices(inputModel.getResource(INFERRED_INPUT_INSTANCE)), SERVICE_URI));
+		assertTrue(serviceCollectionContains(registry.discoverServices(inputModel.getResource(DIRECT_INPUT_INSTANCE)), SERVICE_URI), String.format("failed to find service %s from input %s", SERVICE_URI, DIRECT_INPUT_INSTANCE));
+		assertTrue(serviceCollectionContains(registry.discoverServices(inputModel.getResource(INFERRED_INPUT_INSTANCE)), SERVICE_URI), String.format("failed to find service %s from input %s", SERVICE_URI, INFERRED_INPUT_INSTANCE));
 	}
 
 	@Test
 	public void testDiscoverServicesModel() throws Exception
 	{
 		Collection<? extends ServiceInputPair> pairs = registry.discoverServices(inputModel);
-		assertTrue("failed to find direct service input pair",
-				serviceInputPairCollectionContains(pairs, SERVICE_URI, DIRECT_INPUT_INSTANCE));
-		assertTrue("failed to find inferred service input pair",
-				serviceInputPairCollectionContains(pairs, SERVICE_URI, INFERRED_INPUT_INSTANCE));
+		assertTrue(serviceInputPairCollectionContains(pairs, SERVICE_URI, DIRECT_INPUT_INSTANCE), "failed to find direct service input pair");
+		assertTrue(serviceInputPairCollectionContains(pairs, SERVICE_URI, INFERRED_INPUT_INSTANCE), "failed to find inferred service input pair");
 	}
 
 	@Test
@@ -165,9 +158,9 @@ public class RegistryImplTest
 	{
 		Collection<String> predicates;
 		predicates = registry.findPredicatesBySubject(inputModel.getResource(DIRECT_INPUT_INSTANCE));
-		assertTrue("failed to find predicate for direct input", predicates.contains(SERVICE_PREDICATE));
+		assertTrue(predicates.contains(SERVICE_PREDICATE), "failed to find predicate for direct input");
 		predicates = registry.findPredicatesBySubject(inputModel.getResource(INFERRED_INPUT_INSTANCE));
-		assertTrue("failed to find predicate for inferred input", predicates.contains(SERVICE_PREDICATE));
+		assertTrue(predicates.contains(SERVICE_PREDICATE), "failed to find predicate for inferred input");
 	}
 	
 //	public void testFindServicesByAttachedPropertyLabel() throws Exception

@@ -17,9 +17,9 @@
     <sadi.svnName>sadi.client</sadi.svnName>
   </properties>
   <scm>
-    <url>http://code.google.com/p/sadi/source/browse/#svn/trunk/${sadi.svnName}</url>
-    <connection>scm:svn:http://sadi.googlecode.com/svn/trunk/${sadi.svnName}</connection>
-    <developerConnection>scm:svn:https://sadi.googlecode.com/svn/trunk/${sadi.svnName}</developerConnection>
+    <url>https://github.com/sadiframework/svn-import</url>
+    <connection>scm:git:git@github.com:sadiframework/svn-import.git</connection>
+    <developerConnection>scm:git:git@github.com:sadiframework/svn-import.git</developerConnection>
   </scm>
   <build>
     <plugins>
@@ -46,13 +46,23 @@
     <dependency>
       <groupId>org.reflections</groupId>
       <artifactId>reflections</artifactId>
-      <version>0.9.5</version>
+      <version>0.10.2</version>
     </dependency>
     <!-- test-only dependencies -->
     <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>4.1</version>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.platform</groupId>
+      <artifactId>junit-platform-launcher</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-reload4j</artifactId>
+      <version>2.0.20</version>
       <scope>test</scope>
     </dependency>
   </dependencies>

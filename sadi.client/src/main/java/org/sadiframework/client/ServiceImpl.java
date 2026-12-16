@@ -11,11 +11,10 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
-import org.apache.http.Header;
-import org.apache.http.HttpException;
-import org.apache.http.HttpResponse;
-import org.apache.http.client.params.ClientPNames;
-import org.apache.log4j.Logger;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.apache.hc.core5.http.Header;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.SADIException;
 import org.sadiframework.client.testing.TestCase;
 import org.sadiframework.service.ontology.AbstractServiceOntologyHelper;
@@ -29,19 +28,19 @@ import org.sadiframework.utils.http.HttpUtils;
 import org.sadiframework.utils.http.HttpUtils.HttpStatusException;
 
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.Restriction;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.Statement;
-import com.hp.hpl.jena.rdf.model.StmtIterator;
-import com.hp.hpl.jena.shared.DoesNotExistException;
-import com.hp.hpl.jena.shared.JenaException;
-import com.hp.hpl.jena.vocabulary.RDF;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.Restriction;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.rdf.model.StmtIterator;
+import org.apache.jena.shared.DoesNotExistException;
+import org.apache.jena.shared.JenaException;
+import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.RDFS;
 
 /**
  * The native SADI Service class.
@@ -51,7 +50,7 @@ import com.hp.hpl.jena.vocabulary.RDFS;
 public class ServiceImpl extends ServiceBase
 {
 	private static final long serialVersionUID = 1L;
-	private static final Logger log = Logger.getLogger(ServiceImpl.class);
+	private static final Logger log = LoggerFactory.getLogger(ServiceImpl.class);
 	
 	Model model;
 	OntModel ontModel;
@@ -75,8 +74,8 @@ public class ServiceImpl extends ServiceBase
 			ontModel = ModelFactory.createOntologyModel();
 		}
 		errorHandler = new QueryableErrorHandler();
-		model.getReader().setErrorHandler(errorHandler);
-		ontModel.getReader().setErrorHandler(errorHandler);
+		model.getReader("RDF/XML").setErrorHandler(errorHandler);
+		ontModel.getReader("RDF/XML").setErrorHandler(errorHandler);
 	}
 	
 	void loadServiceModel() throws SADIException
@@ -311,21 +310,20 @@ public class ServiceImpl extends ServiceBase
 	 * the amount of time suggested by the service between redirects.
 	 * @param url the URL from which to fetch data
 	 * @return an InputStream
-	 * @throws HttpException
 	 * @throws IOException
 	 */
 	static InputStream fetchAsyncData(String url) throws IOException
 	{
 		HttpClient client = new HttpClient();
-		client.getParams().setParameter(ClientPNames.HANDLE_REDIRECTS, false);
+		client.setFollowRedirects(false);
 
 		Map<String,String> headers = new HashMap<String,String>();
 		headers.put("Accept", ContentType.RDF_XML.getHTTPHeader());
 		
 		while (true) {
 			log.debug("fetching asynchronous data from " + url);
-			HttpResponse response = client.GET(new URL(url), null, headers);
-			int statusCode = response.getStatusLine().getStatusCode();
+			CloseableHttpResponse response = client.GET(new URL(url), null, headers);
+			int statusCode = response.getCode();
 			if (statusCode == 202 || (statusCode >= 300 && statusCode < 400)) {
 				response.getEntity().getContent().close();
 				long toSleep = 10000; // sleep for ten seconds by default
@@ -348,7 +346,7 @@ public class ServiceImpl extends ServiceBase
 					log.trace("sleeping " + toSleep + "ms before following redirect");
 					Thread.sleep(toSleep);
 				} catch (InterruptedException e) {
-					log.warn(e);
+					log.warn("interrupted while sleeping before retry", e);
 				}
 				// get new location...
 //				String newURL = HttpUtils.getHeaderValue(method, "Location");

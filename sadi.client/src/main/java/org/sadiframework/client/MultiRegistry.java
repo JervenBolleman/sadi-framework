@@ -4,13 +4,14 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.SADIException;
 
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
 
 /**
  * A class that aggregates results from several Registry objects.
@@ -18,7 +19,7 @@ import com.hp.hpl.jena.rdf.model.Resource;
  */
 public class MultiRegistry implements Registry
 {
-	public static final Logger log = Logger.getLogger(MultiRegistry.class);
+	public static final Logger log = LoggerFactory.getLogger(MultiRegistry.class);
 	
 	List<Registry> registries;
 	
@@ -107,7 +108,7 @@ public class MultiRegistry implements Registry
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.client.Registry#findServicesByAttachedProperty(com.hp.hpl.jena.rdf.model.Property)
+	 * @see org.sadiframework.client.Registry#findServicesByAttachedProperty(org.apache.jena.rdf.model.Property)
 	 */
 	@Override
 	public Collection<Service> findServicesByAttachedProperty(final Property property) throws SADIException
@@ -120,7 +121,7 @@ public class MultiRegistry implements Registry
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.client.Registry#findServicesByInputClass(com.hp.hpl.jena.rdf.model.Resource)
+	 * @see org.sadiframework.client.Registry#findServicesByInputClass(org.apache.jena.rdf.model.Resource)
 	 */
 	@Override
 	public Collection<Service> findServicesByInputClass(final Resource clazz) throws SADIException
@@ -133,7 +134,7 @@ public class MultiRegistry implements Registry
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.client.Registry#findServicesByConnectedClass(com.hp.hpl.jena.rdf.model.Resource)
+	 * @see org.sadiframework.client.Registry#findServicesByConnectedClass(org.apache.jena.rdf.model.Resource)
 	 */
 	@Override
 	public Collection<Service> findServicesByConnectedClass(final Resource clazz) throws SADIException
@@ -146,7 +147,7 @@ public class MultiRegistry implements Registry
 	}
 
 	/* (non-Javadoc)
-     * @see org.sadiframework.registry.Registry#findServices(com.hp.hpl.jena.rdf.model.Resource, java.lang.String)
+     * @see org.sadiframework.registry.Registry#findServices(org.apache.jena.rdf.model.Resource, java.lang.String)
      */
 	/** @deprecated */
 	public Collection<Service> findServices(final Resource subject, final String predicate)
@@ -172,7 +173,7 @@ public class MultiRegistry implements Registry
 	}
 
 	/* (non-Javadoc)
-     * @see org.sadiframework.registry.Registry#findPredicatesBySubject(com.hp.hpl.jena.rdf.model.Resource)
+     * @see org.sadiframework.registry.Registry#findPredicatesBySubject(org.apache.jena.rdf.model.Resource)
      */
 	/** @deprecated */
 	public Collection<String> findPredicatesBySubject(final Resource subject)
@@ -185,7 +186,7 @@ public class MultiRegistry implements Registry
 	}
 
 	/* (non-Javadoc)
-     * @see org.sadiframework.registry.Registry#discoverServices(com.hp.hpl.jena.rdf.model.Resource)
+     * @see org.sadiframework.registry.Registry#discoverServices(org.apache.jena.rdf.model.Resource)
      */
 	public Collection<Service> discoverServices(final Resource subject)
 	{
@@ -197,7 +198,7 @@ public class MultiRegistry implements Registry
 	}
 
 	/* (non-Javadoc)
-     * @see org.sadiframework.registry.Registry#discoverServices(com.hp.hpl.jena.rdf.model.Model)
+     * @see org.sadiframework.registry.Registry#discoverServices(org.apache.jena.rdf.model.Model)
      */
 	public Collection<ServiceInputPair> discoverServices(final Model model)
 	{

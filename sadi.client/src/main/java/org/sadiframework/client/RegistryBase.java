@@ -10,19 +10,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.apache.commons.configuration.Configuration;
+import org.apache.commons.configuration2.Configuration;
 import org.apache.commons.io.IOUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.SADIException;
 import org.sadiframework.utils.QueryExecutor;
 import org.sadiframework.utils.QueryExecutorFactory;
 import org.sadiframework.utils.SPARQLStringUtils;
 
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntProperty;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntProperty;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
 
 /**
  * @author Luke McCarthy
@@ -129,7 +130,7 @@ public abstract class RegistryBase implements Registry
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.client.Registry#findServicesByAttachedProperty(com.hp.hpl.jena.rdf.model.Property)
+	 * @see org.sadiframework.client.Registry#findServicesByAttachedProperty(org.apache.jena.rdf.model.Property)
 	 */
 	@Override
 	public Collection<? extends Service> findServicesByAttachedProperty(Property property) throws SADIException
@@ -168,7 +169,7 @@ public abstract class RegistryBase implements Registry
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.client.Registry#findServicesByConnectedClass(com.hp.hpl.jena.rdf.model.Resource)
+	 * @see org.sadiframework.client.Registry#findServicesByConnectedClass(org.apache.jena.rdf.model.Resource)
 	 */
 	@Override
 	public Collection<? extends Service> findServicesByConnectedClass(Resource clazz) throws SADIException

@@ -2,20 +2,21 @@ package org.sadiframework.client.testing;
 
 import java.io.IOException;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.beans.TestCaseBean;
 import org.sadiframework.utils.RdfUtils;
 
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.util.ResourceUtils;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.util.ResourceUtils;
 
 public class TestCase
 {
-	private static final Logger log = Logger.getLogger(TestCase.class);
+	private static final Logger log = LoggerFactory.getLogger(TestCase.class);
 	
 	Model inputModel;
 	Model expectedOutputModel;

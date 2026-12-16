@@ -5,12 +5,13 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.commons.configuration.Configuration;
-import org.apache.commons.configuration.ConfigurationException;
-import org.apache.commons.configuration.ConversionException;
-import org.apache.commons.configuration.PropertiesConfiguration;
-import org.apache.commons.lang.time.StopWatch;
-import org.apache.log4j.Logger;
+import org.apache.commons.configuration2.Configuration;
+import org.apache.commons.configuration2.builder.fluent.Configurations;
+import org.apache.commons.configuration2.ex.ConfigurationException;
+import org.apache.commons.configuration2.ex.ConversionException;
+import org.apache.commons.lang3.time.StopWatch;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.reflections.Reflections;
 
 /**
@@ -26,7 +27,7 @@ import org.reflections.Reflections;
  */
 public class Config extends org.sadiframework.Config
 {
-	private static final Logger log = Logger.getLogger(Config.class);
+	private static final Logger log = LoggerFactory.getLogger(Config.class);
 	
 	protected static final String DEFAULT_PROPERTIES_FILENAME = "sadi.client.properties";
 	protected static final String LOCAL_PROPERTIES_FILENAME = "sadi.properties";
@@ -69,7 +70,7 @@ public class Config extends org.sadiframework.Config
 		for (Class<? extends Config> c: reflections.getSubTypesOf(Config.class)) {
 			try {
 				String props = (String)c.getField("DEFAULT_PROPERTIES_FILENAME").get(null);
-				addConfiguration(new PropertiesConfiguration(props));
+				addConfiguration(new Configurations().properties(props));
 			} catch (SecurityException e) {
 				log.error(String.format("%s.DEFAULT_PROPERTIES_FILENAME is not accessible", c));
 			} catch (NoSuchFieldException e) {
@@ -110,7 +111,7 @@ public class Config extends org.sadiframework.Config
 	{
 		synchronized(this) {
 			if (priorityList == null) {
-				priorityList = buildPriorityList(getRegistryMap(), getList(REGISTRY_PRIORITY_KEY));
+				priorityList = buildPriorityList(getRegistryMap(), getList(String.class, REGISTRY_PRIORITY_KEY));
 			}
 			return priorityList;
 		}

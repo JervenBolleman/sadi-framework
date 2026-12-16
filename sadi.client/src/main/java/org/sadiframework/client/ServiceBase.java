@@ -5,16 +5,17 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Iterator;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.SADIException;
 import org.sadiframework.beans.ServiceBean;
 
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.OntResource;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.OntResource;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Resource;
 
 /**
  * An abstract class that naively implements most of the invocation methods
@@ -55,7 +56,7 @@ public abstract class ServiceBase extends ServiceBean implements Service
 //	}
 	
 	/* (non-Javadoc)
-     * @see org.sadiframework.client.Service#invokeService(com.hp.hpl.jena.rdf.model.Resource)
+     * @see org.sadiframework.client.Service#invokeService(org.apache.jena.rdf.model.Resource)
      */
 	public Model invokeService(Resource inputNode) throws ServiceInvocationException
 	{
@@ -74,7 +75,7 @@ public abstract class ServiceBase extends ServiceBean implements Service
 //	}
 	
 	/* (non-Javadoc)
-     * @see org.sadiframework.client.Service#isInputInstance(com.hp.hpl.jena.rdf.model.Resource)
+     * @see org.sadiframework.client.Service#isInputInstance(org.apache.jena.rdf.model.Resource)
      */
 	@Override
 	public boolean isInputInstance(Resource resource) throws SADIException
@@ -97,7 +98,7 @@ public abstract class ServiceBase extends ServiceBean implements Service
 	}
 	
 	/* (non-Javadoc)
-     * @see org.sadiframework.client.Service#discoverInputInstances(com.hp.hpl.jena.rdf.model.Model)
+     * @see org.sadiframework.client.Service#discoverInputInstances(org.apache.jena.rdf.model.Model)
      */
 	@Override
 	public synchronized Collection<Resource> discoverInputInstances(Model inputModel) throws SADIException
