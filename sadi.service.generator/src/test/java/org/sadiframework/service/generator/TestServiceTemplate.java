@@ -1,33 +1,30 @@
 package org.sadiframework.service.generator;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.nio.charset.StandardCharsets;
 
-import junit.framework.TestCase;
+import javax.tools.JavaCompiler;
+import javax.tools.ToolProvider;
 
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.StringUtils;
+import org.junit.jupiter.api.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.beans.ServiceBean;
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.OntModelSpec;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.OntModelSpec;
+import org.apache.jena.rdf.model.ModelFactory;
 
-public class TestServiceTemplate extends TestCase
+public class TestServiceTemplate
 {
-	private static final Logger log = Logger.getLogger(TestServiceTemplate.class);
-	
-	protected void setUp() throws Exception
-	{
-		super.setUp();
-	}
+	private static final Logger log = LoggerFactory.getLogger(TestServiceTemplate.class);
 
-	protected void tearDown() throws Exception
-	{
-		super.tearDown();
-	}
-	
-	@SuppressWarnings("restriction")
+	@Test
 	public void testServiceTemplate() throws Exception
 	{
 		OntModel model = ModelFactory.createOntologyModel(OntModelSpec.OWL_MEM);
@@ -49,7 +46,10 @@ public class TestServiceTemplate extends TestCase
 		new GenerateService().writeClassFile(classFile, serviceClass, inputClass, outputClass, serviceBean, false);
 		String[] args = new String[] { "-d", sourcePackage.getParent(), classFile.getAbsolutePath() };
 		log.debug(String.format("executing javac with args %s", StringUtils.join(args, " ")));
-		int status = com.sun.tools.javac.Main.compile(args);
-		assertEquals(String.format("javac returned status %d", status), 0, status);
+		JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+		ByteArrayOutputStream compilerOutput = new ByteArrayOutputStream();
+		int status = compiler.run(null, null, compilerOutput, args);
+		assertEquals(0, status, String.format("javac returned status %d:\n%s", status,
+				compilerOutput.toString(StandardCharsets.UTF_8)));
 	}
 }

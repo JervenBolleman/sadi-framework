@@ -21,16 +21,19 @@ import java.util.regex.Pattern;
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 
-import org.apache.commons.configuration.Configuration;
-import org.apache.commons.configuration.ConfigurationException;
-import org.apache.commons.configuration.PropertiesConfiguration;
-import org.apache.commons.configuration.SubsetConfiguration;
-import org.apache.commons.lang.StringEscapeUtils;
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.lang.WordUtils;
+import org.apache.commons.configuration2.Configuration;
+import org.apache.commons.configuration2.ex.ConfigurationException;
+import org.apache.commons.configuration2.PropertiesConfiguration;
+import org.apache.commons.configuration2.SubsetConfiguration;
+import org.apache.commons.configuration2.io.FileHandler;
+import org.apache.commons.lang3.StringEscapeUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.text.WordUtils;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
 import org.apache.velocity.VelocityContext;
 import org.apache.velocity.app.Velocity;
@@ -52,121 +55,121 @@ import org.sadiframework.service.validation.ValidationWarning;
 import org.sadiframework.utils.OwlUtils;
 import org.sadiframework.utils.SPARQLStringUtils;
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.OntProperty;
-import com.hp.hpl.jena.ontology.Restriction;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.ResIterator;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.shared.JenaException;
-import com.hp.hpl.jena.util.FileUtils;
-import com.hp.hpl.jena.vocabulary.RDF;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.OntProperty;
+import org.apache.jena.ontology.Restriction;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.ResIterator;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.shared.JenaException;
+import org.apache.jena.util.FileUtils;
+import org.apache.jena.vocabulary.RDF;
 
 /**
  * A goal that generates the skeleton of a SADI service.
  * @author Luke McCarthy
- * @goal generate-service
  */
+@Mojo(name = "generate-service")
 public class GenerateService extends AbstractMojo
 {
 	private static final String SERVICE_PROPERTIES = "src/main/resources/sadi.properties";
 	private static final String SOURCE_DIRECTORY = "src/main/java";
 	private static final String WEB_XML_PATH = "src/main/webapp/WEB-INF/web.xml";
 	private static final String INDEX_PATH = "src/main/webapp/index.jsp";
-	
+
 	/**
 	 * The name of the service, which will also be used in the path to the
 	 * service servlet. This parameter is required.
-	 * @parameter expression="${serviceName}"
 	 */
+	@Parameter(property = "serviceName")
 	private String serviceName;
 	private static final String SERVICE_NAME_KEY = "serviceName"; // different than properties
-	
+
 	/**
 	 * The fully-qualified name of the Java class that will implement the
 	 * service. This parameter is required.
-	 * @parameter expression="${serviceClass}"
 	 */
+	@Parameter(property = "serviceClass")
 	private String serviceClass;
 	private static final String SERVICE_CLASS_KEY = "serviceClass";
-	
+
 	/**
 	 * The URL of the service. This parameter is optional and not normally
 	 * required, except in certain baroque network configurations.
-	 * @parameter expression="${serviceURL}"
 	 */
+	@Parameter(property = "serviceURL")
 	private String serviceURL;
 //	private static final String SERVICE_URL_KEY = "serviceURL"; // different than properties
-	
+
 	/**
 	 * A URL or local path to a service description in RDF. This parameter is
 	 * optional, but can be used instead of specifying all of the other
 	 * parameters separately.
-	 * @parameter expression="${serviceRDF}"
 	 */
+	@Parameter(property = "serviceRDF")
 	private String serviceRDF;
 //	private static final String SERVICE_RDF_KEY = "serviceRDF"; // different than properties
-	
+
 	/**
 	 * The service description. This parameter is optional.
-	 * @parameter expression="${serviceDescription}"
 	 */
+	@Parameter(property = "serviceDescription")
 	private String description;
 //	private static final String SERVICE_DESCRIPTION_KEY = "serviceDescription"; // different than properties
-	
+
 	/**
 	 * The service provider. This parameter is optional.
-	 * @parameter expression="${serviceProvider}"
 	 */
+	@Parameter(property = "serviceProvider")
 	private String serviceProvider;
 //	private static final String SERVICE_PROVIDER_KEY = "serviceProvider";
-	
+
 	/**
 	 * A contact email address for the service. This parameter is required.
-	 * @parameter expression="${contactEmail}"
 	 */
+	@Parameter(property = "contactEmail")
 	private String contactEmail;
 //	private static final String CONTACT_EMAIL_KEY = "contactEmail";
-	
+
 	/**
 	 * Whether or not the service is authoritative. This parameter is optional,
 	 * defaulting to false.
-	 * @parameter expression="${authoritative}" default-value="false"
 	 */
+	@Parameter(property = "authoritative", defaultValue = "false")
 	private boolean authoritative;
 //	private static final String AUTHORITATIVE_KEY = "authoritative";
-	
-	
+
+
 	/**
 	 * Whether or not the service is asynchronous.  This parameter is optional,
 	 * defaulting to false.
-	 * @parameter expression="${async}" default-value="false"
 	 */
+	@Parameter(property = "async", defaultValue = "false")
 	private boolean async;
-	
+
 	/**
 	 * The URI of the service input class. This parameter is required
 	 * and the URI must resolve to an OWL class definition.
-	 * @parameter expression="${inputClass}"
 	 */
+	@Parameter(property = "inputClass")
 	private String inputClassURI;
 //	private static final String INPUT_CLASS_KEY = "inputClass";
-	
+
 	/**
 	 * The URI of the service output class. This parameter is required
 	 * and the URI must resolve to an OWL class definition.
-	 * @parameter expression="${outputClass}"
 	 */
+	@Parameter(property = "outputClass")
 	private String outputClassURI;
 //	private static final String OUTPUT_CLASS_KEY = "outputClass";
-	
+
 	/**
 	 * The URI of the service parameter class. This parameter is optional,
 	 * but if specified the URI must resolve to an OWL class definition.
-	 * @parameter expression="${parameterClass}"
 	 */
+	@Parameter(property = "parameterClass")
 	private String parameterClassURI;
 //	private static final String PARAMETER_CLASS_KEY = "parameterClass";
 	
@@ -570,7 +573,7 @@ public class GenerateService extends AbstractMojo
 		createPath(outfile);
 		FileWriter writer = new FileWriter(outfile);
 		try {
-			properties.save(writer);
+			new FileHandler(properties).save(writer);
 		} catch (ConfigurationException e) {
 			throw new IOException(e.getMessage());
 		} finally {

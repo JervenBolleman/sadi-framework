@@ -7,12 +7,13 @@ import java.io.InputStreamReader;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
+import org.apache.maven.plugins.annotations.Mojo;
 
 /**
  * A goal that describes the goals and parameters of the plugin.
  * @author Luke McCarthy
- * @goal help
  */
+@Mojo(name = "help")
 public class Help extends AbstractMojo
 {
 	@Override
