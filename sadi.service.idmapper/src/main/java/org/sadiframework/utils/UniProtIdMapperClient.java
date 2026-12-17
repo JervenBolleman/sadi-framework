@@ -8,18 +8,18 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
-import org.apache.http.Header;
-import org.apache.http.HttpException;
-import org.apache.http.HttpResponse;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.apache.hc.core5.http.Header;
+import org.apache.hc.core5.http.HttpException;
 
 import org.sadiframework.utils.http.HttpUtils;
 
 public class UniProtIdMapperClient {
 
-	private static final Log log = LogFactory.getLog(UniProtIdMapperClient.class);
+	private static final Logger log = LoggerFactory.getLogger(UniProtIdMapperClient.class);
 	private static final String UNIPROT_MAPPING_SERVICE_URL = "http://www.uniprot.org/mapping/";
 
 	static public Map<String,String> invoke(String inputUniprotNamespace, String outputUniprotNamespace, Collection<String> inputIds) throws IOException
@@ -48,28 +48,29 @@ public class UniProtIdMapperClient {
 		params.put("format", "tab");
 		params.put("query", StringUtils.join(inputIds, ','));
 		log.info(String.format("posting %d input %s IDs to %s", inputIds.size(), inputUniprotNamespace, UNIPROT_MAPPING_SERVICE_URL));
-		HttpResponse response = HttpUtils.POST(new URL(UNIPROT_MAPPING_SERVICE_URL), params);
+		CloseableHttpResponse response = HttpUtils.POST(new URL(UNIPROT_MAPPING_SERVICE_URL), params);
 
 		// 302 redirect to result URL
 
-		int statusCode = response.getStatusLine().getStatusCode();
+		int statusCode = response.getCode();
 		if (statusCode != 302)
-			throw new RuntimeException(String.format("unexpected response from UniProt ID mapping service: %s", response.getStatusLine()));
+			throw new RuntimeException(String.format("unexpected response from UniProt ID mapping service: %s", response.getReasonPhrase()));
 		Header locationHeader = response.getFirstHeader("Location");
 		if (locationHeader == null)
 			throw new RuntimeException(new HttpException("no Location header in HTTP 302 redirect!"));
 		URL url = new URL(locationHeader.getValue());
 		log.info(String.format("retrieving result from %s", url));
 		response = HttpUtils.GET(url);
-		statusCode = response.getStatusLine().getStatusCode();
+		statusCode = response.getCode();
 		if (HttpUtils.isHttpError(statusCode) || statusCode != 200)
-			throw new RuntimeException(String.format("unexpected response from UniProt ID mapping service: %s", response.getStatusLine()));
+			throw new RuntimeException(String.format("unexpected response from UniProt ID mapping service: %s", response.getReasonPhrase()));
 
 		// parse result document (tab-separated table with 2 cols)
 
 		log.info("parsing response");
-		Header encodingHeader = response.getEntity().getContentEncoding();
-		String encoding = (encodingHeader == null) ? "ISO-8859-1" : encodingHeader.getValue();
+		String encoding = response.getEntity().getContentEncoding();
+		if (encoding == null)
+			encoding = "ISO-8859-1";
 		BufferedReader mapping = new BufferedReader(new InputStreamReader(response.getEntity().getContent(), encoding));
 		String line;
 		boolean seenHeaderLine = false;

@@ -6,21 +6,22 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 
-import org.apache.commons.configuration.Configuration;
-import org.apache.commons.configuration.ConfigurationException;
-import org.apache.commons.configuration.PropertiesConfiguration;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.apache.commons.configuration2.Configuration;
+import org.apache.commons.configuration2.PropertiesConfiguration;
+import org.apache.commons.configuration2.builder.fluent.Configurations;
+import org.apache.commons.configuration2.ex.ConfigurationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
 import com.google.common.collect.Maps;
-import com.hp.hpl.jena.shared.PrefixMapping;
-import com.hp.hpl.jena.shared.impl.PrefixMappingImpl;
+import org.apache.jena.shared.PrefixMapping;
+import org.apache.jena.shared.impl.PrefixMappingImpl;
 
 public class Config
 {
-	protected static final Log log = LogFactory.getLog(Config.class);
+	protected static final Logger log = LoggerFactory.getLogger(Config.class);
 	public static final String CONFIG_FILENAME = "idmapper.properties";
 	public static final String CONFIG_URI_PREFIX_SUBSET = "uri.prefix";
 	public static final String CONFIG_NAMESPACE_SUBSET = "uniprot.namespace";
@@ -33,7 +34,7 @@ public class Config
 
 	protected Config() {
 		try {
-			config = new PropertiesConfiguration(CONFIG_FILENAME);
+			config = new Configurations().properties(CONFIG_FILENAME);
 		} catch (ConfigurationException e) {
 			log.warn(String.format("error reading %s: %s", CONFIG_FILENAME, e));
 			config = new PropertiesConfiguration();

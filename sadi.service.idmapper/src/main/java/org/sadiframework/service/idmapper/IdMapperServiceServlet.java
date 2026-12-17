@@ -6,13 +6,13 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.commons.io.IOUtils;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.ServiceDescription;
 import org.sadiframework.beans.ServiceBean;
 import org.sadiframework.service.AsynchronousServiceServlet;
@@ -22,15 +22,15 @@ import org.sadiframework.utils.LSRNUtils;
 import org.sadiframework.utils.UniProtIdMapperClient;
 import org.stringtemplate.v4.ST;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
 
 @URI("http://sadiframework.org/sadi-idmapper/")
 public class IdMapperServiceServlet extends AsynchronousServiceServlet
 {
 	private static final long serialVersionUID = 1L;
-	private static final Log log = LogFactory.getLog(IdMapperServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(IdMapperServiceServlet.class);
 
 	protected String inputLSRNNamespace;
 	protected String outputLSRNNamespace;

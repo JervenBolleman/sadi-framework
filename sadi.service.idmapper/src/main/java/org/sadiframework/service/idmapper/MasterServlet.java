@@ -6,19 +6,20 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.commons.io.IOUtils;
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.idmapper.Config.LSRNNamespacePair;
 import org.stringtemplate.v4.ST;
 
 public class MasterServlet extends HttpServlet
 {
-	private static final Logger log = Logger.getLogger(MasterServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(MasterServlet.class);
 	private static final long serialVersionUID = 1L;
 
 	private Map<LSRNNamespacePair,IdMapperServiceServlet> servletMap;
