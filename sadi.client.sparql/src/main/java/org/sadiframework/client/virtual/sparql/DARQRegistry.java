@@ -1,4 +1,4 @@
-package ca.wilkinsonlab.sadi.client.virtual.sparql;
+package org.sadiframework.client.virtual.sparql;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -10,36 +10,36 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.apache.commons.configuration.Configuration;
-import org.apache.log4j.Logger;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.configuration2.Configuration;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.apache.commons.lang3.StringUtils;
 
-import ca.wilkinsonlab.sadi.SADIException;
-import ca.wilkinsonlab.sadi.client.RegistryBase;
-import ca.wilkinsonlab.sadi.client.RegistrySearchCriteria;
-import ca.wilkinsonlab.sadi.client.Service;
-import ca.wilkinsonlab.sadi.client.ServiceInputPair;
-import ca.wilkinsonlab.sadi.client.ServiceStatus;
-import ca.wilkinsonlab.sadi.utils.QueryExecutor;
-import ca.wilkinsonlab.sadi.utils.SPARQLStringUtils;
+import org.sadiframework.SADIException;
+import org.sadiframework.client.RegistryBase;
+import org.sadiframework.client.RegistrySearchCriteria;
+import org.sadiframework.client.Service;
+import org.sadiframework.client.ServiceInputPair;
+import org.sadiframework.client.ServiceStatus;
+import org.sadiframework.utils.QueryExecutor;
+import org.sadiframework.utils.SPARQLStringUtils;
 
-import com.hp.hpl.jena.graph.Node;
-import com.hp.hpl.jena.graph.Triple;
-import com.hp.hpl.jena.graph.test.NodeCreateUtils;
-import com.hp.hpl.jena.ontology.OntProperty;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.sparql.util.NodeFactory;
+import org.apache.jena.graph.Node;
+import org.apache.jena.graph.Triple;
+import org.apache.jena.ontology.OntProperty;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.sparql.util.NodeFactoryExtra;
 
 /**
  * @author Ben Vandervalk
  */
 public class DARQRegistry extends RegistryBase implements SPARQLRegistry 
 {
-	protected static final Logger log = Logger.getLogger(DARQRegistry.class);
+	protected static final Logger log = LoggerFactory.getLogger(DARQRegistry.class);
 
 	public DARQRegistry(Configuration config) throws IOException 
 	{
@@ -52,7 +52,7 @@ public class DARQRegistry extends RegistryBase implements SPARQLRegistry
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.RegistryBase#createService(java.lang.String)
+	 * @see org.sadiframework.client.RegistryBase#createService(java.lang.String)
 	 */
 	@Override
 	protected Service createService(String serviceURI) throws SADIException 
@@ -66,7 +66,7 @@ public class DARQRegistry extends RegistryBase implements SPARQLRegistry
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.RegistryBase#getLog()
+	 * @see org.sadiframework.client.RegistryBase#getLog()
 	 */
 	@Override
 	protected Logger getLog() 
@@ -75,7 +75,7 @@ public class DARQRegistry extends RegistryBase implements SPARQLRegistry
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.virtual.sparql.SPARQLRegistry#findEndpointsByTriplePattern(com.hp.hpl.jena.graph.Triple)
+	 * @see org.sadiframework.client.virtual.sparql.SPARQLRegistry#findEndpointsByTriplePattern(org.apache.jena.graph.Triple)
 	 */
 	@Override
 	public Collection<SPARQLEndpoint> findSPARQLEndpointsByTriplePattern(Triple triplePattern) throws SADIException 
@@ -131,7 +131,7 @@ public class DARQRegistry extends RegistryBase implements SPARQLRegistry
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.virtual.sparql.SPARQLRegistry#getAllEndpoints()
+	 * @see org.sadiframework.client.virtual.sparql.SPARQLRegistry#getAllEndpoints()
 	 */
 	@Override
 	public Collection<SPARQLEndpoint> getAllSPARQLEndpoints() throws SADIException 
@@ -149,7 +149,7 @@ public class DARQRegistry extends RegistryBase implements SPARQLRegistry
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.virtual.sparql.SPARQLRegistry#getEndpoint(java.lang.String)
+	 * @see org.sadiframework.client.virtual.sparql.SPARQLRegistry#getEndpoint(java.lang.String)
 	 */
 	@Override
 	public SPARQLEndpoint getSPARQLEndpoint(String endpointURL) throws SADIException
@@ -194,16 +194,16 @@ public class DARQRegistry extends RegistryBase implements SPARQLRegistry
 	}
 	
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.virtual.sparql.SPARQLRegistry#objectMatchesRegEx(java.lang.String, java.lang.String)
+	 * @see org.sadiframework.client.virtual.sparql.SPARQLRegistry#objectMatchesRegEx(java.lang.String, java.lang.String)
 	 */
 	@Override
 	public boolean objectMatchesRegEx(String endpointURI, String uri) throws SADIException 
 	{
-		Node s = NodeFactory.parseNode("?s");
-		Node p = NodeFactory.parseNode("?p");
-		Node o = NodeFactory.parseNode(String.format("<%s>", uri));
+		Node s = NodeFactoryExtra.parseNode("?s");
+		Node p = NodeFactoryExtra.parseNode("?p");
+		Node o = NodeFactoryExtra.parseNode(String.format("<%s>", uri));
 		
-		Collection<SPARQLEndpoint> matches = findSPARQLEndpointsByTriplePattern(new Triple(s, p, o));
+		Collection<SPARQLEndpoint> matches = findSPARQLEndpointsByTriplePattern(Triple.create(s, p, o));
 		
 		for(SPARQLEndpoint match : matches) {
 			if(match.getURI().equals(endpointURI)) {
@@ -215,16 +215,16 @@ public class DARQRegistry extends RegistryBase implements SPARQLRegistry
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.virtual.sparql.SPARQLRegistry#subjectMatchesRegEx(java.lang.String, java.lang.String)
+	 * @see org.sadiframework.client.virtual.sparql.SPARQLRegistry#subjectMatchesRegEx(java.lang.String, java.lang.String)
 	 */
 	@Override
 	public boolean subjectMatchesRegEx(String endpointURI, String uri) throws SADIException 
 	{
-		Node s = NodeFactory.parseNode(String.format("<%s>", uri));
-		Node p = NodeFactory.parseNode("?p");
-		Node o = NodeFactory.parseNode("?o");
+		Node s = NodeFactoryExtra.parseNode(String.format("<%s>", uri));
+		Node p = NodeFactoryExtra.parseNode("?p");
+		Node o = NodeFactoryExtra.parseNode("?o");
 		
-		Collection<SPARQLEndpoint> matches = findSPARQLEndpointsByTriplePattern(new Triple(s, p, o));
+		Collection<SPARQLEndpoint> matches = findSPARQLEndpointsByTriplePattern(Triple.create(s, p, o));
 		
 		for(SPARQLEndpoint match : matches) {
 			if(match.getURI().equals(endpointURI)) {
@@ -236,7 +236,7 @@ public class DARQRegistry extends RegistryBase implements SPARQLRegistry
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Registry#discoverServices(com.hp.hpl.jena.rdf.model.Model)
+	 * @see org.sadiframework.client.Registry#discoverServices(org.apache.jena.rdf.model.Model)
 	 */
 	@Override
 	public Collection<? extends ServiceInputPair> discoverServices(Model model)	throws SADIException 
@@ -271,7 +271,7 @@ public class DARQRegistry extends RegistryBase implements SPARQLRegistry
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Registry#findPredicatesBySubject(com.hp.hpl.jena.rdf.model.Resource)
+	 * @see org.sadiframework.client.Registry#findPredicatesBySubject(org.apache.jena.rdf.model.Resource)
 	 */
 	
 	@Deprecated
@@ -317,14 +317,14 @@ public class DARQRegistry extends RegistryBase implements SPARQLRegistry
 	}
 	
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Registry#findServices(com.hp.hpl.jena.rdf.model.Resource, java.lang.String)
+	 * @see org.sadiframework.client.Registry#findServices(org.apache.jena.rdf.model.Resource, java.lang.String)
 	 */
 	@Deprecated
 	@Override
 	public Collection<? extends Service> findServices(Resource subject, String predicate) throws SADIException 
 	{
 		Collection<Service> services = new ArrayList<Service>();
-		Triple pattern = new Triple(subject.asNode(), NodeCreateUtils.create(predicate), NodeCreateUtils.create("?x"));
+		Triple pattern = Triple.create(subject.asNode(), NodeUtils.createVarOrURINode(predicate), NodeUtils.createVarOrURINode("?x"));
 		pattern = undoSHAREInversePredicateHack(pattern);
 		for (SPARQLEndpoint endpoint : findSPARQLEndpointsByTriplePattern(pattern)) {
 			services.add(createService(endpoint.getURI()));
@@ -340,21 +340,21 @@ public class DARQRegistry extends RegistryBase implements SPARQLRegistry
 				log.error("failed to invert predicate, literal in object position");
 				return pattern;
 			}
-			Node p = NodeCreateUtils.create(StringUtils.removeEnd(uri, "-inverse"));
-			return new Triple(pattern.getObject(), p, pattern.getSubject());
+			Node p = NodeUtils.createVarOrURINode(StringUtils.removeEnd(uri, "-inverse"));
+			return Triple.create(pattern.getObject(), p, pattern.getSubject());
 		}
 		return pattern;
 	}
 	
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Registry#findServicesByPredicate(java.lang.String)
+	 * @see org.sadiframework.client.Registry#findServicesByPredicate(java.lang.String)
 	 */
 	@Deprecated
 	@Override
 	public Collection<? extends Service> findServicesByPredicate(String predicate) throws SADIException 
 	{
 		Collection<Service> services = new ArrayList<Service>();
-		Triple pattern = new Triple(NodeCreateUtils.create("?x"), NodeCreateUtils.create(predicate), NodeCreateUtils.create("?y"));
+		Triple pattern = Triple.create(NodeUtils.createVarOrURINode("?x"), NodeUtils.createVarOrURINode(predicate), NodeUtils.createVarOrURINode("?y"));
 		pattern = undoSHAREInversePredicateHack(pattern);
 		for (SPARQLEndpoint endpoint : findSPARQLEndpointsByTriplePattern(pattern)) {
 			services.add(createService(endpoint.getURI()));
@@ -363,7 +363,7 @@ public class DARQRegistry extends RegistryBase implements SPARQLRegistry
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Registry#getAllServices()
+	 * @see org.sadiframework.client.Registry#getAllServices()
 	 */
 	@Override
 	public Collection<? extends Service> getAllServices() throws SADIException 
@@ -405,14 +405,14 @@ public class DARQRegistry extends RegistryBase implements SPARQLRegistry
 		}
 
 		for (Property p : properties) {
-			Triple pattern = new Triple(NodeCreateUtils.create("?s"), p.asNode(), NodeCreateUtils.create("?o"));
+			Triple pattern = Triple.create(NodeUtils.createVarOrURINode("?s"), p.asNode(), NodeUtils.createVarOrURINode("?o"));
 			for (SPARQLEndpoint endpoint : findSPARQLEndpointsByTriplePattern(pattern)) {
 				services.add(createService(endpoint.getURI(), false));
 			}
 		}
 		
 		for (Property p : inverseProperties) {
-			Triple pattern = new Triple(NodeCreateUtils.create("?s"), p.asNode(), NodeCreateUtils.create("?o"));
+			Triple pattern = Triple.create(NodeUtils.createVarOrURINode("?s"), p.asNode(), NodeUtils.createVarOrURINode("?o"));
 			for (SPARQLEndpoint endpoint : findSPARQLEndpointsByTriplePattern(pattern)) {
 				services.add(createService(endpoint.getURI(), true));
 			}
@@ -467,11 +467,11 @@ public class DARQRegistry extends RegistryBase implements SPARQLRegistry
 		Collection<Service> services = new HashSet<Service>();
 		
 		if (subject.isURIResource()) {
-			Triple subjectPattern = new Triple(subject.asNode(), NodeCreateUtils.create("?p"), NodeCreateUtils.create("?o"));
+			Triple subjectPattern = Triple.create(subject.asNode(), NodeUtils.createVarOrURINode("?p"), NodeUtils.createVarOrURINode("?o"));
 			for (SPARQLEndpoint endpoint : findSPARQLEndpointsByTriplePattern(subjectPattern)) {
 				services.add(createService(endpoint.getURI(), false));
 			}
-			Triple objectPattern = new Triple(NodeCreateUtils.create("?s"), NodeCreateUtils.create("?p"), subject.asNode());
+			Triple objectPattern = Triple.create(NodeUtils.createVarOrURINode("?s"), NodeUtils.createVarOrURINode("?p"), subject.asNode());
 			for (SPARQLEndpoint endpoint : findSPARQLEndpointsByTriplePattern(objectPattern)) {
 				services.add(createService(endpoint.getURI(), true));
 			}

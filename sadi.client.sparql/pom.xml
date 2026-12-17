@@ -12,32 +12,37 @@
   
   <parent>
     <artifactId>sadi-parent</artifactId>
-    <groupId>ca.wilkinsonlab.sadi</groupId>
-    <version>0.2.0</version>
+    <groupId>org.sadiframework</groupId>
+    <version>0.3.1-SNAPSHOT</version>
   </parent>
-  
-  <repositories>
-  	<repository>
-  	  <id>dev.biordf.net</id>
-  	  <name>dev.biordf.net</name>
-  	  <url>http://dev.biordf.net/maven</url>
-  	  <snapshots>
-  	    <enabled>true</enabled>
-  	  </snapshots>
-  	</repository>
-  </repositories>
-  
+
+  <scm>
+    <url>https://github.com/sadiframework/svn-import</url>
+    <connection>scm:git:git@github.com:sadiframework/svn-import.git</connection>
+    <developerConnection>scm:git:git@github.com:sadiframework/svn-import.git</developerConnection>
+  </scm>
+
   <dependencies>
     <dependency>
-      <groupId>ca.wilkinsonlab.sadi</groupId>
+      <groupId>org.sadiframework</groupId>
       <artifactId>sadi-client</artifactId>
-      <version>0.3.0-SNAPSHOT</version>
+      <version>0.3.1-SNAPSHOT</version>
     </dependency>
-    
+
     <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>4.1</version>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.platform</groupId>
+      <artifactId>junit-platform-launcher</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-reload4j</artifactId>
+      <version>2.0.20</version>
       <scope>test</scope>
     </dependency>
   </dependencies>

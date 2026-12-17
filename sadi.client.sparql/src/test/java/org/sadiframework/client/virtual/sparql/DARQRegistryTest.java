@@ -1,38 +1,39 @@
-package ca.wilkinsonlab.sadi.client.virtual.sparql;
+package org.sadiframework.client.virtual.sparql;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.InputStream;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.apache.log4j.Logger;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
-import ca.wilkinsonlab.sadi.client.Service;
-import ca.wilkinsonlab.sadi.client.ServiceInputPair;
-import ca.wilkinsonlab.sadi.client.ServiceStatus;
-import ca.wilkinsonlab.sadi.utils.QueryExecutorFactory;
+import org.sadiframework.client.Service;
+import org.sadiframework.client.ServiceInputPair;
+import org.sadiframework.client.ServiceStatus;
+import org.sadiframework.utils.QueryExecutorFactory;
 
-import com.hp.hpl.jena.graph.Node;
-import com.hp.hpl.jena.graph.Triple;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.sparql.util.NodeFactory;
-import com.hp.hpl.jena.vocabulary.OWL;
-import com.hp.hpl.jena.vocabulary.RDF;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.graph.Node;
+import org.apache.jena.graph.Triple;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.sparql.util.NodeFactoryExtra;
+import org.apache.jena.vocabulary.OWL;
+import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.RDFS;
 
 public class DARQRegistryTest 
 {
 	@SuppressWarnings("unused")
-	private static final Logger log = Logger.getLogger(DARQRegistryTest.class);
+	private static final Logger log = LoggerFactory.getLogger(DARQRegistryTest.class);
 	private static SPARQLRegistry registry;
 	
 	private static final String SUBJECT_PREFIX1 = "subjectPrefix1:";
@@ -47,7 +48,7 @@ public class DARQRegistryTest
 	private static final String SPARQL_ENDPOINT1_URL = "http://endpoint1/sparql";
 	private static final String SPARQL_ENDPOINT2_URL = "http://endpoint2/sparql";
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 		String registryFile = DARQRegistryTest.class.getResource("darq.registry.n3").getFile();
@@ -77,9 +78,9 @@ public class DARQRegistryTest
 		
 		s = SUBJECT1.asNode();
 		p = RDFS.label.asNode();
-		o = NodeFactory.parseNode("?o");
+		o = NodeFactoryExtra.parseNode("?o");
 		
-		pattern = new Triple(s, p, o);
+		pattern = Triple.create(s, p, o);
 		
 		matches = registry.findSPARQLEndpointsByTriplePattern(pattern);
 		
@@ -90,9 +91,9 @@ public class DARQRegistryTest
 		
 		s = NONMATCHING_SUBJECT.asNode();
 		p = RDFS.label.asNode();
-		o = NodeFactory.parseNode("?o");
+		o = NodeFactoryExtra.parseNode("?o");
 		
-		pattern = new Triple(s, p, o);
+		pattern = Triple.create(s, p, o);
 		
 		matches = registry.findSPARQLEndpointsByTriplePattern(pattern);
 		
@@ -101,11 +102,11 @@ public class DARQRegistryTest
 		// Test 3: triple pattern matches all endpoints. Endpoint #3
 		// should be ignored because it has status dead.
 		
-		s = NodeFactory.parseNode("?s");
+		s = NodeFactoryExtra.parseNode("?s");
 		p = RDFS.label.asNode();
-		o = NodeFactory.parseNode("?o");
+		o = NodeFactoryExtra.parseNode("?o");
 		
-		pattern = new Triple(s, p, o);
+		pattern = Triple.create(s, p, o);
 		
 		matches = registry.findSPARQLEndpointsByTriplePattern(pattern);
 		
@@ -121,11 +122,11 @@ public class DARQRegistryTest
 		
 		// Test 4: triple pattern matches only endpoint #2, by object regex
 		
-		s = NodeFactory.parseNode("?s");
-		p = NodeFactory.parseNode("?p");
+		s = NodeFactoryExtra.parseNode("?s");
+		p = NodeFactoryExtra.parseNode("?p");
 		o = OBJECT1.asNode();
 		
-		pattern = new Triple(s, p, o);
+		pattern = Triple.create(s, p, o);
 		
 		matches = registry.findSPARQLEndpointsByTriplePattern(pattern);
 		
@@ -135,11 +136,11 @@ public class DARQRegistryTest
 		// Test 5: triple pattern is all variables, matches all endpoints.
 		// Endpoint #3 should be omitted because it has status dead.
 		
-		s = NodeFactory.parseNode("?s");
-		p = NodeFactory.parseNode("?p");
-		o = NodeFactory.parseNode("?o");
+		s = NodeFactoryExtra.parseNode("?s");
+		p = NodeFactoryExtra.parseNode("?p");
+		o = NodeFactoryExtra.parseNode("?o");
 		
-		pattern = new Triple(s, p, o);
+		pattern = Triple.create(s, p, o);
 		
 		matches = registry.findSPARQLEndpointsByTriplePattern(pattern);
 		

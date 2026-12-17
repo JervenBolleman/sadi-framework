@@ -1,4 +1,4 @@
-package ca.wilkinsonlab.sadi.client.virtual.sparql;
+package org.sadiframework.client.virtual.sparql;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -6,26 +6,26 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Iterator;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import ca.wilkinsonlab.sadi.SADIException;
-import ca.wilkinsonlab.sadi.beans.RestrictionBean;
-import ca.wilkinsonlab.sadi.client.Config;
-import ca.wilkinsonlab.sadi.client.Service;
-import ca.wilkinsonlab.sadi.client.ServiceInvocationException;
-import ca.wilkinsonlab.sadi.utils.LabelUtils;
-import ca.wilkinsonlab.sadi.utils.OwlUtils;
-import ca.wilkinsonlab.sadi.utils.SPARQLStringUtils;
+import org.sadiframework.SADIException;
+import org.sadiframework.beans.RestrictionBean;
+import org.sadiframework.client.Config;
+import org.sadiframework.client.Service;
+import org.sadiframework.client.ServiceInvocationException;
+import org.sadiframework.utils.LabelUtils;
+import org.sadiframework.utils.OwlUtils;
+import org.sadiframework.utils.SPARQLStringUtils;
 
-import com.hp.hpl.jena.graph.Node;
-import com.hp.hpl.jena.graph.Triple;
-import com.hp.hpl.jena.graph.test.NodeCreateUtils;
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.Restriction;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.graph.Node;
+import org.apache.jena.graph.Triple;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.Restriction;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
 
 /**
  * A proxy object which exposes a SPARQL endpoint as a Service.
@@ -33,7 +33,7 @@ import com.hp.hpl.jena.rdf.model.Resource;
  */
 public class SPARQLServiceWrapper implements Service
 {
-	private static final Logger log = Logger.getLogger(SPARQLServiceWrapper.class);
+	private static final Logger log = LoggerFactory.getLogger(SPARQLServiceWrapper.class);
 
 	protected static final String RESULTS_LIMIT_CONFIG_KEY = "sadi.sparql.resultsLimit";
 	protected static final String BATCH_QUERIES_CONFIG_KEY = "share.sparql.batchQueries";
@@ -73,7 +73,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 	
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.ServiceDescription#getURI()
+	 * @see org.sadiframework.ServiceDescription#getURI()
 	 */
 	@Override
 	public String getURI()
@@ -82,7 +82,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 	
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.ServiceDescription#getName()
+	 * @see org.sadiframework.ServiceDescription#getName()
 	 */
 	public String getName()
 	{
@@ -90,7 +90,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.ServiceDescription#getDescription()
+	 * @see org.sadiframework.ServiceDescription#getDescription()
 	 */
 	public String getDescription()
 	{
@@ -98,7 +98,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 		
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Service#getInputClass()
+	 * @see org.sadiframework.client.Service#getInputClass()
 	 */
 	public OntClass getInputClass()
 	{
@@ -106,7 +106,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Service#getOutputClass()
+	 * @see org.sadiframework.client.Service#getOutputClass()
 	 */
 	public OntClass getOutputClass()
 	{
@@ -114,7 +114,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Service#invokeService(com.hp.hpl.jena.rdf.model.Resource)
+	 * @see org.sadiframework.client.Service#invokeService(org.apache.jena.rdf.model.Resource)
 	 */
 	@Override
 	public Model invokeService(Resource inputNode) throws ServiceInvocationException
@@ -123,7 +123,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Service#invokeService(java.lang.Iterable)
+	 * @see org.sadiframework.client.Service#invokeService(java.lang.Iterable)
 	 */
 	@Override
 	public Model invokeService(Iterable<Resource> inputNodes) throws ServiceInvocationException
@@ -132,7 +132,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Service#invokeService(java.util.Iterator)
+	 * @see org.sadiframework.client.Service#invokeService(java.util.Iterator)
 	 */
 	@Override
 	public Model invokeService(Iterator<Resource> inputNodes) throws ServiceInvocationException
@@ -141,7 +141,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 //	/* (non-Javadoc)
-//	 * @see ca.wilkinsonlab.sadi.client.Service#invokeService(java.util.Collection, java.lang.String)
+//	 * @see org.sadiframework.client.Service#invokeService(java.util.Collection, java.lang.String)
 //	 */
 //	public Collection<Triple> invokeService(Collection<Resource> inputNodes, String predicate) throws ServiceInvocationException
 //	{
@@ -149,7 +149,7 @@ public class SPARQLServiceWrapper implements Service
 //	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Service#isInputInstance(com.hp.hpl.jena.rdf.model.Resource)
+	 * @see org.sadiframework.client.Service#isInputInstance(org.apache.jena.rdf.model.Resource)
 	 */
 	public boolean isInputInstance(Resource resource)
 	{
@@ -174,7 +174,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Service#discoverInputInstances(com.hp.hpl.jena.rdf.model.Model)
+	 * @see org.sadiframework.client.Service#discoverInputInstances(org.apache.jena.rdf.model.Model)
 	 */
 	public Collection<Resource> discoverInputInstances(Model inputModel)
 	{
@@ -262,17 +262,17 @@ public class SPARQLServiceWrapper implements Service
 	protected Triple getTriplePatternRepresentingServiceInvocation(RDFNode inputURIorLiteral) 
 	{
 		Triple triplePattern;
-		Node var1 = NodeCreateUtils.create("?var1");
-		Node var2 = NodeCreateUtils.create("?var2");
+		Node var1 = NodeUtils.createVarOrURINode("?var1");
+		Node var2 = NodeUtils.createVarOrURINode("?var2");
 
 		if(mapInputsToObjectPosition()) {
-			triplePattern = new Triple(var1, var2, inputURIorLiteral.asNode());
+			triplePattern = Triple.create(var1, var2, inputURIorLiteral.asNode());
 		}
 		else {
 			if(inputURIorLiteral.isLiteral()) {
 				throw new RuntimeException("used a triple pattern where the subject is a literal.");
 			}
-			triplePattern = new Triple(inputURIorLiteral.asNode(), var1, var2);
+			triplePattern = Triple.create(inputURIorLiteral.asNode(), var1, var2);
 		}
 		return triplePattern;
 	}
@@ -280,17 +280,17 @@ public class SPARQLServiceWrapper implements Service
 	protected Triple getTriplePatternRepresentingServiceInvocation(RDFNode inputURIorLiteral, String predicate) 
 	{
 		Triple triplePattern;
-		Node var1 = NodeCreateUtils.create("?var1");
-		Node p = NodeCreateUtils.create(predicate);
+		Node var1 = NodeUtils.createVarOrURINode("?var1");
+		Node p = NodeUtils.createVarOrURINode(predicate);
 
 		if(mapInputsToObjectPosition()) {
-			triplePattern = new Triple(var1, p, inputURIorLiteral.asNode());
+			triplePattern = Triple.create(var1, p, inputURIorLiteral.asNode());
 		}
 		else {
 			if(inputURIorLiteral.isLiteral()) {
 				throw new RuntimeException("used a triple pattern where the subject is a literal.");
 			}
-			triplePattern = new Triple(inputURIorLiteral.asNode(), p, var1);
+			triplePattern = Triple.create(inputURIorLiteral.asNode(), p, var1);
 		}
 		return triplePattern;
 	}
@@ -331,7 +331,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.ServiceDescription#getServiceProvider()
+	 * @see org.sadiframework.ServiceDescription#getServiceProvider()
 	 */
 	@Override
 	public String getServiceProvider()
@@ -340,7 +340,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.ServiceDescription#getContactEmail()
+	 * @see org.sadiframework.ServiceDescription#getContactEmail()
 	 */
 	@Override
 	public String getContactEmail()
@@ -349,7 +349,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.ServiceDescription#isAuthoritative()
+	 * @see org.sadiframework.ServiceDescription#isAuthoritative()
 	 */
 	@Override
 	public boolean isAuthoritative()
@@ -358,7 +358,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Service#getInputClassURI()
+	 * @see org.sadiframework.client.Service#getInputClassURI()
 	 */
 	@Override
 	public String getInputClassURI()
@@ -367,7 +367,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Service#getInputClassLabel()
+	 * @see org.sadiframework.client.Service#getInputClassLabel()
 	 */
 	@Override
 	public String getInputClassLabel()
@@ -376,7 +376,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Service#getOutputClassURI()
+	 * @see org.sadiframework.client.Service#getOutputClassURI()
 	 */
 	@Override
 	public String getOutputClassURI()
@@ -385,7 +385,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Service#getOutputClassLabel()
+	 * @see org.sadiframework.client.Service#getOutputClassLabel()
 	 */
 	@Override
 	public String getOutputClassLabel()
@@ -394,7 +394,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.ServiceDescription#getRestrictionBeans()
+	 * @see org.sadiframework.ServiceDescription#getRestrictionBeans()
 	 */
 	@Override
 	public Collection<RestrictionBean> getRestrictionBeans()
@@ -403,7 +403,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.ServiceDescription#getParameterClassURI()
+	 * @see org.sadiframework.ServiceDescription#getParameterClassURI()
 	 */
 	@Override
 	public String getParameterClassURI()
@@ -412,7 +412,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.ServiceDescription#getParameterClassLabel()
+	 * @see org.sadiframework.ServiceDescription#getParameterClassLabel()
 	 */
 	@Override
 	public String getParameterClassLabel()
@@ -421,7 +421,7 @@ public class SPARQLServiceWrapper implements Service
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.client.Service#getRestrictions()
+	 * @see org.sadiframework.client.Service#getRestrictions()
 	 */
 	@Override
 	public Collection<Restriction> getRestrictions() throws SADIException

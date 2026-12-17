@@ -1,4 +1,4 @@
-package ca.wilkinsonlab.sadi.client.virtual.sparql;
+package org.sadiframework.client.virtual.sparql;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -13,30 +13,30 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.apache.commons.configuration.Configuration;
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.configuration2.Configuration;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import ca.wilkinsonlab.sadi.SADIException;
-import ca.wilkinsonlab.sadi.client.RegistrySearchCriteria;
-import ca.wilkinsonlab.sadi.client.Service;
-import ca.wilkinsonlab.sadi.client.ServiceInputPair;
-import ca.wilkinsonlab.sadi.client.ServiceStatus;
-import ca.wilkinsonlab.sadi.utils.SPARQLStringUtils;
-import ca.wilkinsonlab.sadi.vocab.SPARQLRegistryOntology;
+import org.sadiframework.SADIException;
+import org.sadiframework.client.RegistrySearchCriteria;
+import org.sadiframework.client.Service;
+import org.sadiframework.client.ServiceInputPair;
+import org.sadiframework.client.ServiceStatus;
+import org.sadiframework.utils.SPARQLStringUtils;
+import org.sadiframework.vocab.SPARQLRegistryOntology;
 
-import com.hp.hpl.jena.graph.Node;
-import com.hp.hpl.jena.graph.Triple;
-import com.hp.hpl.jena.graph.test.NodeCreateUtils;
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntProperty;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.NodeIterator;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.ResIterator;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.vocabulary.RDF;
+import org.apache.jena.graph.Node;
+import org.apache.jena.graph.Triple;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntProperty;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.NodeIterator;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.ResIterator;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.vocabulary.RDF;
 
 /**
  * VirtuosoSPARQLRegistry.
@@ -44,7 +44,7 @@ import com.hp.hpl.jena.vocabulary.RDF;
  */
 public class VirtuosoSPARQLRegistry extends VirtuosoSPARQLEndpoint implements SPARQLRegistry
 {	
-	public final static Logger log = Logger.getLogger(VirtuosoSPARQLRegistry.class);
+	public final static Logger log = LoggerFactory.getLogger(VirtuosoSPARQLRegistry.class);
 	
 	protected static final String ENDPOINT_CONFIG_KEY = "endpoint";
 	protected static final String INDEX_GRAPH_CONFIG_KEY = "indexGraph";
@@ -239,9 +239,9 @@ public class VirtuosoSPARQLRegistry extends VirtuosoSPARQLEndpoint implements SP
 	
 	public Collection<SPARQLServiceWrapper> findServicesByPredicate(String predicate) throws SADIException
 	{
-		Node s = NodeCreateUtils.create("?var1");
-		Node p = NodeCreateUtils.create(predicate);
-		Node o = NodeCreateUtils.create("?var2");
+		Node s = NodeUtils.createVarOrURINode("?var1");
+		Node p = NodeUtils.createVarOrURINode(predicate);
+		Node o = NodeUtils.createVarOrURINode("?var2");
 		
 		// TODO: Remove this hack; this will only be possible when "predicate" is being
 		// passed in as a Jena Property rather than as a String.  (Having access to the predicate
@@ -249,14 +249,14 @@ public class VirtuosoSPARQLRegistry extends VirtuosoSPARQLEndpoint implements SP
 
 		boolean isInverted = false;
 		if(predicate.endsWith("-inverse")) {
-			p = NodeCreateUtils.create(StringUtils.substringBeforeLast(predicate, "-inverse"));
+			p = NodeUtils.createVarOrURINode(StringUtils.substringBeforeLast(predicate, "-inverse"));
 			Node tmp = s;
 			s = o;
 			o = tmp;
 			isInverted = true;
 		} 
 
-		Triple pattern = new Triple(s, p, o);
+		Triple pattern = Triple.create(s, p, o);
 		return findServicesByTriplePattern(pattern, isInverted);
 	}
 
@@ -548,8 +548,8 @@ public class VirtuosoSPARQLRegistry extends VirtuosoSPARQLEndpoint implements SP
 	public Collection<SPARQLServiceWrapper> findServices(Resource subject, String predicate) throws SADIException
 	{
 		Node s = subject.asNode();
-		Node p = NodeCreateUtils.create(predicate);
-		Node o = NodeCreateUtils.create("?var");
+		Node p = NodeUtils.createVarOrURINode(predicate);
+		Node o = NodeUtils.createVarOrURINode("?var");
 		
 		// TODO: Remove this hack; this will only be possible when "predicate" is being
 		// passed in as a Jena Property rather than as a String.  (Having access to the predicate
@@ -557,14 +557,14 @@ public class VirtuosoSPARQLRegistry extends VirtuosoSPARQLEndpoint implements SP
 
 		boolean isInverted = false;
 		if(predicate.endsWith("-inverse")) {
-			p = NodeCreateUtils.create(StringUtils.substringBeforeLast(predicate, "-inverse"));
+			p = NodeUtils.createVarOrURINode(StringUtils.substringBeforeLast(predicate, "-inverse"));
 			Node tmp = s;
 			s = o;
 			o = tmp;
 			isInverted = true;
 		} 
 		
-		Triple pattern = new Triple(s, p, o);
+		Triple pattern = Triple.create(s, p, o);
 		return findServicesByTriplePattern(pattern, isInverted);
 	}
 	
@@ -608,13 +608,13 @@ public class VirtuosoSPARQLRegistry extends VirtuosoSPARQLEndpoint implements SP
 	public Collection<SPARQLServiceWrapper> findServicesByInputInstance(Resource subject) throws SADIException
 	{
 		Node s = subject.asNode();
-		Node p = NodeCreateUtils.create("?var1");
-		Node o = NodeCreateUtils.create("?var2");
+		Node p = NodeUtils.createVarOrURINode("?var1");
+		Node o = NodeUtils.createVarOrURINode("?var2");
 		
 		Collection<SPARQLServiceWrapper> services = new HashSet<SPARQLServiceWrapper>();
 		
-		services.addAll(findServicesByTriplePattern(new Triple(s, p, o), false));
-		services.addAll(findServicesByTriplePattern(new Triple(o, p, s), true));
+		services.addAll(findServicesByTriplePattern(Triple.create(s, p, o), false));
+		services.addAll(findServicesByTriplePattern(Triple.create(o, p, s), true));
 		return services;
 	}
 

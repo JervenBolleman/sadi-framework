@@ -1,6 +1,6 @@
-package ca.wilkinsonlab.sadi.client.virtual.sparql;
+package org.sadiframework.client.virtual.sparql;
 
-import com.hp.hpl.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Model;
 
 public class ConstructQueryResult extends SPARQLQueryResult {
 	

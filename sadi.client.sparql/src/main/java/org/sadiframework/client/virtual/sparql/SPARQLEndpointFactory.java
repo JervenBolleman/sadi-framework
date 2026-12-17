@@ -1,10 +1,11 @@
-package ca.wilkinsonlab.sadi.client.virtual.sparql;
+package org.sadiframework.client.virtual.sparql;
 
 import java.net.MalformedURLException;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import ca.wilkinsonlab.sadi.client.virtual.sparql.SPARQLEndpoint.EndpointType;
+import org.sadiframework.client.virtual.sparql.SPARQLEndpoint.EndpointType;
 
 /**
  * 
@@ -12,7 +13,7 @@ import ca.wilkinsonlab.sadi.client.virtual.sparql.SPARQLEndpoint.EndpointType;
  */
 public class SPARQLEndpointFactory 
 {
-	public final static Logger log = Logger.getLogger(SPARQLEndpoint.class);
+	public final static Logger log = LoggerFactory.getLogger(SPARQLEndpoint.class);
 	
 	public static SPARQLEndpoint createEndpoint(String endpointURI, EndpointType type) throws MalformedURLException
 	{

@@ -1,13 +1,13 @@
-package ca.wilkinsonlab.sadi.utils;
+package org.sadiframework.utils;
 
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.net.URL;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 
 public class SPARQLResultsXMLUtilsTest {

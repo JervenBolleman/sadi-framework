@@ -1,4 +1,4 @@
-package ca.wilkinsonlab.sadi.client.virtual.sparql;
+package org.sadiframework.client.virtual.sparql;
 
 abstract public class SPARQLQueryResult {
 

@@ -1,4 +1,4 @@
-package ca.wilkinsonlab.sadi.client.virtual.sparql;
+package org.sadiframework.client.virtual.sparql;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -7,20 +7,21 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.http.HttpResponse;
-import org.apache.http.auth.AuthScope;
-import org.apache.log4j.Logger;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
 
-import ca.wilkinsonlab.sadi.utils.SPARQLStringUtils;
-import ca.wilkinsonlab.sadi.utils.http.HttpUtils;
-import ca.wilkinsonlab.sadi.utils.http.HttpUtils.HttpStatusException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import org.sadiframework.utils.SPARQLStringUtils;
+import org.sadiframework.utils.http.HttpUtils;
+import org.sadiframework.utils.http.HttpUtils.HttpStatusException;
 
 /**
  * @author Ben Vandervalk
  */
 public class VirtuosoSPARQLEndpoint extends SPARQLEndpoint
 {
-	public final static Logger log = Logger.getLogger(VirtuosoSPARQLEndpoint.class);
+	public final static Logger log = LoggerFactory.getLogger(VirtuosoSPARQLEndpoint.class);
 	public final static String VIRTUOSO_SPARQL_AUTH_REALM = "SPARQL";
 
 	public VirtuosoSPARQLEndpoint(String endpointURI) throws MalformedURLException
@@ -33,17 +34,17 @@ public class VirtuosoSPARQLEndpoint extends SPARQLEndpoint
 		super(endpointURI, EndpointType.VIRTUOSO);
 		if(username != null && password != null) {
 			String hostname = new URL(getURI()).getHost();
-			httpClient.setAuthCredentials(hostname, AuthScope.ANY_PORT, VIRTUOSO_SPARQL_AUTH_REALM, username, password);
+			httpClient.setAuthCredentials(hostname, -1 /* any port */, VIRTUOSO_SPARQL_AUTH_REALM, username, password);
 		}
 	}
 
 	@Override
 	public void updateQuery(String query) throws IOException
 	{
-		HttpResponse response = httpClient.POST(new URL(getURI()), getParamsForUpdateQuery(query));
+		CloseableHttpResponse response = httpClient.POST(new URL(getURI()), getParamsForUpdateQuery(query));
 		response.getEntity().getContent().close();
 
-		int statusCode = response.getStatusLine().getStatusCode();
+		int statusCode = response.getCode();
 		if (HttpUtils.isHttpError(statusCode))
 			throw new HttpStatusException(statusCode);
 	}

@@ -1,4 +1,4 @@
-package ca.wilkinsonlab.sadi.client.virtual.sparql;
+package org.sadiframework.client.virtual.sparql;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -14,27 +14,28 @@ import java.util.NoSuchElementException;
 import java.util.Set;
 
 import org.apache.commons.io.IOUtils;
-import org.apache.http.HttpResponse;
-import org.apache.log4j.Logger;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import ca.wilkinsonlab.sadi.utils.FileUtils;
-import ca.wilkinsonlab.sadi.utils.JsonUtils;
-import ca.wilkinsonlab.sadi.utils.RdfUtils;
-import ca.wilkinsonlab.sadi.utils.SPARQLResultsXMLUtils;
-import ca.wilkinsonlab.sadi.utils.SPARQLStringUtils;
-import ca.wilkinsonlab.sadi.utils.http.HttpClient;
-import ca.wilkinsonlab.sadi.utils.http.HttpUtils;
-import ca.wilkinsonlab.sadi.utils.http.HttpUtils.HttpStatusException;
+import org.sadiframework.utils.FileUtils;
+import org.sadiframework.utils.JsonUtils;
+import org.sadiframework.utils.RdfUtils;
+import org.sadiframework.utils.SPARQLResultsXMLUtils;
+import org.sadiframework.utils.SPARQLStringUtils;
+import org.sadiframework.utils.http.HttpClient;
+import org.sadiframework.utils.http.HttpUtils;
+import org.sadiframework.utils.http.HttpUtils.HttpStatusException;
 
-import com.hp.hpl.jena.graph.Node;
-import com.hp.hpl.jena.graph.Triple;
-import com.hp.hpl.jena.query.Query;
-import com.hp.hpl.jena.query.QueryFactory;
-import com.hp.hpl.jena.query.Syntax;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.StmtIterator;
+import org.apache.jena.graph.Node;
+import org.apache.jena.graph.Triple;
+import org.apache.jena.query.Query;
+import org.apache.jena.query.QueryFactory;
+import org.apache.jena.query.Syntax;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.StmtIterator;
 
 /**
  * <p>Encapsulates access to a SPARQL endpoint (via HTTP).</p>
@@ -60,7 +61,7 @@ public class SPARQLEndpoint
 	/** use a persistent HTTP client, in order to support efficient HTTP authentication. */
 	protected HttpClient httpClient;
 
-	public final static Logger log = Logger.getLogger(SPARQLEndpoint.class);
+	public final static Logger log = LoggerFactory.getLogger(SPARQLEndpoint.class);
 
 	String endpointURI;
 
@@ -214,9 +215,9 @@ public class SPARQLEndpoint
 			try {
 
 				// We should use GET here so that the HTTP client knows that it is okay to retry on failure
-				HttpResponse response = httpClient.GET(new URL(getURI()), getParamsForSelectQuery(query));
+				CloseableHttpResponse response = httpClient.GET(new URL(getURI()), getParamsForSelectQuery(query));
 
-				int statusCode = response.getStatusLine().getStatusCode();
+				int statusCode = response.getCode();
 				if (HttpUtils.isHttpError(statusCode))
 					throw new HttpStatusException(statusCode);
 
@@ -304,9 +305,9 @@ public class SPARQLEndpoint
 			try {
 
 				// We must use GET here so that the HTTP client knows that it is okay to retry on failure
-				HttpResponse response = httpClient.GET(new URL(getURI()), getParamsForConstructQuery(query));
+				CloseableHttpResponse response = httpClient.GET(new URL(getURI()), getParamsForConstructQuery(query));
 
-				int statusCode = response.getStatusLine().getStatusCode();
+				int statusCode = response.getCode();
 				if (HttpUtils.isHttpError(statusCode))
 					throw new HttpStatusException(statusCode);
 
@@ -409,10 +410,10 @@ public class SPARQLEndpoint
 			throw new IOException(String.format("unable to perform update query on %s, endpoint is not writable (check username/password)", getURI()));
 		}
 
-		HttpResponse response = httpClient.POST(new URL(getURI()), getParamsForUpdateQuery(query));
+		CloseableHttpResponse response = httpClient.POST(new URL(getURI()), getParamsForUpdateQuery(query));
 		response.getEntity().getContent().close();
 
-		int statusCode = response.getStatusLine().getStatusCode();
+		int statusCode = response.getCode();
 		if (HttpUtils.isHttpError(statusCode))
 			throw new HttpStatusException(statusCode);
 	}

@@ -1,4 +1,4 @@
-package ca.wilkinsonlab.sadi.utils;
+package org.sadiframework.utils;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -7,7 +7,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.xml.sax.Attributes;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
@@ -19,7 +20,7 @@ import org.apache.commons.io.IOUtils;
 
 public class SPARQLResultsXMLUtils
 {
-	public final static Logger log = Logger.getLogger(SPARQLResultsXMLUtils.class);
+	public final static Logger log = LoggerFactory.getLogger(SPARQLResultsXMLUtils.class);
 	
 	public static List<Map<String, String>> getResultsFromSPARQLXML(String input) throws IOException
 	{
