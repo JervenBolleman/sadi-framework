@@ -5,13 +5,13 @@ import gate.Document;
 import gate.FeatureMap;
 
 import org.apache.commons.io.IOUtils;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 public class GateHelperTest
 {
 	@Test
-	@Ignore
+	@Disabled
 	public void testAnnotateText() throws Exception
 	{
 		String text = IOUtils.toString(getClass().getResourceAsStream("/test.txt"));

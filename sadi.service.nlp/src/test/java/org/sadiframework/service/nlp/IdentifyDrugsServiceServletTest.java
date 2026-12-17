@@ -3,20 +3,20 @@ package org.sadiframework.service.nlp;
 import gate.Document;
 
 import org.apache.commons.io.IOUtils;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.service.nlp.vocab.NLP2RDF;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.vocabulary.DC;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.vocabulary.DC;
+import org.apache.jena.vocabulary.RDFS;
 
 public class IdentifyDrugsServiceServletTest
 {
 	@Test
-	@Ignore
+	@Disabled
 	public void testAnnotateDocument() throws Exception
 	{
 		String text = IOUtils.toString(getClass().getResourceAsStream("/test.txt"));

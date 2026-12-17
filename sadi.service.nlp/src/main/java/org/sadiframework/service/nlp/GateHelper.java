@@ -12,11 +12,12 @@ import gate.util.GateException;
 import java.io.File;
 import java.net.URI;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class GateHelper
 {
-	private static final Logger log = Logger.getLogger(GateHelper.class);
+	private static final Logger log = LoggerFactory.getLogger(GateHelper.class);
 	private static GateHelper theInstance = null;
 
 	public static GateHelper getGateHelper()

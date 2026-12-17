@@ -7,7 +7,7 @@ import gate.FeatureMap;
 import java.io.IOException;
 import java.net.URL;
 
-import org.apache.http.util.EntityUtils;
+import org.apache.hc.core5.http.io.entity.EntityUtils;
 import org.sadiframework.service.SynchronousServiceServlet;
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.Description;
@@ -20,12 +20,12 @@ import org.sadiframework.service.annotations.URI;
 import org.sadiframework.service.nlp.vocab.NLP2RDF;
 import org.sadiframework.utils.http.HttpUtils;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.shared.PropertyNotFoundException;
-import com.hp.hpl.jena.vocabulary.DC;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.shared.PropertyNotFoundException;
+import org.apache.jena.vocabulary.DC;
+import org.apache.jena.vocabulary.RDFS;
 
 @URI("http://sadiframework.org/services/nlp/identifyDrugs")
 @Name("identifyDrugs")
@@ -84,7 +84,7 @@ public class IdentifyDrugsServiceServlet extends SynchronousServiceServlet
 				String url = input.getRequiredProperty(NLP2RDF.sourceUrl).getString();
 				try {
 					return EntityUtils.toString(HttpUtils.GET(new URL(url)).getEntity());
-				} catch (IOException e) {
+				} catch (IOException | org.apache.hc.core5.http.ParseException e) {
 					throw new Exception(String.format("error reading text from %s", url), e);
 				}
 			} catch (PropertyNotFoundException noSourceUrl) {
