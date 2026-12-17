@@ -4,8 +4,9 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-import org.apache.commons.configuration.Configuration;
-import org.apache.log4j.Logger;
+import org.apache.commons.configuration2.Configuration;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * This class provides access to the common service configuration and any
@@ -15,7 +16,7 @@ import org.apache.log4j.Logger;
 public class Config extends org.sadiframework.Config
 {
 	@SuppressWarnings("unused")
-	private static final Logger log = Logger.getLogger(Config.class);
+	private static final Logger log = LoggerFactory.getLogger(Config.class);
 	
 	protected static final String DEFAULT_PROPERTIES_FILENAME = "sadi.service.properties";
 	protected static final String LOCAL_PROPERTIES_FILENAME = "sadi.properties";

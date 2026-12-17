@@ -15,14 +15,15 @@ import java.util.Enumeration;
 import java.util.Iterator;
 import java.util.List;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
-import org.apache.commons.configuration.Configuration;
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.configuration2.Configuration;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.SADIException;
 import org.sadiframework.ServiceDescription;
 import org.sadiframework.beans.ServiceBean;
@@ -51,17 +52,16 @@ import org.sadiframework.utils.http.AcceptHeader;
 import org.sadiframework.utils.http.HttpUtils;
 import org.sadiframework.vocab.SADI;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.ModelMaker;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.RDFWriter;
-import com.hp.hpl.jena.rdf.model.ResIterator;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.shared.JenaException;
-import com.hp.hpl.jena.vocabulary.OWL;
-import com.hp.hpl.jena.vocabulary.RDF;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.RDFWriterI;
+import org.apache.jena.rdf.model.ResIterator;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.shared.JenaException;
+import org.apache.jena.vocabulary.OWL;
+import org.apache.jena.vocabulary.RDF;
 
 /**
  * This class encapsulates things common to both synchronous and asynchronous services.
@@ -99,7 +99,7 @@ public abstract class ServiceServlet extends HttpServlet
 	 */
 	public static final String IGNORE_FORCED_URL_SYSTEM_PROPERTY = "sadi.service.ignoreForcedURL";
 	
-	private static final Logger log = Logger.getLogger(ServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(ServiceServlet.class);
 	private static final long serialVersionUID = 1L;
 
 	protected Configuration config;
@@ -306,7 +306,7 @@ public abstract class ServiceServlet extends HttpServlet
 		 * where the servlet can dump the output model and redirect to it...
 		 */
 		ContentType contentType = ContentType.getContentType(response.getContentType());
-		RDFWriter writer = outputModel.getWriter(contentType.getJenaLanguage());
+		RDFWriterI writer = outputModel.getWriter(contentType.getJenaLanguage());
 		QueryableErrorHandler errorHandler = new QueryableErrorHandler();
 		writer.setErrorHandler(errorHandler);
 		writer.write(outputModel, response.getWriter(), "");
@@ -347,13 +347,13 @@ public abstract class ServiceServlet extends HttpServlet
 	
 	protected ModelMaker createModelMaker()
 	{
-		return ModelFactory.createMemModelMaker();
+		return ModelFactory::createDefaultModel;
 	}
 	
 	protected Model createServiceModel()
 	{
 		Model model = modelMaker.createFreshModel();
-		model.getReader().setErrorHandler(errorHandler);
+		model.getReader("RDF/XML").setErrorHandler(errorHandler);
 		model.setNsPrefix("mygrid", "http://www.mygrid.org.uk/mygrid-moby-service#");
 		model.setNsPrefix("protege-dc", "http://protege.stanford.edu/plugins/owl/dc/protege-dc.owl#");
 		return model;

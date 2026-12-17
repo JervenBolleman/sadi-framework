@@ -1,15 +1,16 @@
 package org.sadiframework.service;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import javax.servlet.ServletException;
+import jakarta.servlet.ServletException;
 
-import org.apache.log4j.Logger;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.service.ServiceServlet;
 import org.sadiframework.service.annotations.InputClass;
 import org.sadiframework.service.annotations.OutputClass;
@@ -17,33 +18,33 @@ import org.sadiframework.service.annotations.ParameterClass;
 import org.sadiframework.service.annotations.ParameterDefaults;
 
 
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.rdf.model.StmtIterator;
-import com.hp.hpl.jena.util.LocationMapper;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.rdf.model.StmtIterator;
+import org.apache.jena.util.LocationMapper;
 
 public class ServiceServletTest
 {
-	private static final Logger log = Logger.getLogger(ServiceServletTest.class);
+	private static final Logger log = LoggerFactory.getLogger(ServiceServletTest.class);
 	private static final String URI_PREFIX = "http://sadiframework.org/examples/";
 	
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 		LocationMapper.get().addAltPrefix(URI_PREFIX, "file:src/test/resources/ca/wilkinsonlab/sadi/service/");
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
 		LocationMapper.get().removeAltPrefix(URI_PREFIX);
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception
 	{
 	}
@@ -63,8 +64,8 @@ public class ServiceServletTest
 			statements.close();
 			log.debug(buf.toString());
 		}
-		assertTrue("default parameter instance does not have lang=\"en\"",
-				   servlet.getDefaultParameters().hasLiteral(ResourceFactory.createProperty(URI_PREFIX + "hello.owl#lang"), "en"));
+		assertTrue(servlet.getDefaultParameters().hasLiteral(ResourceFactory.createProperty(URI_PREFIX + "hello.owl#lang"), "en"),
+				   "default parameter instance does not have lang=\"en\"");
 	}
 
 	@InputClass(URI_PREFIX + "hello.owl#NamedIndividual")

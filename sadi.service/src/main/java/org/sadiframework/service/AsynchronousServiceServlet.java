@@ -6,27 +6,28 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Iterator;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.tasks.Task;
 import org.sadiframework.tasks.TaskManager;
 import org.sadiframework.vocab.SADI;
 
 import ca.elmonline.util.BatchIterator;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.util.ResourceUtils;
-import com.hp.hpl.jena.vocabulary.OWL;
-import com.hp.hpl.jena.vocabulary.RDF;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.util.ResourceUtils;
+import org.apache.jena.vocabulary.OWL;
+import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.RDFS;
 
 public abstract class AsynchronousServiceServlet extends ServiceServlet
 {
-	private static final Logger log = Logger.getLogger(AsynchronousServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(AsynchronousServiceServlet.class);
 	public static final String POLL_PARAMETER = "poll";
 	private static final long serialVersionUID = 1L;
 	
@@ -41,7 +42,7 @@ public abstract class AsynchronousServiceServlet extends ServiceServlet
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.sadiframework.service.ServiceServlet#doGet(javax.servlet.http.HttpServletRequest, javax.servlet.http.HttpServletResponse)
+	 * @see org.sadiframework.service.ServiceServlet#doGet(jakarta.servlet.http.HttpServletRequest, jakarta.servlet.http.HttpServletResponse)
 	 */
 	@Override
 	public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
@@ -75,7 +76,7 @@ public abstract class AsynchronousServiceServlet extends ServiceServlet
 	}
 	
 	/* (non-Javadoc)
-	 * @see org.sadiframework.service.ServiceServlet#outputSuccessResponse(javax.servlet.http.HttpServletResponse, com.hp.hpl.jena.rdf.model.Model)
+	 * @see org.sadiframework.service.ServiceServlet#outputSuccessResponse(jakarta.servlet.http.HttpServletResponse, org.apache.jena.rdf.model.Model)
 	 */
 	@Override
 	protected void outputSuccessResponse(HttpServletResponse response, Model outputModel) throws IOException
