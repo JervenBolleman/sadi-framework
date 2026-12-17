@@ -1,8 +1,7 @@
 package org.sadiframework.service.opencitations.test;
-import com.hp.hpl.jena.query.QueryExecution;
-import com.hp.hpl.jena.query.QueryExecutionFactory;
-import com.hp.hpl.jena.query.ResultSet;
-import com.hp.hpl.jena.query.ResultSetFormatter;
+import org.apache.jena.query.QueryExecution;
+import org.apache.jena.query.ResultSet;
+import org.apache.jena.query.ResultSetFormatter;
 
 
 public class OpenCitationsEndpointTest
@@ -33,9 +32,7 @@ public class OpenCitationsEndpointTest
 			"  ?abstract a fabio:Abstract .\n" + 
 			"  ?abstract rdf:value ?abstractText .\n" + 
 			"} LIMIT 100";
-		QueryExecution qe = QueryExecutionFactory.sparqlService(
-			"http://opencitations.net/sparql/",
-			query);
+		QueryExecution qe = QueryExecution.service("http://opencitations.net/sparql/").query(query).build();
 		ResultSet resultSet = qe.execSelect();
 		ResultSetFormatter.out(resultSet);
 	}

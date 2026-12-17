@@ -1,6 +1,7 @@
 package org.sadiframework.service.opencitations;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.Description;
@@ -14,12 +15,11 @@ import org.sadiframework.utils.SIOUtils;
 import org.sadiframework.utils.SPARQLStringUtils;
 import org.sadiframework.vocab.SIO;
 
-import com.hp.hpl.jena.query.QueryExecution;
-import com.hp.hpl.jena.query.QueryExecutionFactory;
-import com.hp.hpl.jena.query.QuerySolution;
-import com.hp.hpl.jena.query.ResultSet;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.query.QueryExecution;
+import org.apache.jena.query.QuerySolution;
+import org.apache.jena.query.ResultSet;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
 
 @Name("Get PubMed abstract")
 @Description("Fetch the abstract of a PubMed document as plain text")
@@ -34,7 +34,7 @@ import com.hp.hpl.jena.rdf.model.Resource;
 })
 public class GetAbstract extends OpenCitationsServiceServlet
 {
-	private static final Logger log = Logger.getLogger(GetAbstract.class);
+	private static final Logger log = LoggerFactory.getLogger(GetAbstract.class);
 	private static final long serialVersionUID = 1L;
 
 	private static final String queryTemplate =
@@ -56,7 +56,7 @@ public class GetAbstract extends OpenCitationsServiceServlet
 		if (pmid != null) {
 			String query = SPARQLStringUtils.strFromTemplate(queryTemplate, pmid);
 			log.debug(String.format("sending query to %s:\n%s", SPARQL_ENDPOINT, query));
-			QueryExecution qe = QueryExecutionFactory.sparqlService(SPARQL_ENDPOINT, query);
+			QueryExecution qe = QueryExecution.service(SPARQL_ENDPOINT).query(query).build();
 			ResultSet resultSet = qe.execSelect();
 			while (resultSet.hasNext()) {
 				QuerySolution binding = resultSet.nextSolution();

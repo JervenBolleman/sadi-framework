@@ -1,6 +1,7 @@
 package org.sadiframework.service.opencitations;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.Description;
@@ -13,14 +14,13 @@ import org.sadiframework.utils.LSRNUtils;
 import org.sadiframework.utils.SPARQLStringUtils;
 import org.sadiframework.vocab.SIO;
 
-import com.hp.hpl.jena.query.QueryExecution;
-import com.hp.hpl.jena.query.QueryExecutionFactory;
-import com.hp.hpl.jena.query.QuerySolution;
-import com.hp.hpl.jena.query.ResultSet;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.query.QueryExecution;
+import org.apache.jena.query.QuerySolution;
+import org.apache.jena.query.ResultSet;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
 
 @Name("Get citing articles")
 @Description("Fetch a list of PubMed articles that cite the input PubMed article")
@@ -35,7 +35,7 @@ import com.hp.hpl.jena.rdf.model.Resource;
 })
 public class GetCitingArticles extends OpenCitationsServiceServlet
 {
-	private static final Logger log = Logger.getLogger(GetCitingArticles.class);
+	private static final Logger log = LoggerFactory.getLogger(GetCitingArticles.class);
 	private static final long serialVersionUID = 1L;
 
 	private static final String queryTemplate =
@@ -56,7 +56,7 @@ public class GetCitingArticles extends OpenCitationsServiceServlet
 		if (pmid != null) {
 			String query = SPARQLStringUtils.strFromTemplate(queryTemplate, pmid);
 			log.debug(String.format("sending query to %s:\n%s", SPARQL_ENDPOINT, query));
-			QueryExecution qe = QueryExecutionFactory.sparqlService(SPARQL_ENDPOINT, query);
+			QueryExecution qe = QueryExecution.service(SPARQL_ENDPOINT).query(query).build();
 			ResultSet resultSet = qe.execSelect();
 			while (resultSet.hasNext()) {
 				QuerySolution binding = resultSet.nextSolution();

@@ -1,6 +1,7 @@
 package org.sadiframework.service.opencitations;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.Description;
@@ -11,11 +12,11 @@ import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.utils.LSRNUtils;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.vocabulary.OWL;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.vocabulary.OWL;
 
 @Name("Get PubMed document info")
 @Description("Fetch various information about a PubMed document")
@@ -30,7 +31,7 @@ import com.hp.hpl.jena.vocabulary.OWL;
 })
 public class GetDocumentInfo extends OpenCitationsServiceServlet
 {
-	private static final Logger log = Logger.getLogger(GetDocumentInfo.class);
+	private static final Logger log = LoggerFactory.getLogger(GetDocumentInfo.class);
 	private static final long serialVersionUID = 1L;
 
 	private static final String urlTemplate = "http://opencitations.net/id/expression:pmid/%s";
