@@ -13,7 +13,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.kohsuke.args4j.Argument;
 import org.kohsuke.args4j.CmdLineException;
 import org.kohsuke.args4j.CmdLineParser;
@@ -21,15 +22,15 @@ import org.kohsuke.args4j.Option;
 import org.sadiframework.SADIException;
 
 import com.google.common.collect.Iterables;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.util.ResourceUtils;
-import com.hp.hpl.jena.vocabulary.RDF;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.util.ResourceUtils;
+import org.apache.jena.vocabulary.RDF;
 
 public class CommandLineClient {
 
-	protected static final Logger log = Logger.getLogger(CommandLineClient.class);
+	protected static final Logger log = LoggerFactory.getLogger(CommandLineClient.class);
 
 	protected static final String USAGE = "Usage: java -jar sadi-client-commandline-$VERSION.jar [options] $SERVICE_URL < input.rdf > output.rdf";
 	protected static final int EXIT_STATUS_SUCCESS = 0;

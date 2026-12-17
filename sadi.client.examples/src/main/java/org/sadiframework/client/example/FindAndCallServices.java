@@ -2,7 +2,8 @@ package org.sadiframework.client.example;
 
 import java.util.Collection;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.sadiframework.SADIException;
 import org.sadiframework.client.Config;
@@ -11,12 +12,12 @@ import org.sadiframework.client.Service;
 import org.sadiframework.client.ServiceFactory;
 import org.sadiframework.client.ServiceInvocationException;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.sparql.vocabulary.FOAF;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.sparql.vocabulary.FOAF;
 
 /**
  * This class demonstrates how to find and call services using the SADI API.
@@ -25,7 +26,7 @@ import com.hp.hpl.jena.sparql.vocabulary.FOAF;
  */
 public class FindAndCallServices
 {
-	private static final Logger log = Logger.getLogger(FindAndCallServices.class);
+	private static final Logger log = LoggerFactory.getLogger(FindAndCallServices.class);
 	
  	public static void main(String[] args)
  	{
