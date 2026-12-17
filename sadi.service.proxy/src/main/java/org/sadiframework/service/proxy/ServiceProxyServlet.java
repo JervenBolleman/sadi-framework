@@ -4,26 +4,27 @@ import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.commons.io.IOUtils;
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.lang.time.StopWatch;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.time.StopWatch;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.sadiframework.service.ServiceServlet;
 import org.sadiframework.tasks.TaskManager;
 import org.sadiframework.utils.ContentType;
 import org.sadiframework.utils.QueryableErrorHandler;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.RDFWriter;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.RDFWriterI;
 
 public class ServiceProxyServlet extends ServiceServlet
 {
-	private static final Logger log = Logger.getLogger(ServiceProxyServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(ServiceProxyServlet.class);
 	private static final long serialVersionUID = 1L;
 
 	@Override
@@ -70,7 +71,7 @@ public class ServiceProxyServlet extends ServiceServlet
 				Model model = task.getModel();
 				String contentType = ServiceServlet.getContentType(request).getHTTPHeader();
 				response.setContentType(contentType);
-				RDFWriter writer = model.getWriter(ContentType.getContentType(contentType).getJenaLanguage());
+				RDFWriterI writer = model.getWriter(ContentType.getContentType(contentType).getJenaLanguage());
 				writer.write(model, response.getWriter(), "");
 			} else {
 				// send redirect to avoid HTTP timeout...

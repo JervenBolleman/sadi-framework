@@ -1,8 +1,9 @@
 package org.sadiframework.service.proxy;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import com.hp.hpl.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Model;
 
 import org.sadiframework.SADIException;
 import org.sadiframework.client.Service;
@@ -12,7 +13,7 @@ import org.sadiframework.tasks.Task;
 
 public class ServiceProxyTask extends Task
 {
-	private static final Logger log = Logger.getLogger(ServiceProxyTask.class);
+	private static final Logger log = LoggerFactory.getLogger(ServiceProxyTask.class);
 	
 	private String serviceURI;
 	private Model inputModel;

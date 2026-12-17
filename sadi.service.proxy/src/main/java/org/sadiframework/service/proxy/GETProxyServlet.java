@@ -4,14 +4,15 @@ import java.io.IOException;
 import java.io.StringWriter;
 import java.net.URL;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
-import org.apache.commons.lang.ArrayUtils;
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.lang.time.StopWatch;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.ArrayUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.time.StopWatch;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import org.sadiframework.service.ServiceServlet;
 import org.sadiframework.service.annotations.URI;
@@ -21,12 +22,12 @@ import org.sadiframework.utils.JsonUtils;
 import org.sadiframework.utils.QueryableErrorHandler;
 import org.sadiframework.utils.RdfUtils;
 
-import com.hp.hpl.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Model;
 
 @URI("http://sadiframework.org/services/proxy/get-proxy")
 public class GETProxyServlet extends ServiceServlet
 {
-	private static final Logger log = Logger.getLogger(GETProxyServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(GETProxyServlet.class);
 	private static final long serialVersionUID = 1L;
 
 	/* TODO this is probably unsafe; if we add anything to ServiceServlet that

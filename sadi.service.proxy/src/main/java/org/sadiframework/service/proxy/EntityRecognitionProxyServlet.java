@@ -6,13 +6,14 @@ import java.net.URLEncoder;
 import java.util.HashMap;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
-import org.apache.commons.configuration.ConfigurationException;
-import org.apache.commons.configuration.PropertiesConfiguration;
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.configuration2.builder.fluent.Configurations;
+import org.apache.commons.configuration2.ex.ConfigurationException;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.htmlparser.Parser;
 import org.htmlparser.visitors.TextExtractingVisitor;
 
@@ -21,15 +22,15 @@ import org.sadiframework.service.annotations.URI;
 import org.sadiframework.utils.JsonUtils;
 import org.sadiframework.utils.RdfUtils;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
 
 @URI("http://sadiframework.org/services/proxy/er-proxy")
 public class EntityRecognitionProxyServlet extends GETProxyServlet
 {
-	private static final Logger log = Logger.getLogger(EntityRecognitionProxyServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(EntityRecognitionProxyServlet.class);
 	private static final long serialVersionUID = 1L;
 	
 	@Override
@@ -47,7 +48,7 @@ public class EntityRecognitionProxyServlet extends GETProxyServlet
 	{
 		// TODO cache ServiceImpl before starting task...
 		try {
-			return new PropertiesConfiguration("erproxy.properties").getString("proxiedServiceURL");
+			return new Configurations().properties("erproxy.properties").getString("proxiedServiceURL");
 		} catch (ConfigurationException e) {
 			log.error("error loading configuration from erproxy.properties", e);
 			return "http://unbsj.biordf.net/ie-sadi/extractDrugNamesFromText";
@@ -77,7 +78,7 @@ public class EntityRecognitionProxyServlet extends GETProxyServlet
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.service.proxy.GETProxyServlet#assembleInput(javax.servlet.http.HttpServletRequest)
+	 * @see org.sadiframework.service.proxy.GETProxyServlet#assembleInput(jakarta.servlet.http.HttpServletRequest)
 	 */
 	@Override
 	protected Model assembleInput(HttpServletRequest request) throws IOException
@@ -116,7 +117,7 @@ public class EntityRecognitionProxyServlet extends GETProxyServlet
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.service.ServiceServlet#outputSuccessResponse(javax.servlet.http.HttpServletResponse, com.hp.hpl.jena.rdf.model.Model)
+	 * @see org.sadiframework.service.ServiceServlet#outputSuccessResponse(jakarta.servlet.http.HttpServletResponse, org.apache.jena.rdf.model.Model)
 	 */
 	@Override
 	protected void outputSuccessResponse(HttpServletResponse response, Model outputModel) throws IOException

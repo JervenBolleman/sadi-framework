@@ -1,44 +1,45 @@
 package org.sadiframework.service.proxy;
 
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
 
 import org.apache.commons.io.IOUtils;
-import org.apache.commons.lang.StringUtils;
-import org.apache.http.HttpResponse;
-import org.apache.log4j.Logger;
-import org.codehaus.jackson.map.ObjectMapper;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import org.sadiframework.utils.ContentType;
 import org.sadiframework.utils.ModelDiff;
 import org.sadiframework.utils.RdfUtils;
 import org.sadiframework.utils.http.HttpUtils;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
 
 public class GETProxyServletIT
 {
 	@SuppressWarnings("unused")
-	private static final Logger log = Logger.getLogger(GETProxyServletIT.class);
+	private static final Logger log = LoggerFactory.getLogger(GETProxyServletIT.class);
 	
 	private static final String LOCAL_SERVICE_URL = 
 	    String.format("http://localhost:%s/get-proxy", System.getProperty("jetty-maven-plugin.port"));
 	
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 		System.setProperty("sadi.service.ignoreForcedURL", "true");
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
 		System.clearProperty("sadi.service.ignoreForcedURL");
@@ -51,10 +52,10 @@ public class GETProxyServletIT
 		params.put("serviceURL", "http://sadiframework.org/examples/hello");
 		params.put("inputURL", "http://sadiframework.org/examples/t/hello.input.1.rdf");
 		params.put("callback", "foo");
-		HttpResponse response = HttpUtils.GET(new URL(LOCAL_SERVICE_URL), params);
+		CloseableHttpResponse response = HttpUtils.GET(new URL(LOCAL_SERVICE_URL), params);
 		String jsonp = IOUtils.toString(response.getEntity().getContent());
-		assertTrue(String.format("incorrect response %s", jsonp), jsonp.startsWith("foo("));
-		assertTrue(String.format("incorrect response %s", jsonp), jsonp.endsWith(");"));
+		assertTrue(jsonp.startsWith("foo("), String.format("incorrect response %s", jsonp));
+		assertTrue(jsonp.endsWith(");"), String.format("incorrect response %s", jsonp));
 		Object rdf = null;
 		try {
 		    /* we should be able to use JsonUtils.read, but it assumes
@@ -74,7 +75,7 @@ public class GETProxyServletIT
 		Model expectedOutput = ModelFactory.createDefaultModel();
 		expectedOutput.read("http://sadiframework.org/examples/t/hello.output.1.rdf");
 		ModelDiff diff = ModelDiff.diff(expectedOutput, output);
-		assertTrue("argument doesn't match expected output", 
-				diff.inXnotY.isEmpty() && diff.inYnotX.isEmpty());
+		assertTrue(diff.inXnotY.isEmpty() && diff.inYnotX.isEmpty(),
+				"argument doesn't match expected output");
 	}
 }
