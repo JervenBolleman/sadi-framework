@@ -6,10 +6,12 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.util.Collection;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
+import org.apache.maven.plugins.annotations.Mojo;
+import org.apache.maven.plugins.annotations.Parameter;
 import org.sadiframework.SADIException;
 import org.sadiframework.client.Service;
 import org.sadiframework.client.ServiceFactory;
@@ -20,43 +22,41 @@ import org.sadiframework.client.testing.TestCase;
 import org.sadiframework.utils.ModelDiff;
 import org.sadiframework.utils.RdfUtils;
 
-import com.hp.hpl.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Model;
 
 /**
  * A Maven plugin to test a SADI service.
  * @author Luke McCarthy
- * @goal test-service
  */
+@Mojo(name = "test-service")
 public class TestService extends AbstractMojo
 {
 	/**
 	 * The URL of the service to be tested.
 	 * This parameter is required.
-	 * @parameter expression="${serviceURL}"
 	 */
+	@Parameter(property = "serviceURL")
 	private String serviceURL;
 	private static final String SERVICE_URL_KEY = "serviceURL";
-	
+
 	/**
 	 * The URL or local path of an input RDF document.
 	 * This parameter is optional.
-	 * @parameter expression="${input}" default-value=""
 	 */
+	@Parameter(property = "input", defaultValue = "")
 	private String inputPath;
 	private static final String INPUT_KEY = "input";
-	
+
 	/**
 	 * The URL or local path of the expected output RDF document corresponding
 	 * to the input document specified above.
 	 * This parameter is optional.
-	 * @parameter expression="${expected}" default-value=""
 	 */
+	@Parameter(property = "expected", defaultValue = "")
 	private String expectedPath;
 	private static final String EXPECTED_OUTPUT_KEY = "expected";
-	
-	/**
-	 * @parameter expression="${output} default-value=""
-	 */
+
+	@Parameter(property = "output", defaultValue = "")
 	private String oldExpectedPath;
 	
 	/**
