@@ -1,4 +1,4 @@
-package ca.wilkinsonlab.sparqlassist;
+package org.sadiframework.sparqlassist;
 
 public class AutoCompleteMatch
 {
@@ -7,8 +7,8 @@ public class AutoCompleteMatch
 	private String description;
 	private String value;
 
-	public String getURI() { return uri; }
-	public AutoCompleteMatch setURI(String uri) { this.uri = uri; return this; }
+	public String getUri() { return uri; }
+	public AutoCompleteMatch setUri(String uri) { this.uri = uri; return this; }
 	public String getLabel() { return label; }
 	public AutoCompleteMatch setLabel(String label) { this.label = label; return this; }
 	public String getDescription() { return description; }
@@ -20,7 +20,7 @@ public class AutoCompleteMatch
 	public String toString()
 	{
 		return new StringBuilder("{")
-		.append("uri: \"").append(getURI())
+		.append("uri: \"").append(getUri())
 		.append("\", label: \"").append(getLabel())
 		.append("\", description: \"").append(getDescription())
 		.append("\", value: \"").append(getValue())

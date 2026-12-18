@@ -1,23 +1,24 @@
-package ca.wilkinsonlab.sparqlassist;
+package org.sadiframework.sparqlassist;
 
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
-import org.apache.log4j.Logger;
-import org.stringtree.json.JSONWriter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.sadiframework.utils.JsonUtils;
 
-import ca.wilkinsonlab.sparqlassist.AutoCompleteRequest.Category;
+import org.sadiframework.sparqlassist.AutoCompleteRequest.Category;
 
 public class AutoCompleteServlet extends HttpServlet
 {
-	private static final Logger log = Logger.getLogger(AutoCompleteServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(AutoCompleteServlet.class);
 	
 	private static final long serialVersionUID = 1L;
 
@@ -63,8 +64,7 @@ public class AutoCompleteServlet extends HttpServlet
 			if (log.isDebugEnabled())
 				log.debug(String.format("%s: processing request %s", id, req));
 			try {
-				// new JSONWriter(false) = don't add object class to JSON map...
-				String json = new JSONWriter(false).write(getAutoCompleter(id).processRequest(req));
+				String json = JsonUtils.write(getAutoCompleter(id).processRequest(req));
 				if (log.isDebugEnabled())
 					log.debug(String.format("%s: sending response %s", id, json));
 				response.setContentType("application/json");

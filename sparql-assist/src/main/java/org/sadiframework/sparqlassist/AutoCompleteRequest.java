@@ -1,10 +1,11 @@
-package ca.wilkinsonlab.sparqlassist;
+package org.sadiframework.sparqlassist;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class AutoCompleteRequest
 {
-	private static final Logger log = Logger.getLogger(AutoCompleteRequest.class);
+	private static final Logger log = LoggerFactory.getLogger(AutoCompleteRequest.class);
 	
 	public enum Category { DEFAULT, NAMESPACE, INDIVIDUAL, PROPERTY }
 	

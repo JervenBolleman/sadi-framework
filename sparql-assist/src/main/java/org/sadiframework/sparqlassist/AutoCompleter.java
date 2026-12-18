@@ -1,4 +1,4 @@
-package ca.wilkinsonlab.sparqlassist;
+package org.sadiframework.sparqlassist;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -9,20 +9,21 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.OntModelSpec;
-import com.hp.hpl.jena.ontology.OntResource;
-import com.hp.hpl.jena.rdf.model.Literal;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.shared.Lock;
-import com.hp.hpl.jena.vocabulary.DC;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.OntModelSpec;
+import org.apache.jena.ontology.OntResource;
+import org.apache.jena.rdf.model.Literal;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.shared.Lock;
+import org.apache.jena.vocabulary.DC;
 
 public class AutoCompleter
 {
-	private static final Logger log = Logger.getLogger(AutoCompleter.class);
+	private static final Logger log = LoggerFactory.getLogger(AutoCompleter.class);
 	
 	private static final Pattern FROM_PATTERN = Pattern.compile("FROM\\s*<(.+?)>", Pattern.CASE_INSENSITIVE);
 	private static final int FROM_PATTERN_URL_GROUP = 1;
@@ -51,7 +52,7 @@ public class AutoCompleter
 		Set<String> seen = new HashSet<String>();
 		for (Iterator<AutoCompleteMatch> matches = results.iterator(); matches.hasNext(); ) {
 			AutoCompleteMatch match = matches.next();
-			String key = String.format("%s %s", match.getURI(), match.getLabel());
+			String key = String.format("%s %s", match.getUri(), match.getLabel());
 				// works because URIs can't have spaces...
 			if (seen.contains(key))
 				matches.remove();
@@ -149,7 +150,7 @@ public class AutoCompleter
 					String text = label.getLexicalForm();
 					if (query.matcher(text).find()) {
 						results.add(new AutoCompleteMatch()
-							.setURI(subject.getURI())
+							.setUri(subject.getURI())
 							.setLabel(text)
 							.setDescription(getDescription(subject, label.getLanguage()))
 						);
@@ -166,7 +167,7 @@ public class AutoCompleter
 			for (Map.Entry<String, String> entry: model.getNsPrefixMap().entrySet()) {
 				if (query.matcher(entry.getKey()).find()) {
 					results.add(new AutoCompleteMatch()
-						.setURI(entry.getValue())
+						.setUri(entry.getValue())
 						.setLabel(entry.getKey())
 					);
 				}
@@ -204,7 +205,7 @@ public class AutoCompleter
 		
 	/**
 	 * Answer true if the desired lang tag matches the target lang tag.
-	 * {@link com.hp.hpl.jena.ontology.impl.OntResourceImpl#langTagMatch(String, String)}
+	 * {@link org.apache.jena.ontology.impl.OntResourceImpl#langTagMatch(String, String)}
 	 * is protected, so we have to re-implement here...
 	 */
     private static boolean langTagMatch( String desired, String target ) {
