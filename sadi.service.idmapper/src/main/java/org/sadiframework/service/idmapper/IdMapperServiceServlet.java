@@ -91,7 +91,7 @@ public class IdMapperServiceServlet extends AsynchronousServiceServlet
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.service.ServiceServlet#createServiceDescription()
+	 * @see org.sadiframework.service.ServiceServlet#createServiceDescription()
 	 */
 	@Override
 	protected ServiceDescription createServiceDescription()
@@ -108,7 +108,7 @@ public class IdMapperServiceServlet extends AsynchronousServiceServlet
 	}
 
 	/* (non-Javadoc)
-	 * @see ca.wilkinsonlab.sadi.service.ServiceServlet#getServiceURL()
+	 * @see org.sadiframework.service.ServiceServlet#getServiceURL()
 	 */
 	@Override
 	protected String getServiceURL()
