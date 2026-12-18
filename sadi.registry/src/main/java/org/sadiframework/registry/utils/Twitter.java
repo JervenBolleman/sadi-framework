@@ -1,32 +1,29 @@
-package ca.wilkinsonlab.sadi.registry.utils;
+package org.sadiframework.registry.utils;
 
 import java.io.IOException;
+import java.util.Base64;
 import java.util.List;
 
-import org.apache.axis.utils.StringUtils;
-import org.apache.commons.lang.SerializationUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.SerializationUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import sun.misc.BASE64Decoder;
-import sun.misc.BASE64Encoder;
-import twitter4j.Status;
+import twitter4j.AccessToken;
+import twitter4j.OAuthAuthorization;
+import twitter4j.RequestToken;
 import twitter4j.TwitterException;
-import twitter4j.TwitterFactory;
-import twitter4j.conf.ConfigurationBuilder;
-import twitter4j.http.AccessToken;
-import twitter4j.http.Authorization;
-import twitter4j.http.OAuthAuthorization;
-import twitter4j.http.RequestToken;
-import ca.wilkinsonlab.sadi.beans.ServiceBean;
-import ca.wilkinsonlab.sadi.registry.Registry;
+import twitter4j.v1.Status;
+import org.sadiframework.beans.ServiceBean;
+import org.sadiframework.registry.Registry;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.rdf.model.Statement;
-import com.hp.hpl.jena.vocabulary.RDF;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.vocabulary.RDF;
 
 /**
  * Utility class to tweet when new services are registered.
@@ -34,7 +31,7 @@ import com.hp.hpl.jena.vocabulary.RDF;
  */
 public class Twitter
 {
-	private static final Logger log = Logger.getLogger(Twitter.class);
+	private static final Logger log = LoggerFactory.getLogger(Twitter.class);
 	
 	private static String consumerKey = Registry.getConfig().getString("twitter.consumerKey");
 	private static String consumerSecret = Registry.getConfig().getString("twitter.consumerSecret");
@@ -44,7 +41,7 @@ public class Twitter
 	public static void tweetService(ServiceBean service) throws IOException
 	{
 		try {
-			Status status = getTwitter().updateStatus(getUpdateMessage(service));
+			Status status = getTwitter().v1().tweets().updateStatus(getUpdateMessage(service));
 			log.info(String.format("successfully updated status to %s", status.getText()));
 		} catch (Exception e) {
 			throw new IOException(e.getMessage(), e);
@@ -73,15 +70,12 @@ public class Twitter
 	public static twitter4j.Twitter getTwitter() throws Exception
 	{
 		AccessToken accessToken = retrieveAccessToken();
-		ConfigurationBuilder config = new ConfigurationBuilder();
-		config.setOAuthConsumerKey(consumerKey);
-		config.setOAuthConsumerSecret(consumerSecret);
-		config.setOAuthAccessToken(accessToken.getToken());
-		config.setOAuthAccessTokenSecret(accessToken.getTokenSecret());
-		Authorization authorization = new OAuthAuthorization(config.build(), consumerKey, consumerSecret, accessToken);
-		return new TwitterFactory().getInstance(authorization);
+		return twitter4j.Twitter.newBuilder()
+				.oAuthConsumer(consumerKey, consumerSecret)
+				.oAuthAccessToken(accessToken)
+				.build();
 	}
-	
+
 	public static AccessToken retrieveAccessToken() throws Exception
 	{
 		Model model = null;
@@ -91,14 +85,14 @@ public class Twitter
 			if (statements.isEmpty())
 				return null;
 			String encoded = statements.get(0).getString();
-			byte[] serialized = new BASE64Decoder().decodeBuffer(encoded);
+			byte[] serialized = Base64.getDecoder().decode(encoded);
 			return (AccessToken)SerializationUtils.deserialize(serialized);
 		} finally {
 			if (model != null)
 				model.close();
 		}
 	}
-	
+
 	public static void storeAccessToken(AccessToken accessToken) throws Exception
 	{
 		Model model = null;
@@ -108,33 +102,32 @@ public class Twitter
 				model.removeAll(subject, predicate, null);
 			}
 			byte[] serialized = SerializationUtils.serialize(accessToken);
-			String encoded = new BASE64Encoder().encodeBuffer(serialized);
+			String encoded = Base64.getEncoder().encodeToString(serialized);
 			model.add(subject, predicate, encoded);
 		} finally {
 			if (model != null)
 				model.close();
 		}
-		byte[] serialized = SerializationUtils.serialize(accessToken);
-		String encoded = new BASE64Encoder().encodeBuffer(serialized);
-		model.add(subject, predicate, encoded);
 	}
-	
+
 	public static RequestToken getRequestToken() throws Exception
 	{
-		twitter4j.Twitter twitter = new TwitterFactory().getInstance();
-		twitter.setOAuthConsumer(consumerKey, consumerSecret);
-		return twitter.getOAuthRequestToken();
+		OAuthAuthorization authorization = OAuthAuthorization.newBuilder()
+				.oAuthConsumer(consumerKey, consumerSecret)
+				.build();
+		return authorization.getOAuthRequestToken();
 	}
-	
+
 	public static AccessToken getAccessToken(RequestToken requestToken, String pin) throws IOException
 	{
-		twitter4j.Twitter twitter = new TwitterFactory().getInstance();
-		twitter.setOAuthConsumer(consumerKey, consumerSecret);
+		OAuthAuthorization authorization = OAuthAuthorization.newBuilder()
+				.oAuthConsumer(consumerKey, consumerSecret)
+				.build();
 		try {
 			if (!StringUtils.isEmpty(pin)) {
-				return twitter.getOAuthAccessToken(requestToken, pin);
+				return authorization.getOAuthAccessToken(requestToken, pin);
 			} else {
-				return twitter.getOAuthAccessToken();
+				return authorization.getOAuthAccessToken(requestToken);
 			}
 		} catch (TwitterException e) {
 			throw new IOException(e.getMessage(), e);

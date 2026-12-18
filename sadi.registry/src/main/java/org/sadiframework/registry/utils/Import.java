@@ -1,16 +1,17 @@
-package ca.wilkinsonlab.sadi.registry.utils;
+package org.sadiframework.registry.utils;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Map;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import ca.wilkinsonlab.sadi.SADIException;
-import ca.wilkinsonlab.sadi.registry.Registry;
-import ca.wilkinsonlab.sadi.utils.QueryExecutor;
-import ca.wilkinsonlab.sadi.utils.QueryExecutorFactory;
+import org.sadiframework.SADIException;
+import org.sadiframework.registry.Registry;
+import org.sadiframework.utils.QueryExecutor;
+import org.sadiframework.utils.QueryExecutorFactory;
 
 /**
  * Register all of the services listed in the old registry.
@@ -18,7 +19,7 @@ import ca.wilkinsonlab.sadi.utils.QueryExecutorFactory;
  */
 public class Import
 {
-	private static Logger log = Logger.getLogger(Import.class);
+	private static Logger log = LoggerFactory.getLogger(Import.class);
 	
 	public static void main(String[] args) throws Exception
 	{
@@ -42,7 +43,7 @@ public class Import
 		
 		public OldRegistry() throws IOException
 		{
-			backend = QueryExecutorFactory.createVirtuosoSPARQLEndpointQueryExecutor("http://biordf.net/sparql", "http://sadiframework.org/registry/");
+			backend = QueryExecutorFactory.createSPARQLEndpointQueryExecutor("http://biordf.net/sparql", "http://sadiframework.org/registry/");
 		}
 		
 		public Collection<String> getServiceURIs() throws SADIException

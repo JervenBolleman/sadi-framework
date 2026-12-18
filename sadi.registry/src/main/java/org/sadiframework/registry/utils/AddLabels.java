@@ -1,21 +1,22 @@
-package ca.wilkinsonlab.sadi.registry.utils;
+package org.sadiframework.registry.utils;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import ca.wilkinsonlab.sadi.SADIException;
-import ca.wilkinsonlab.sadi.registry.Registry;
-import ca.wilkinsonlab.sadi.utils.LabelUtils;
-import ca.wilkinsonlab.sadi.utils.OwlUtils;
+import org.sadiframework.SADIException;
+import org.sadiframework.registry.Registry;
+import org.sadiframework.utils.LabelUtils;
+import org.sadiframework.utils.OwlUtils;
 
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.OntModelSpec;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.OntModelSpec;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.vocabulary.RDFS;
 
 public class AddLabels
 {
-	private static final Logger log = Logger.getLogger(AddLabels.class);
+	private static final Logger log = LoggerFactory.getLogger(AddLabels.class);
 	private static final ExistingNamePolicy EXISTING_LABEL_POLICY = ExistingNamePolicy.IGNORE;
 	
 	private static enum ExistingNamePolicy { IGNORE, UPDATE };
@@ -24,13 +25,8 @@ public class AddLabels
 	{
 		Registry registry = null;
 		try{
-			registry = Registry.getVirtuosoRegistry(
-				"http://sadiframework.org/registry/",
-				"jdbc:virtuoso://localhost:1111",
-				"sadi",
-				"Kl4m92"
-			);
-		} catch (SADIException e) { 
+			registry = Registry.getRegistry();
+		} catch (SADIException e) {
 			log.error(e.toString(), e);
 			System.exit(1);
 		}

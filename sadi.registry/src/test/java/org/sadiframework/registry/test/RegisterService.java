@@ -1,15 +1,15 @@
-package ca.wilkinsonlab.sadi.registry.test;
+package org.sadiframework.registry.test;
 
 import java.io.FileInputStream;
 import java.io.IOException;
 
-import ca.wilkinsonlab.sadi.SADIException;
-import ca.wilkinsonlab.sadi.client.Service;
-import ca.wilkinsonlab.sadi.client.ServiceFactory;
-import ca.wilkinsonlab.sadi.registry.Registry;
+import org.sadiframework.SADIException;
+import org.sadiframework.client.Service;
+import org.sadiframework.client.ServiceFactory;
+import org.sadiframework.registry.Registry;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
 
 public class RegisterService
 {

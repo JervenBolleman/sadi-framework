@@ -1,12 +1,12 @@
-package ca.wilkinsonlab.sadi.tags;
+package org.sadiframework.tags;
 
 import java.io.IOException;
 import java.net.URI;
 
-import javax.servlet.jsp.JspException;
-import javax.servlet.jsp.tagext.TagSupport;
+import jakarta.servlet.jsp.JspException;
+import jakarta.servlet.jsp.tagext.TagSupport;
 
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  * A JSP tag to return the local name of a URI.
@@ -45,7 +45,7 @@ public class LocalNameTag extends TagSupport
 	}
 	
 	/* (non-Javadoc)
-	 * @see javax.servlet.jsp.tagext.Tag#doStartTag()
+	 * @see jakarta.servlet.jsp.tagext.Tag#doStartTag()
 	 */
 	@Override
 	public int doStartTag() throws JspException
@@ -59,7 +59,7 @@ public class LocalNameTag extends TagSupport
 	}
 
 	/* (non-Javadoc)
-	 * @see javax.servlet.jsp.tagext.Tag#doEndTag()
+	 * @see jakarta.servlet.jsp.tagext.Tag#doEndTag()
 	 */
 	@Override
 	public int doEndTag() throws JspException
@@ -68,7 +68,7 @@ public class LocalNameTag extends TagSupport
 	}
 
 //	/* (non-Javadoc)
-//	 * @see javax.servlet.jsp.tagext.Tag#release()
+//	 * @see jakarta.servlet.jsp.tagext.Tag#release()
 //	 */
 //	@Override
 //	public void release()
@@ -78,7 +78,7 @@ public class LocalNameTag extends TagSupport
 //	}
 //
 //	/* (non-Javadoc)
-//	 * @see javax.servlet.jsp.tagext.Tag#setPageContext(javax.servlet.jsp.PageContext)
+//	 * @see jakarta.servlet.jsp.tagext.Tag#setPageContext(jakarta.servlet.jsp.PageContext)
 //	 */
 //	@Override
 //	public void setPageContext(PageContext pc)
@@ -88,7 +88,7 @@ public class LocalNameTag extends TagSupport
 //	}
 //
 //	/* (non-Javadoc)
-//	 * @see javax.servlet.jsp.tagext.Tag#getParent()
+//	 * @see jakarta.servlet.jsp.tagext.Tag#getParent()
 //	 */
 //	@Override
 //	public Tag getParent()
@@ -98,7 +98,7 @@ public class LocalNameTag extends TagSupport
 //	}
 //
 //	/* (non-Javadoc)
-//	 * @see javax.servlet.jsp.tagext.Tag#setParent(javax.servlet.jsp.tagext.Tag)
+//	 * @see jakarta.servlet.jsp.tagext.Tag#setParent(jakarta.servlet.jsp.tagext.Tag)
 //	 */
 //	@Override
 //	public void setParent(Tag t)

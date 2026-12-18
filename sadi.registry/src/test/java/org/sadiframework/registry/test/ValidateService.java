@@ -1,8 +1,8 @@
-package ca.wilkinsonlab.sadi.registry.test;
+package org.sadiframework.registry.test;
 
-import ca.wilkinsonlab.sadi.SADIException;
-import ca.wilkinsonlab.sadi.service.validation.ServiceValidator;
-import ca.wilkinsonlab.sadi.service.validation.ValidationResult;
+import org.sadiframework.SADIException;
+import org.sadiframework.service.validation.ServiceValidator;
+import org.sadiframework.service.validation.ValidationResult;
 
 public class ValidateService
 {

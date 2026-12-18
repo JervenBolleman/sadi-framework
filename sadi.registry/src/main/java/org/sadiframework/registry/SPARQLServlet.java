@@ -1,4 +1,4 @@
-package ca.wilkinsonlab.sadi.registry;
+package org.sadiframework.registry;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -6,17 +6,16 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
-import org.stringtree.json.JSONWriter;
+import org.sadiframework.SADIException;
+import org.sadiframework.utils.JsonUtils;
+import org.sadiframework.utils.QueryUtils;
 
-import ca.wilkinsonlab.sadi.SADIException;
-import ca.wilkinsonlab.sadi.utils.QueryUtils;
-
-import com.hp.hpl.jena.query.ResultSet;
+import org.apache.jena.query.ResultSet;
 
 @SuppressWarnings("serial")
 public class SPARQLServlet extends HttpServlet
@@ -34,12 +33,10 @@ public class SPARQLServlet extends HttpServlet
 				ResultSet resultSet = registry.doSPARQL(query); 
 				List<Map<String, String>> bindings = QueryUtils.convertResultSet(resultSet);
 				if (callback != null) { // they're expecting JSONP...
-					JSONWriter jsonWriter = new JSONWriter();
 					response.setContentType("text/javascript");
-					response.getWriter().format("%s(%s)", callback, jsonWriter.write(bindings));
+					response.getWriter().format("%s(%s)", callback, JsonUtils.write(bindings));
 					return;
 				} else if (format != null && format.equals("JSON")) { // compatibility with Virtuoso SPARQL endpoint...
-					JSONWriter jsonWriter = new JSONWriter();
 					response.setContentType("text/javascript");
 					List<Map<String, Map<String, String>>> newBindings = new ArrayList<Map<String, Map<String, String>>>();
 					for (Map<String, String> binding: bindings) {
@@ -55,12 +52,11 @@ public class SPARQLServlet extends HttpServlet
 					Map<Object, Object> results = new HashMap<Object, Object>();
 					top.put("results", results);
 					results.put("bindings", newBindings);
-					response.getWriter().print(jsonWriter.write(top));
+					response.getWriter().print(JsonUtils.write(top));
 					return;
 				} else if (format != null && format.equals("json-simple")) {
-					JSONWriter jsonWriter = new JSONWriter();
 					response.setContentType("text/javascript");
-					jsonWriter.write(bindings);
+					JsonUtils.write(bindings);
 				} else { // return HTML...
 					request.setAttribute("variables", resultSet.getResultVars());
 					request.setAttribute("bindings", bindings);

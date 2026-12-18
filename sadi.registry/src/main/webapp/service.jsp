@@ -1,12 +1,12 @@
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ page import="org.apache.log4j.Logger" %>
-<%@ page import="ca.wilkinsonlab.sadi.beans.ServiceBean" %>
-<%@ page import="ca.wilkinsonlab.sadi.registry.*" %>
+<%@ page import="org.sadiframework.beans.ServiceBean" %>
+<%@ page import="org.sadiframework.registry.*" %>
 <%
 	if (pageContext.getAttribute("service") == null) {
 		String serviceURI = request.getParameter("serviceURI");
 		if (serviceURI != null) {
-			Logger log = Logger.getLogger("ca.wilkinsonlab.sadi.registry");
+			Logger log = Logger.getLogger("org.sadiframework.registry");
 			Registry registry = null;
 			try {
 				registry = Registry.getRegistry();

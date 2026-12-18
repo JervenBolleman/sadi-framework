@@ -1,30 +1,37 @@
-package ca.wilkinsonlab.sadi.registry;
+package org.sadiframework.registry;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
-import org.apache.commons.lang.ObjectUtils;
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
-import org.stringtree.json.JSONWriter;
+import org.apache.commons.lang3.ObjectUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.sadiframework.utils.JsonUtils;
 
-import ca.wilkinsonlab.sadi.SADIException;
-import ca.wilkinsonlab.sadi.client.RegistryImpl;
-import ca.wilkinsonlab.sadi.utils.QueryExecutorFactory;
+import org.sadiframework.SADIException;
+import org.sadiframework.client.RegistryImpl;
+import org.sadiframework.utils.QueryExecutor;
+import org.sadiframework.utils.QueryUtils;
 
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
+import org.apache.jena.query.QueryExecution;
+import org.apache.jena.query.QueryExecutionFactory;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ResourceFactory;
 
 public class APIServlet extends HttpServlet
 {
-	private static final Logger log = Logger.getLogger(APIServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(APIServlet.class);
 	private static final long serialVersionUID = 1L;
 
 	private Collection<APILocation> apiLocations;
@@ -40,8 +47,7 @@ public class APIServlet extends HttpServlet
 	@Override
 	public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
 	{
-		@SuppressWarnings("unchecked")
-		Map<String, String> params = request.getParameterMap();
+		Map<String, String> params = flattenParams(request.getParameterMap());
 		String path = request.getPathInfo();
 		if (StringUtils.isEmpty(path)) {
 			request.setAttribute("apiLocations", apiLocations);
@@ -72,8 +78,7 @@ public class APIServlet extends HttpServlet
 	@Override
 	public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException
 	{
-		@SuppressWarnings("unchecked")
-		Map<String, String> params = request.getParameterMap();
+		Map<String, String> params = flattenParams(request.getParameterMap());
 		String path = request.getPathInfo();
 		for (APILocation apiLocation: apiLocations) {
 			if (path.startsWith(apiLocation.getPath())) {
@@ -99,10 +104,50 @@ public class APIServlet extends HttpServlet
 	
 	private void output(HttpServletResponse response, Object result) throws IOException
 	{
-		new JSONWriter().write(result);
-		JSONWriter jsonWriter = new JSONWriter();
 		response.setContentType("text/javascript");
-		response.getWriter().format("%s", jsonWriter.write(ObjectUtils.defaultIfNull(result, Collections.emptyList())));
+		response.getWriter().format("%s", JsonUtils.write(ObjectUtils.defaultIfNull(result, Collections.emptyList())));
+	}
+
+	private static Map<String, String> flattenParams(Map<String, String[]> params)
+	{
+		Map<String, String> flattened = new HashMap<String, String>();
+		for (Map.Entry<String, String[]> entry: params.entrySet())
+			if (entry.getValue() != null && entry.getValue().length > 0)
+				flattened.put(entry.getKey(), entry.getValue()[0]);
+		return flattened;
+	}
+
+	/* RegistryImpl needs a QueryExecutor, but here we already have an open
+	 * Model (the registry's current model, however it's backed) and just
+	 * want to query it directly, so wrap it without any of the file-reload
+	 * or endpoint-connection behaviour QueryExecutorFactory's executors have.
+	 */
+	private static QueryExecutor createQueryExecutor(final Model model)
+	{
+		return new QueryExecutor()
+		{
+			@Override
+			public List<Map<String, String>> executeQuery(String query) throws SADIException
+			{
+				QueryExecution qe = QueryExecutionFactory.create(query, model);
+				try {
+					return QueryUtils.convertResultSet(qe.execSelect());
+				} finally {
+					qe.close();
+				}
+			}
+
+			@Override
+			public Model executeConstructQuery(String query) throws SADIException
+			{
+				QueryExecution qe = QueryExecutionFactory.create(query, model);
+				try {
+					return qe.execConstruct();
+				} finally {
+					qe.close();
+				}
+			}
+		};
 	}
 	
 	private static class Services implements GettableLocation
@@ -138,31 +183,31 @@ public class APIServlet extends HttpServlet
 				if (pathElements.length < 2)
 					throw new IllegalArgumentException("expected /services/attachedProperty/${propertyURI}");
 				else
-					return new RegistryImpl(QueryExecutorFactory.createJenaModelQueryExecutor(registry.getModel()))
+					return new RegistryImpl(createQueryExecutor(registry.getModel()))
 							.findServicesByAttachedProperty(ResourceFactory.createProperty(pathElements[1]));
 			} else if (pathElements[0].equals("attachedPropertyLabel")) {
 				if (pathElements.length < 2)
 					throw new IllegalArgumentException("expected /services/attachedPropertyLabel/${propertyLabel}");
 				else
-					return new RegistryImpl(QueryExecutorFactory.createJenaModelQueryExecutor(registry.getModel()))
+					return new RegistryImpl(createQueryExecutor(registry.getModel()))
 							.findServicesByAttachedPropertyLabel(pathElements[1]);
 			} else if (pathElements[0].equals("connectedClass")) {
 				if (pathElements.length < 2)
 					throw new IllegalArgumentException("expected /services/connectedClass/${classURI}");
 				else
-					return new RegistryImpl(QueryExecutorFactory.createJenaModelQueryExecutor(registry.getModel()))
+					return new RegistryImpl(createQueryExecutor(registry.getModel()))
 							.findServicesByConnectedClass(ResourceFactory.createResource(pathElements[1]));
 			} else if (pathElements[0].equals("connectedClassLabel")) {
 				if (pathElements.length < 2)
 					throw new IllegalArgumentException("expected /services/connectedClassLabel/${classLabel}");
 				else
-					return new RegistryImpl(QueryExecutorFactory.createJenaModelQueryExecutor(registry.getModel()))
+					return new RegistryImpl(createQueryExecutor(registry.getModel()))
 							.findServicesByConnectedClassLabel(pathElements[1]);
 			} else if (pathElements[0].equals("inputClass")) {
 				if (pathElements.length < 2)
 					throw new IllegalArgumentException("expected /services/inputClass/${classURI}");
 				else
-					return new RegistryImpl(QueryExecutorFactory.createJenaModelQueryExecutor(registry.getModel()))
+					return new RegistryImpl(createQueryExecutor(registry.getModel()))
 							.findServicesByInputClass(ResourceFactory.createResource(pathElements[1]));
 			} else {
 				throw new IllegalArgumentException(String.format("unknown method %s", path));

@@ -1,7 +1,9 @@
-package ca.wilkinsonlab.sadi.registry;
+package org.sadiframework.registry;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Proxy;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collection;
@@ -9,46 +11,48 @@ import java.util.Iterator;
 
 import org.apache.commons.codec.EncoderException;
 import org.apache.commons.codec.net.URLCodec;
-import org.apache.commons.configuration.Configuration;
-import org.apache.commons.configuration.ConfigurationException;
-import org.apache.commons.configuration.PropertiesConfiguration;
-import org.apache.log4j.Logger;
+import org.apache.commons.configuration2.Configuration;
+import org.apache.commons.configuration2.PropertiesConfiguration;
+import org.apache.commons.configuration2.builder.fluent.Configurations;
+import org.apache.commons.configuration2.ex.ConfigurationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import virtuoso.jena.driver.VirtModel;
-import ca.wilkinsonlab.sadi.SADIException;
-import ca.wilkinsonlab.sadi.beans.RestrictionBean;
-import ca.wilkinsonlab.sadi.beans.ServiceBean;
-import ca.wilkinsonlab.sadi.client.Service;
-import ca.wilkinsonlab.sadi.client.ServiceFactory;
-import ca.wilkinsonlab.sadi.client.ServiceImpl;
-import ca.wilkinsonlab.sadi.service.ontology.MyGridServiceOntologyHelper;
-import ca.wilkinsonlab.sadi.service.ontology.ServiceOntologyException;
-import ca.wilkinsonlab.sadi.utils.LabelUtils;
-import ca.wilkinsonlab.sadi.utils.OwlUtils;
-import ca.wilkinsonlab.sadi.vocab.SADI;
+import org.sadiframework.SADIException;
+import org.sadiframework.beans.RestrictionBean;
+import org.sadiframework.beans.ServiceBean;
+import org.sadiframework.client.Service;
+import org.sadiframework.client.ServiceFactory;
+import org.sadiframework.client.ServiceImpl;
+import org.sadiframework.service.ontology.MyGridServiceOntologyHelper;
+import org.sadiframework.service.ontology.ServiceOntologyException;
+import org.sadiframework.utils.LabelUtils;
+import org.sadiframework.utils.OwlUtils;
+import org.sadiframework.vocab.SADI;
 
-import com.hp.hpl.jena.db.DBConnection;
-import com.hp.hpl.jena.db.IDBConnection;
-import com.hp.hpl.jena.ontology.ConversionException;
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntResource;
-import com.hp.hpl.jena.ontology.Restriction;
-import com.hp.hpl.jena.query.Query;
-import com.hp.hpl.jena.query.QueryExecutionFactory;
-import com.hp.hpl.jena.query.QueryFactory;
-import com.hp.hpl.jena.query.ResultSet;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.ModelMaker;
-import com.hp.hpl.jena.rdf.model.ResIterator;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.Statement;
-import com.hp.hpl.jena.rdf.model.StmtIterator;
-import com.hp.hpl.jena.util.ResourceUtils;
-import com.hp.hpl.jena.vocabulary.DC;
-import com.hp.hpl.jena.vocabulary.OWL;
-import com.hp.hpl.jena.vocabulary.RDF;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.ontology.ConversionException;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntResource;
+import org.apache.jena.ontology.Restriction;
+import org.apache.jena.query.Dataset;
+import org.apache.jena.query.Query;
+import org.apache.jena.query.QueryExecutionFactory;
+import org.apache.jena.query.QueryFactory;
+import org.apache.jena.query.ReadWrite;
+import org.apache.jena.query.ResultSet;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.ResIterator;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.rdf.model.StmtIterator;
+import org.apache.jena.riot.RDFDataMgr;
+import org.apache.jena.tdb2.TDB2Factory;
+import org.apache.jena.util.ResourceUtils;
+import org.apache.jena.vocabulary.DC;
+import org.apache.jena.vocabulary.OWL;
+import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.RDFS;
 
 /**
  * The server side registry logic.
@@ -59,25 +63,25 @@ import com.hp.hpl.jena.vocabulary.RDFS;
  */
 public class Registry
 {
-	private static final Logger log = Logger.getLogger(Registry.class);
+	private static final Logger log = LoggerFactory.getLogger(Registry.class);
 	
 	/**
 	 * Returns the registry configuration object. 
 	 * Properties are read from a file called sadi.registry.properties; 
-	 * see {@link org.apache.commons.configuration.PropertiesConfiguration}
+	 * see {@link org.apache.commons.configuration2.PropertiesConfiguration}
 	 * for details about which locations will be searched for that file.
 	 * @return the registry configuration object
 	 */
 	public static Configuration getConfig()
 	{
 		try {
-			return new PropertiesConfiguration("sadi.registry.properties");
+			return new Configurations().properties("sadi.registry.properties");
 		} catch (ConfigurationException e) {
 			log.warn( String.format("error reading registry configuration: %s", e) );
 			return new PropertiesConfiguration();
 		}
 	}
-	
+
 	/**
 	 * Returns the default registry implementation.
 	 * The default  configuration is contained in a file called
@@ -87,98 +91,58 @@ public class Registry
 	public static Registry getRegistry() throws SADIException
 	{
 		Configuration config = getConfig();
+		String tdb = config.getString("tdb");
 		String file = config.getString("file");
-		String driver = config.getString("driver");
-		String graph = config.getString("graph");
-		String dsn = config.getString("dsn");
-		String username = config.getString("username");
-		String password = config.getString("password");
-		
-		if (driver == null) {
-			if (file == null) {
-				log.warn("no database driver or file specified; creating transient registry model");
-				return new Registry(ModelFactory.createDefaultModel());
-			} else {
-				return getFileRegistry(file);
-			}
-		} else if (driver.equals("virtuoso.jdbc3.Driver")) {
-			return getVirtuosoRegistry(graph, dsn, username, password);
-		} else {
-			return getJDBCRegistry(driver, dsn, username, password);
-		}
-	}
-	
-	/**
-	 * Returns a Registry backed by a Virtuoso model.
-	 * @param graph
-	 * @param dsn
-	 * @param username
-	 * @param password
-	 * @return
-	 */
-	public static Registry getVirtuosoRegistry(String graph, String dsn, String username, String password) throws SADIException
-	{
-		log.debug(String.format("creating Virtuoso-backed registry model from %s(%s)", dsn, graph));
-		try {
-			Model model = initVirtuosoRegistryModel(graph, dsn, username, password);
-			return new Registry(model);
-		} catch (Exception e) {
-			throw new SADIException(String.format("error connecting to Virtuoso registry at %s", dsn), e);
-		}
-	}
-	
-	private static Model initVirtuosoRegistryModel(String graph, String dsn, String username, String password)
-	{
-		return VirtModel.createDatabaseModel(graph, dsn, username, password);
-	}
-	
-	/**
-	 * Returns a Registry backed by a JDBC model.
-	 * @param driver (e.g.: "com.mysql.jdbc.driver")
-	 * @param dsn
-	 * @param username
-	 * @param password
-	 * @return
-	 */
-	public static Registry getJDBCRegistry(String driver, String dsn, String username, String password) throws SADIException
-	{
-		log.debug(String.format("creating JDBC-backed registry model from %s", dsn));
-		try {
-			Model model = initJDBCRegistryModel(driver, dsn, username, password);
-			return new Registry(model);
-		} catch (Exception e) {
-			throw new SADIException(String.format("error connecting to JDBC registry at %s", dsn), e);
-		}
-	}
-	
-	private static Model initJDBCRegistryModel(String driver, String dsn, String username, String password)
-	{
-		// load the driver class
-		try {
-			Class.forName(driver);
-		} catch ( ClassNotFoundException e ) {
-			throw new RuntimeException(e);
-		}
-		
-		// create a database connection
-		IDBConnection conn = new DBConnection(
-				dsn,
-				username,
-				password,
-				driver.matches("(?i).*mysql.*") ? "MySQL" : null
-		);
-		
-		// create a model maker with the given connection parameters
-		ModelMaker maker = ModelFactory.createModelRDBMaker(conn);
 
-		// create a default model
-		return maker.createDefaultModel();
+		if (tdb != null) {
+			return getTDBRegistry(tdb);
+		} else if (file != null) {
+			return getFileRegistry(file);
+		} else {
+			log.warn("no TDB2 location or file specified; creating transient registry model");
+			return new Registry(ModelFactory.createDefaultModel());
+		}
 	}
-	
+
+	/**
+	 * Returns a Registry backed by a TDB2-backed persistent model.
+	 * @param location the directory in which the TDB2 database is stored
+	 * @return a Registry backed by a TDB2-backed persistent model
+	 */
+	public static Registry getTDBRegistry(String location) throws SADIException
+	{
+		log.debug(String.format("creating TDB2-backed registry model at %s", location));
+		try {
+			Model model = initTDBRegistryModel(location);
+			return new Registry(model);
+		} catch (Exception e) {
+			throw new SADIException(String.format("error opening TDB2 registry at %s", location), e);
+		}
+	}
+
+	/* TDB2 requires every read or write to occur within a transaction, but
+	 * the rest of this codebase (and every caller of Registry#getModel)
+	 * expects to obtain a Model, use it directly, then call close() on it
+	 * when finished.  To preserve that calling convention without having
+	 * to rework every caller, wrap the dataset's default model in a proxy
+	 * that begins a write transaction immediately and commits/ends/closes
+	 * the underlying dataset when close() is called on the model.
+	 */
+	private static Model initTDBRegistryModel(String location)
+	{
+		Dataset dataset = TDB2Factory.connectDataset(location);
+		dataset.begin(ReadWrite.WRITE);
+		return closeHook(dataset.getDefaultModel(), () -> {
+			dataset.commit();
+			dataset.end();
+			dataset.close();
+		});
+	}
+
 	/**
 	 * Returns a registry backed by a file.
 	 * @param path
-	 * @return 
+	 * @return
 	 */
 	public static Registry getFileRegistry(String path) throws SADIException
 	{
@@ -190,7 +154,7 @@ public class Registry
 			throw new SADIException(String.format("error reading registry from %s", path), e);
 		}
 	}
-	
+
 	private static Model initFileRegistryModel(String path)
 	{
 		File registryFile = new File(path);
@@ -199,9 +163,40 @@ public class Registry
 			parentDirectory = new File(".");
 		if (!parentDirectory.isDirectory())
 			parentDirectory.mkdirs();
-		
-		ModelMaker maker = ModelFactory.createFileModelMaker(parentDirectory.getAbsolutePath());
-		return maker.openModel(registryFile.getName());
+
+		Model model = ModelFactory.createDefaultModel();
+		if (registryFile.isFile())
+			RDFDataMgr.read(model, registryFile.getAbsolutePath());
+		return closeHook(model, () -> {
+			try (FileOutputStream out = new FileOutputStream(registryFile)) {
+				model.write(out, "RDF/XML-ABBREV");
+			} catch (Exception e) {
+				log.error(String.format("error writing registry model to %s", registryFile), e);
+			}
+		});
+	}
+
+	/* Returns a proxy over the given model that runs onClose, instead of the
+	 * model's own close(), when close() is called on it; onClose is
+	 * responsible for any cleanup the real model itself needs (including
+	 * calling its close() if appropriate).
+	 */
+	private static Model closeHook(Model model, Runnable onClose)
+	{
+		return (Model)Proxy.newProxyInstance(
+				Model.class.getClassLoader(),
+				new Class<?>[] { Model.class },
+				(proxy, method, args) -> {
+					if (method.getName().equals("close") && method.getParameterCount() == 0) {
+						onClose.run();
+						return null;
+					}
+					try {
+						return method.invoke(model, args);
+					} catch (InvocationTargetException e) {
+						throw e.getCause();
+					}
+				});
 	}
 	
 	private Model model;

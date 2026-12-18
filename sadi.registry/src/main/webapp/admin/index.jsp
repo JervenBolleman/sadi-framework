@@ -1,4 +1,4 @@
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="sadi" uri="/WEB-INF/sadi.tld" %>
 
 <?xml version='1.0' encoding='UTF-8'?>

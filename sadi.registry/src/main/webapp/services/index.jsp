@@ -1,10 +1,10 @@
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="sadi" uri="/WEB-INF/sadi.tld" %>
 <%@ page import="org.apache.log4j.Logger" %>
-<%@ page import="ca.wilkinsonlab.sadi.registry.*" %>
+<%@ page import="org.sadiframework.registry.*" %>
 <%
-	Logger log = Logger.getLogger("ca.wilkinsonlab.sadi.registry");
+	Logger log = Logger.getLogger("org.sadiframework.registry");
 	Registry registry = null;
 	try {
 		registry = Registry.getRegistry();

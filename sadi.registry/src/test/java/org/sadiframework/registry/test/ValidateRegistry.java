@@ -1,4 +1,4 @@
-package ca.wilkinsonlab.sadi.registry.test;
+package org.sadiframework.registry.test;
 
 import java.io.BufferedReader;
 import java.io.FileInputStream;
@@ -11,25 +11,26 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import ca.wilkinsonlab.sadi.SADIException;
-import ca.wilkinsonlab.sadi.client.Service;
-import ca.wilkinsonlab.sadi.client.ServiceFactory;
-import ca.wilkinsonlab.sadi.registry.Registry;
-import ca.wilkinsonlab.sadi.service.validation.ServiceValidator;
-import ca.wilkinsonlab.sadi.service.validation.ValidationResult;
-import ca.wilkinsonlab.sadi.service.validation.ValidationWarning;
-import ca.wilkinsonlab.sadi.utils.LabelUtils;
+import org.sadiframework.SADIException;
+import org.sadiframework.client.Service;
+import org.sadiframework.client.ServiceFactory;
+import org.sadiframework.registry.Registry;
+import org.sadiframework.service.validation.ServiceValidator;
+import org.sadiframework.service.validation.ValidationResult;
+import org.sadiframework.service.validation.ValidationWarning;
+import org.sadiframework.utils.LabelUtils;
 
-import com.hp.hpl.jena.ontology.OntDocumentManager;
-import com.hp.hpl.jena.ontology.Restriction;
-import com.hp.hpl.jena.rdf.model.ResIterator;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.ontology.OntDocumentManager;
+import org.apache.jena.ontology.Restriction;
+import org.apache.jena.rdf.model.ResIterator;
+import org.apache.jena.rdf.model.Resource;
 
 public class ValidateRegistry
 {
-	private static final Logger log = Logger.getLogger(ValidateRegistry.class);
+	private static final Logger log = LoggerFactory.getLogger(ValidateRegistry.class);
 	
 	public static void main(String[] args)
 	{

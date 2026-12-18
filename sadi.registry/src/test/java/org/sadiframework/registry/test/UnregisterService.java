@@ -1,12 +1,12 @@
-package ca.wilkinsonlab.sadi.registry.test;
+package org.sadiframework.registry.test;
 
-import ca.wilkinsonlab.sadi.SADIException;
-import ca.wilkinsonlab.sadi.registry.Registry;
-import ca.wilkinsonlab.sadi.vocab.SADI;
+import org.sadiframework.SADIException;
+import org.sadiframework.registry.Registry;
+import org.sadiframework.vocab.SADI;
 
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.StmtIterator;
-import com.hp.hpl.jena.vocabulary.OWL;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.StmtIterator;
+import org.apache.jena.vocabulary.OWL;
 
 public class UnregisterService
 {

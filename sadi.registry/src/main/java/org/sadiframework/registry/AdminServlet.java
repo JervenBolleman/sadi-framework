@@ -1,25 +1,26 @@
-package ca.wilkinsonlab.sadi.registry;
+package org.sadiframework.registry;
 
 import java.io.IOException;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import ca.wilkinsonlab.sadi.beans.ServiceBean;
-import ca.wilkinsonlab.sadi.registry.utils.Twitter;
+import org.sadiframework.beans.ServiceBean;
+import org.sadiframework.registry.utils.Twitter;
 
-import twitter4j.http.AccessToken;
-import twitter4j.http.RequestToken;
+import twitter4j.AccessToken;
+import twitter4j.RequestToken;
 
 @SuppressWarnings("serial")
 public class AdminServlet extends HttpServlet
 {
-	private static final Logger log = Logger.getLogger( AdminServlet.class );
+	private static final Logger log = LoggerFactory.getLogger( AdminServlet.class );
 	
 	@Override
 	public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException

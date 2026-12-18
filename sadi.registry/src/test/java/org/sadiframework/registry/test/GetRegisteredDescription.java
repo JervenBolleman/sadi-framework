@@ -1,7 +1,7 @@
-package ca.wilkinsonlab.sadi.registry.test;
+package org.sadiframework.registry.test;
 
-import ca.wilkinsonlab.sadi.beans.ServiceBean;
-import ca.wilkinsonlab.sadi.registry.Registry;
+import org.sadiframework.beans.ServiceBean;
+import org.sadiframework.registry.Registry;
 
 public class GetRegisteredDescription
 {
