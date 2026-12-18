@@ -7,11 +7,12 @@ import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.util.Collection;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.ServiceDescription;
 import org.sadiframework.beans.ServiceBean;
 import org.sadiframework.service.AsynchronousServiceServlet;
@@ -27,11 +28,11 @@ import org.sadiframework.vocab.SIO;
 import org.w3c.dom.Node;
 
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.vocabulary.RDF;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.vocabulary.RDF;
 
 /**
  * @author Luke McCarthy
@@ -39,7 +40,7 @@ import com.hp.hpl.jena.vocabulary.RDF;
 @URI("http://sadiframework.org/services/blast/")
 public class NCBIBLASTServiceServlet extends AsynchronousServiceServlet
 {
-	private static final Logger log = Logger.getLogger(NCBIBLASTServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(NCBIBLASTServiceServlet.class);
 	private static final long serialVersionUID = 1L;
 
 	private static final NCBIBLASTClient client = new NCBIBLASTClient();

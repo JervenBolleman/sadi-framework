@@ -1,16 +1,16 @@
 package org.sadiframework.utils.blast;
 
-import static org.junit.Assert.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.utils.blast.TaxonIterator;
 
 public class TaxonIteratorTest
 {
 	private TaxonIterator taxons;
 	
-	@Before
+	@BeforeEach
 	public void before()
 	{
 		taxons = new TaxonIterator();
@@ -21,8 +21,8 @@ public class TaxonIteratorTest
 	{
 		while (taxons.hasNext()) {
 			String taxon = (String)taxons.next();
-			assertFalse(String.format("key %s still has prefix", taxon), taxon.startsWith(TaxonIterator.PREFIX));
-			assertFalse(String.format("key %s has untranslated +", taxon), taxon.contains("+"));
+			assertFalse(taxon.startsWith(TaxonIterator.PREFIX), String.format("key %s still has prefix", taxon));
+			assertFalse(taxon.contains("+"), String.format("key %s has untranslated +", taxon));
 		}
 	}
 }

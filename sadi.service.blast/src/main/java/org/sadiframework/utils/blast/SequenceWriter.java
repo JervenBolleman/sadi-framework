@@ -5,11 +5,12 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class SequenceWriter implements Runnable
 {
-	private static final Logger log = Logger.getLogger(SequenceWriter.class);
+	private static final Logger log = LoggerFactory.getLogger(SequenceWriter.class);
 	
 	private BufferedWriter out;
 	private StringBuilder buf;

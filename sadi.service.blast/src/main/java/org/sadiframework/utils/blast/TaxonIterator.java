@@ -2,16 +2,17 @@ package org.sadiframework.utils.blast;
 
 import java.util.Iterator;
 
-import org.apache.commons.collections.Transformer;
-import org.apache.commons.collections.iterators.EmptyIterator;
-import org.apache.commons.collections.iterators.TransformIterator;
-import org.apache.commons.configuration.ConfigurationException;
-import org.apache.commons.configuration.PropertiesConfiguration;
-import org.apache.log4j.Logger;
+import org.apache.commons.collections4.Transformer;
+import org.apache.commons.collections4.iterators.EmptyIterator;
+import org.apache.commons.collections4.iterators.TransformIterator;
+import org.apache.commons.configuration2.builder.fluent.Configurations;
+import org.apache.commons.configuration2.ex.ConfigurationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class TaxonIterator extends TransformIterator
 {
-	private static final Logger log = Logger.getLogger(TaxonIterator.class);
+	private static final Logger log = LoggerFactory.getLogger(TaxonIterator.class);
 	
 	private static final Transformer transformer = new TaxonTransformer();
 	
@@ -20,7 +21,7 @@ public class TaxonIterator extends TransformIterator
 	private static Iterator<?> getKeys()
 	{
 		try {
-			return new PropertiesConfiguration("blast.properties").subset(PREFIX).getKeys();
+			return new Configurations().properties("blast.properties").subset(PREFIX).getKeys();
 		} catch (ConfigurationException e) {
 			log.error("error reading blast.properties", e);
 			return EmptyIterator.INSTANCE;
@@ -36,7 +37,7 @@ public class TaxonIterator extends TransformIterator
 	{
 		public Object transform(Object input)
 		{
-			log.debug(input);
+			log.debug(String.valueOf(input));
 			String s = (String)input;
 			return s.replace("+", " ");
 		}

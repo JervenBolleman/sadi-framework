@@ -1,47 +1,48 @@
 package org.sadiframework.service.blast;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
 
 import org.apache.commons.io.output.NullOutputStream;
-import org.apache.log4j.Logger;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.service.blast.NCBIBLASTServiceServlet;
 import org.sadiframework.service.blast.MasterServlet.Taxon;
 import org.sadiframework.utils.RdfUtils;
 
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.shared.BadURIException;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.irix.IRIException;
 
 public class NCBIBLASTServiceServletTest
 {
-	private static Logger log = Logger.getLogger(NCBIBLASTServiceServletTest.class);
+	private static Logger log = LoggerFactory.getLogger(NCBIBLASTServiceServletTest.class);
 	
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception
 	{
 	}
@@ -57,7 +58,7 @@ public class NCBIBLASTServiceServletTest
 		human.name = "human";
 		human.id = "9606";
 		new NCBIBLASTServiceServlet.BLASTParser(human).parseBLAST(model, NCBIBLASTServiceServletTest.class.getResourceAsStream("/blast-report.xml"));
-		assertFalse("empty result model", model.isEmpty());
+		assertFalse(model.isEmpty(), "empty result model");
 		if (log.isDebugEnabled())
 			log.debug(String.format("BLAST RDF:\n%s", RdfUtils.logModel(model)));
 		try {
@@ -67,7 +68,7 @@ public class NCBIBLASTServiceServletTest
 		}
 		try {
 			model.write(new NullOutputStream(), "RDF/XML");
-		} catch (BadURIException e) {
+		} catch (IRIException e) {
 			fail("result model contains invalid URIs");
 		}
 	}

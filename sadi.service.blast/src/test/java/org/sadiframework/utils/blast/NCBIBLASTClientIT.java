@@ -1,39 +1,40 @@
 package org.sadiframework.utils.blast;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.net.URLEncoder;
 
 import org.apache.commons.io.IOUtils;
-import org.apache.log4j.Logger;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.utils.blast.NCBIBLASTClient;
 
-public class NCBIBLASTClientTest
+public class NCBIBLASTClientIT
 {
-	private static final Logger log = Logger.getLogger(NCBIBLASTClientTest.class);
+	private static final Logger log = LoggerFactory.getLogger(NCBIBLASTClientIT.class);
 	
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception
 	{
 	}
@@ -64,8 +65,8 @@ public class NCBIBLASTClientTest
 		String result = IOUtils.toString(
 				new NCBIBLASTClient().doBLAST(program, database, query));
 		log.debug(String.format("BLAST result:\n%s", result));
-		assertFalse("no results", result.isEmpty());
-		assertTrue("result lost sequence ID", result.contains(escapedURI));
+		assertFalse(result.isEmpty(), "no results");
+		assertTrue(result.contains(escapedURI), "result lost sequence ID");
 		assertFalse(result.matches("No definition line"));
 	}
 }

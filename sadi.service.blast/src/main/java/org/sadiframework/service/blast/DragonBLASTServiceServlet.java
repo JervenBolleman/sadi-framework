@@ -6,8 +6,9 @@ import java.net.URLDecoder;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.apache.http.HttpResponse;
-import org.apache.log4j.Logger;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.AsynchronousServiceServlet;
 import org.sadiframework.service.ServiceCall;
 import org.sadiframework.service.annotations.ContactEmail;
@@ -22,11 +23,11 @@ import org.sadiframework.utils.http.HttpUtils;
 import org.sadiframework.vocab.SIO;
 import org.w3c.dom.Node;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.vocabulary.RDF;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.vocabulary.RDF;
 
 @URI("http://sadiframework.org/services/blast/snapdragon")
 @Name("antirrhinum.net BLAST")
@@ -46,7 +47,7 @@ import com.hp.hpl.jena.vocabulary.RDF;
 //})
 public class DragonBLASTServiceServlet extends AsynchronousServiceServlet
 {
-	private static final Logger log = Logger.getLogger(DragonBLASTServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(DragonBLASTServiceServlet.class);
 	private static final long serialVersionUID = 1L;
 
 	private static final BLASTParser parser = new BLASTParser();
@@ -115,7 +116,7 @@ public class DragonBLASTServiceServlet extends AsynchronousServiceServlet
 			params.put("SEQUENCE", buf.toString());
 			params.put("EXPECT", "10e-10");
 			params.put("ALIGNMENT_VIEW", "7");
-			HttpResponse response = HttpUtils.POST(new URL("http://antirrhinum.net/BLAST/blast.cgi"), params);
+			CloseableHttpResponse response = HttpUtils.POST(new URL("http://antirrhinum.net/BLAST/blast.cgi"), params);
 			parser.parseBLAST(call.getOutputModel(), response.getEntity().getContent());
 		} catch (Exception e) {
 			// TODO change the hierarchy so I can throw a real exception here...

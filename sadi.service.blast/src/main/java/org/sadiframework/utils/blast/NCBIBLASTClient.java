@@ -6,12 +6,13 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.apache.commons.io.IOUtils;
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class NCBIBLASTClient extends NCBIClient
 {
-	static final Logger log = Logger.getLogger(NCBIBLASTClient.class);
+	static final Logger log = LoggerFactory.getLogger(NCBIBLASTClient.class);
 	
 	private String match(String s, Pattern regex)
 	{

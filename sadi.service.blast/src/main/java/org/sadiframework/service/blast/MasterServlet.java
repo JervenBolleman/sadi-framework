@@ -7,15 +7,17 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
-import org.apache.commons.configuration.Configuration;
-import org.apache.commons.configuration.ConfigurationException;
-import org.apache.commons.configuration.PropertiesConfiguration;
-import org.apache.log4j.Logger;
+import org.apache.commons.configuration2.Configuration;
+import org.apache.commons.configuration2.PropertiesConfiguration;
+import org.apache.commons.configuration2.builder.fluent.Configurations;
+import org.apache.commons.configuration2.ex.ConfigurationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.utils.SPARQLStringUtils;
 
 
@@ -24,7 +26,7 @@ import org.sadiframework.utils.SPARQLStringUtils;
  */
 public class MasterServlet extends HttpServlet
 {
-	private static final Logger log = Logger.getLogger(MasterServlet.class); 
+	private static final Logger log = LoggerFactory.getLogger(MasterServlet.class); 
 	private static final long serialVersionUID = 1L;
 	
 	private Map<Taxon, NCBIBLASTServiceServlet> genomeServletMap;
@@ -85,7 +87,7 @@ public class MasterServlet extends HttpServlet
 	private Configuration getConfig()
 	{
 		try {
-			return new PropertiesConfiguration("blast.properties");
+			return new Configurations().properties("blast.properties");
 		} catch (ConfigurationException e) {
 			log.warn(String.format("error reading BLAST configuration: %s", e));
 			return new PropertiesConfiguration();

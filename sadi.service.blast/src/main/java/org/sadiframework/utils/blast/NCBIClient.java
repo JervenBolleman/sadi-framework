@@ -7,14 +7,15 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.apache.http.HttpResponse;
-import org.apache.log4j.Logger;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.utils.http.HttpUtils;
 
 
 public abstract class NCBIClient
 {
-	private static final Logger log = Logger.getLogger(NCBIClient.class);
+	private static final Logger log = LoggerFactory.getLogger(NCBIClient.class);
 	
 	private static volatile long lastRequest = System.currentTimeMillis();
 	
@@ -44,7 +45,7 @@ public abstract class NCBIClient
 		}
 		if (log.isDebugEnabled())
 			log.debug(String.format("sending %s request to %s: %s", method, url, Arrays.toString(params)));
-		HttpResponse response = method.equalsIgnoreCase("POST") ?
+		CloseableHttpResponse response = method.equalsIgnoreCase("POST") ?
 				HttpUtils.POST(new URL(url), params(params)) :
 				HttpUtils.GET(new URL(url), params(params));
 		return response.getEntity().getContent();
