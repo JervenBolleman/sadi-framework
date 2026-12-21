@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<!DOCTYPE rdf:RDF [
+  <!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#">
+  <!ENTITY owl "http://www.w3.org/2002/07/owl#">
+]>
+<rdf:RDF
+    xmlns:rdf="&rdf;"
+    xmlns:rdfs="&rdfs;"
+    xmlns:owl="&owl;">
+
+  <owl:Ontology rdf:about=""/>
+
+  <!-- ClassD is the root URI used by OwlUtilsIT#testLoadMinimalOntologyFromUri.
+       Its minimal closure (reachable by following resource-valued statements
+       out of ClassD) must include ClassA, ClassB, PropertyA, PropertyB,
+       PropertyC and PropertyD, but must NOT include ClassC or PropertyE -
+       those are declared below with no connection to that closure. -->
+
+  <owl:Class rdf:about="#ClassA"/>
+
+  <owl:Class rdf:about="#ClassB"/>
+
+  <owl:Class rdf:about="#ClassC"/>
+
+  <owl:ObjectProperty rdf:about="#PropertyA"/>
+
+  <owl:ObjectProperty rdf:about="#PropertyB">
+    <rdfs:subPropertyOf rdf:resource="#PropertyA"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#PropertyC">
+    <rdfs:subPropertyOf rdf:resource="#PropertyB"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#PropertyD">
+    <rdfs:subPropertyOf rdf:resource="#PropertyC"/>
+  </owl:ObjectProperty>
+
+  <owl:ObjectProperty rdf:about="#PropertyE"/>
+
+  <owl:Class rdf:about="#ClassD">
+    <rdfs:subClassOf rdf:resource="#ClassA"/>
+    <rdfs:subClassOf>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="#PropertyD"/>
+        <owl:someValuesFrom rdf:resource="#ClassB"/>
+      </owl:Restriction>
+    </rdfs:subClassOf>
+  </owl:Class>
+
+</rdf:RDF>

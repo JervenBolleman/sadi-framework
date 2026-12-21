@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.sadiframework.utils.OwlUtils;
 
@@ -19,10 +20,30 @@ import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.riot.system.streammgr.LocationMapper;
+import org.apache.jena.riot.system.streammgr.StreamManager;
 
 public class OwlUtilsIT
 {
 	private static final Logger log = LoggerFactory.getLogger(OwlUtilsIT.class);
+
+	/* these test ontologies used to be fetched live from sadiframework.org;
+	 * that host now blocks automated clients, so redirect the logical URIs
+	 * to local copies bundled as test resources */
+	@BeforeAll
+	public static void setUpBeforeClass()
+	{
+		LocationMapper mapper = StreamManager.get().locationMapper();
+		mapper.addAltEntry(
+				"http://sadiframework.org/ontologies/test/MinimalOntologyTest.owl",
+				OwlUtilsIT.class.getResource("MinimalOntologyTest.owl").toExternalForm());
+		mapper.addAltEntry(
+				"http://sadiframework.org/ontologies/test/InversePropertyTest.owl",
+				OwlUtilsIT.class.getResource("InversePropertyTest.owl").toExternalForm());
+		mapper.addAltEntry(
+				"http://sadiframework.org/ontologies/test.owl",
+				OwlUtilsIT.class.getResource("test.owl").toExternalForm());
+	}
 
 	@SuppressWarnings("deprecation")
 	@Test
