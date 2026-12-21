@@ -5,8 +5,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
@@ -14,8 +14,8 @@ import org.sadiframework.utils.KeggUtils;
 import org.sadiframework.utils.LSRNUtils;
 import org.sadiframework.vocab.LSRN;
 
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.vocabulary.OWL;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.vocabulary.OWL;
 
 @ContactEmail("info@sadiframework.org")
 @TestCases(
@@ -28,7 +28,7 @@ public class KeggGene2GeneXrefsServiceServlet extends KeggServiceServlet
 {
 	private static final long serialVersionUID = 1L;
 	@SuppressWarnings("unused")
-	private static final Log log = LogFactory.getLog(KeggGene2GeneXrefsServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(KeggGene2GeneXrefsServiceServlet.class);
 
 	// Note: This list is not comprehensive. KEGG has a separate record for a gene
 	// in each species, and it covers hundreds of different species.

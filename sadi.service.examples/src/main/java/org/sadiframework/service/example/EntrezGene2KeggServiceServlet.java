@@ -5,8 +5,8 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.AsynchronousServiceServlet;
 import org.sadiframework.service.ServiceCall;
 import org.sadiframework.service.annotations.ContactEmail;
@@ -15,9 +15,9 @@ import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.utils.KeggUtils;
 import org.sadiframework.utils.LSRNUtils;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.vocabulary.OWL;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.vocabulary.OWL;
 
 @ContactEmail("info@sadiframework.org")
 @TestCases(
@@ -30,7 +30,7 @@ public class EntrezGene2KeggServiceServlet extends AsynchronousServiceServlet
 {
 	private static final long serialVersionUID = 1L;
 	@SuppressWarnings("unused")
-	private static final Log log = LogFactory.getLog(EntrezGene2KeggServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(EntrezGene2KeggServiceServlet.class);
 
 	@Override
 	public int getInputBatchSize()

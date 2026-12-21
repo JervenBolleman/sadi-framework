@@ -7,22 +7,22 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.AsynchronousServiceServlet;
 import org.sadiframework.service.ServiceCall;
 import org.sadiframework.utils.KeggUtils;
 import org.sadiframework.utils.LSRNUtils;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Resource;
 
 
 public abstract class KeggServiceServlet extends AsynchronousServiceServlet
 {
 	private static final long serialVersionUID = 1L;
-	private static final Log log = LogFactory.getLog(KeggServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(KeggServiceServlet.class);
 
 	@Override
 	public int getInputBatchSize()

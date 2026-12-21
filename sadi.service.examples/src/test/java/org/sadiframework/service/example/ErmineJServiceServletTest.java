@@ -1,26 +1,26 @@
 package org.sadiframework.service.example;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
-import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.utils.RdfUtils;
 
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
 
 public class ErmineJServiceServletTest
 {
-	private static final Log log = LogFactory.getLog(ErmineJServiceServletTest.class);
+	private static final Logger log = LoggerFactory.getLogger(ErmineJServiceServletTest.class);
 	
 	@Test
 	public void testConvertInputToRdf() throws Exception
@@ -37,7 +37,7 @@ public class ErmineJServiceServletTest
 			log.trace("Converted input\n" + RdfUtils.logModel(convertedInputModel));
 		}
 		
-		assertTrue("input parser does not produce expected result", convertedInputModel.isIsomorphicWith(expectedInputModel));
+		assertTrue(convertedInputModel.isIsomorphicWith(expectedInputModel), "input parser does not produce expected result");
 	}
 	
 	public static Model convertInputToRdf(InputStream is) throws IOException

@@ -3,8 +3,8 @@ package org.sadiframework.service.example;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
@@ -12,7 +12,7 @@ import org.sadiframework.utils.KeggUtils;
 import org.sadiframework.utils.LSRNUtils;
 import org.sadiframework.vocab.LSRN;
 import org.sadiframework.vocab.Properties;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Resource;
 
 @ContactEmail("info@sadiframework.org")
 @TestCases(
@@ -25,7 +25,7 @@ public class KeggCompound2PubChemServiceServlet extends KeggServiceServlet
 {
 	private static final long serialVersionUID = 1L;
 	@SuppressWarnings("unused")
-	private static final Log log = LogFactory.getLog(KeggCompound2PubChemServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(KeggCompound2PubChemServiceServlet.class);
 	private static final String PUBCHEM_CROSSREFS_LABEL = "PubChem";
 
 	@Override

@@ -1,23 +1,22 @@
 package org.sadiframework.service.example;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.utils.SIOUtils;
+import org.sadiframework.utils.uniprot.GoTerm;
+import org.sadiframework.utils.uniprot.OntologyType;
+import org.sadiframework.utils.uniprot.UniProtEntry;
 import org.sadiframework.vocab.SIO;
 
-import uk.ac.ebi.kraken.interfaces.uniprot.UniProtEntry;
-import uk.ac.ebi.kraken.interfaces.uniprot.dbx.go.Go;
-import uk.ac.ebi.kraken.interfaces.uniprot.dbx.go.OntologyType;
-
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.vocabulary.RDF;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.RDFS;
 
 @ContactEmail("info@sadiframework.org")
 @TestCases( {
@@ -34,7 +33,7 @@ public class UniProt2GoServiceServlet extends UniProtServiceServlet
 {
 	private static final long serialVersionUID = 1L;
 	@SuppressWarnings("unused")
-	private static final Log log = LogFactory.getLog(UniProt2GoServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(UniProt2GoServiceServlet.class);
 
 	private static final String GO_PREFIX = "http://lsrn.org/GO:";
 	private static final Resource GO_Type = ResourceFactory.createResource("http://purl.oclc.org/SADI/LSRN/GO_Record");
@@ -43,14 +42,14 @@ public class UniProt2GoServiceServlet extends UniProtServiceServlet
 	@Override
 	public void processInput(UniProtEntry input, Resource output)
 	{
-		for (Go goTerm: input.getGoTerms()) {
+		for (GoTerm goTerm: input.getGoTerms()) {
 			Resource goNode = getGoNode(output.getModel(), goTerm);
 			Property p = getRelationalProperty(goTerm);
 			output.addProperty(p, goNode);
 		}
 	}
 
-	private Resource getGoNode(Model model, Go goTerm)
+	private Resource getGoNode(Model model, GoTerm goTerm)
 	{
 		Resource goNode = model.getResource(getGoUri(goTerm));
 		if (goNode.hasProperty(RDF.type, GO_Type))
@@ -68,7 +67,7 @@ public class UniProt2GoServiceServlet extends UniProtServiceServlet
 		return goNode;
 	}
 
-	private Property getRelationalProperty(Go goTerm)
+	private Property getRelationalProperty(GoTerm goTerm)
 	{
 		OntologyType goOntology = goTerm.getOntologyType();
 		if (goOntology.equals(OntologyType.P)) { // biological process
@@ -82,7 +81,7 @@ public class UniProt2GoServiceServlet extends UniProtServiceServlet
 		}
 	}
 
-	private static String getGoUri(Go goTerm)
+	private static String getGoUri(GoTerm goTerm)
 	{
 		String goId = goTerm.getGoId().getValue();
 		if (goId.startsWith("GO:"))
@@ -90,7 +89,7 @@ public class UniProt2GoServiceServlet extends UniProtServiceServlet
 		return String.format("%s%s", GO_PREFIX, goId);
 	}
 
-	private static String getLabel(Go goTerm)
+	private static String getLabel(GoTerm goTerm)
 	{
 		return goTerm.getGoTerm().getValue();
 	}

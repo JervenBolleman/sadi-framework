@@ -1,12 +1,12 @@
 package org.sadiframework.utils;
 
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.Map;
 
-import org.junit.Test;
-import org.sadiframework.utils.KeggUtils;
+import org.apache.commons.lang3.exception.ExceptionUtils;
+import org.junit.jupiter.api.Test;
 
 public class KeggUtilsTest 
 {

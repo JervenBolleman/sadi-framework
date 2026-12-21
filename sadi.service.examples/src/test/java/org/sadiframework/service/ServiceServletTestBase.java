@@ -1,16 +1,16 @@
 package org.sadiframework.service;
 
+import static org.junit.jupiter.api.Assertions.fail;
+
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 
-import junit.framework.TestCase;
-
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.SADIException;
 import org.sadiframework.client.ServiceFactory;
 import org.sadiframework.client.ServiceImpl;
@@ -22,28 +22,28 @@ import org.sadiframework.utils.ModelDiff;
 import org.sadiframework.utils.RdfUtils;
 
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.util.LocationMapper;
-import com.hp.hpl.jena.util.ResourceUtils;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.util.LocationMapper;
+import org.apache.jena.util.ResourceUtils;
 
-public abstract class ServiceServletTestBase extends TestCase
+public abstract class ServiceServletTestBase
 {
-	private static final Log log = LogFactory.getLog(ServiceServletTestBase.class);
+	private static final Logger log = LoggerFactory.getLogger(ServiceServletTestBase.class);
 	
 	public static final String PRODUCTION_URI_PREFIX = "http://sadiframework.org/examples/";
 	public static final String LOCAL_URI_PREFIX = String.format("http://localhost:%s/",
 	        StringUtils.defaultIfEmpty(System.getProperty("jetty-maven-plugin.port"), "8180"));
 	
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 		System.setProperty("sadi.service.ignoreForcedURL", "true");
 		LocationMapper.get().addAltPrefix(PRODUCTION_URI_PREFIX, LOCAL_URI_PREFIX);
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
 		System.clearProperty("sadi.service.ignoreForcedURL");

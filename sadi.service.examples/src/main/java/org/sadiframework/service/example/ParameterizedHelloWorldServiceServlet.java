@@ -11,12 +11,12 @@ import org.sadiframework.service.annotations.ParameterDefaults;
 import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 
-import com.hp.hpl.jena.datatypes.xsd.XSDDatatype;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.sparql.vocabulary.FOAF;
+import org.apache.jena.datatypes.xsd.XSDDatatype;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.sparql.vocabulary.FOAF;
 
 /**
  * A slightly less simple "Hello, World" service that reads a name and
@@ -79,7 +79,7 @@ public class ParameterizedHelloWorldServiceServlet extends SynchronousServiceSer
 	private static final long serialVersionUID = 1L;
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.service.SynchronousServiceServlet#processInput(com.hp.hpl.jena.rdf.model.Resource, com.hp.hpl.jena.rdf.model.Resource, com.hp.hpl.jena.rdf.model.Resource)
+	 * @see org.sadiframework.service.SynchronousServiceServlet#processInput(org.apache.jena.rdf.model.Resource, org.apache.jena.rdf.model.Resource, org.apache.jena.rdf.model.Resource)
 	 */
 	@Override
 	public void processInput(Resource input, Resource output, Resource parameters)

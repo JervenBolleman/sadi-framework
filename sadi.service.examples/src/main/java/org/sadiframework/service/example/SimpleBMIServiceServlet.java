@@ -10,10 +10,10 @@ import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.service.annotations.URI;
 import org.sadiframework.service.simple.SimpleSynchronousServiceServlet;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
 
 @URI("http://sadiframework.org/examples/simpleBMI")
 @Name("simpleBMI")

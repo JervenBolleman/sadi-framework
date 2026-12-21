@@ -1,31 +1,31 @@
 package org.sadiframework.utils;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Iterator;
 
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.vocab.Patients;
 import org.sadiframework.vocab.Regression;
 import org.sadiframework.vocab.SIO;
 
 import ca.elmonline.util.CountingMap;
 
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.query.QueryExecution;
-import com.hp.hpl.jena.query.QueryExecutionFactory;
-import com.hp.hpl.jena.query.QuerySolution;
-import com.hp.hpl.jena.query.ResultSet;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.query.QueryExecution;
+import org.apache.jena.query.QueryExecutionFactory;
+import org.apache.jena.query.QuerySolution;
+import org.apache.jena.query.ResultSet;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
 
-public class MakePatientDataTest
+public class MakePatientDataIT
 {
 	private static OntModel model;
 	
@@ -87,7 +87,7 @@ public class MakePatientDataTest
 		"	?buns regress:yForLargestX ?bun . \n" + 
 		"}";
 	
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
 //		LocationMapper.get().addAltPrefix("http://sadiframework.org/examples/", "file:../sadi.service.examples/src/main/webapp/");
@@ -105,7 +105,7 @@ public class MakePatientDataTest
 		}
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
 //		LocationMapper.get().removeAltPrefix("http://sadiframework.org/examples/");
@@ -114,12 +114,12 @@ public class MakePatientDataTest
 		model = null;
 	}
 
-	@Before
+	@BeforeEach
 	public void setUp() throws Exception
 	{
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() throws Exception
 	{
 	}
@@ -129,16 +129,16 @@ public class MakePatientDataTest
 	{
 		QueryExecution qe = QueryExecutionFactory.create(LONG_QUERY, model);
 		ResultSet resultSet = qe.execSelect();
-		assertTrue("no results", resultSet.hasNext());
+		assertTrue(resultSet.hasNext(), "no results");
 		CountingMap<RDFNode> seen = new CountingMap<RDFNode>();
 		while (resultSet.hasNext()) {
 			QuerySolution binding = resultSet.nextSolution();
 			Resource patient = (Resource)binding.get("patient");
-			assertFalse(String.format("more than one binding for patient %s", patient), seen.seen(patient));
-			assertEquals(String.format("sub-maximal value bound to ?creat for patient %s", patient),
-					latest(patient.getPropertyResourceValue(Patients.creatinineLevels)), binding.get("creat"));
-			assertEquals(String.format("sub-maximal value bound to ?bun for patient %s", patient),
-					latest(patient.getPropertyResourceValue(Patients.bunLevels)), binding.get("bun"));
+			assertFalse(seen.seen(patient), String.format("more than one binding for patient %s", patient));
+			assertEquals(latest(patient.getPropertyResourceValue(Patients.creatinineLevels)), binding.get("creat"),
+					String.format("sub-maximal value bound to ?creat for patient %s", patient));
+			assertEquals(latest(patient.getPropertyResourceValue(Patients.bunLevels)), binding.get("bun"),
+					String.format("sub-maximal value bound to ?bun for patient %s", patient));
 		}
 	}
 	private RDFNode latest(Resource collection)

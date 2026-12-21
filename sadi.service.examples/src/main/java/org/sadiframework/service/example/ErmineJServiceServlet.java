@@ -6,8 +6,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
@@ -16,13 +16,13 @@ import org.sadiframework.service.simple.SimpleSynchronousServiceServlet;
 import ubic.erminej.ClassScoreSimple;
 import ubic.erminej.Settings;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.Statement;
-import com.hp.hpl.jena.rdf.model.StmtIterator;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.rdf.model.StmtIterator;
+import org.apache.jena.vocabulary.RDFS;
 
 @ContactEmail("info@sadiframework.org")
 @TestCases(
@@ -34,7 +34,7 @@ import com.hp.hpl.jena.vocabulary.RDFS;
 public class ErmineJServiceServlet extends SimpleSynchronousServiceServlet
 {
 	private static final long serialVersionUID = 1L;
-	private static final Log log = LogFactory.getLog(ErmineJServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(ErmineJServiceServlet.class);
 
 	public void processInput(Resource input, Resource output)
 	{
@@ -67,7 +67,7 @@ public class ErmineJServiceServlet extends SimpleSynchronousServiceServlet
 				geneIds.add(geneId);
 				termCollections.add(terms);
 			} catch (Exception e) {
-				log.error(e);
+				log.error(e.getMessage(), e);
 			}
 		}
 

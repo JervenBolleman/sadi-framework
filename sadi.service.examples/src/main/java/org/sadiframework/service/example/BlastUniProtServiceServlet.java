@@ -1,6 +1,13 @@
 package org.sadiframework.service.example;
 
-import org.apache.log4j.Logger;
+import java.io.IOException;
+import java.math.BigDecimal;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.Description;
 import org.sadiframework.service.annotations.InputClass;
@@ -13,37 +20,37 @@ import org.sadiframework.service.simple.SimpleAsynchronousServiceServlet;
 import org.sadiframework.utils.LSRNUtils;
 import org.sadiframework.utils.RdfUtils;
 import org.sadiframework.utils.SIOUtils;
+import org.sadiframework.utils.http.HttpClient;
 import org.sadiframework.vocab.Properties;
 import org.sadiframework.vocab.SIO;
 
-import uk.ac.ebi.kraken.interfaces.blast.Hit;
-import uk.ac.ebi.kraken.interfaces.blast.LocalAlignment;
-import uk.ac.ebi.kraken.interfaces.uniprot.UniProtEntry;
-import uk.ac.ebi.kraken.model.blast.JobInformation;
-import uk.ac.ebi.kraken.model.blast.JobStatus;
-import uk.ac.ebi.kraken.model.blast.parameters.DatabaseOptions;
-import uk.ac.ebi.kraken.model.blast.parameters.MaxNumberResultsOptions;
-import uk.ac.ebi.kraken.uuw.services.remoting.UniProtJAPI;
-import uk.ac.ebi.kraken.uuw.services.remoting.UniProtQueryService;
-import uk.ac.ebi.kraken.uuw.services.remoting.blast.BlastData;
-import uk.ac.ebi.kraken.uuw.services.remoting.blast.BlastHit;
-import uk.ac.ebi.kraken.uuw.services.remoting.blast.BlastInput;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.apache.hc.core5.http.ParseException;
+import org.apache.hc.core5.http.io.entity.EntityUtils;
 
-import com.hp.hpl.jena.datatypes.xsd.XSDDatatype;
-import com.hp.hpl.jena.rdf.model.Literal;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.vocabulary.RDF;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import org.apache.jena.datatypes.xsd.XSDDatatype;
+import org.apache.jena.rdf.model.Literal;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.vocabulary.RDF;
+import org.apache.jena.vocabulary.RDFS;
 
 /**
  * BLAST an amino acid sequence against the UniProt database,
  * including proteins from all organisms in the search.
  *
+ * This submits to the EBI Job Dispatcher's NCBI BLAST+ REST API
+ * (<a href="https://www.ebi.ac.uk/jdispatcher/docs/webservices/">https://www.ebi.ac.uk/jdispatcher/docs/webservices/</a>),
+ * which replaced the (now unobtainable) uniprotjapi BLAST client that used
+ * to back this service.
+ *
  * TODO: Currently, this service submits one BLAST query at a time, and
  * waits for the results before submitting the next BLAST query.
- * However, the UniProt BLAST API is asynchronous, and so we could
+ * However, the EBI BLAST API is asynchronous, and so we could
  * potentially speed things up by issuing multiple requests simultaneously
  * (so long as we don't push our luck).
  *
@@ -66,9 +73,15 @@ import com.hp.hpl.jena.vocabulary.RDFS;
 )
 public class BlastUniProtServiceServlet extends SimpleAsynchronousServiceServlet
 {
-	private static final Logger log = Logger.getLogger(BlastUniProtServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(BlastUniProtServiceServlet.class);
 	private static final long serialVersionUID = 1L;
 	private static final int BLAST_POLLING_INTERVAL = 5000;
+	private static final int MAX_ALIGNMENTS = 500;
+	private static final String CONTACT_EMAIL = "info@sadiframework.org";
+	private static final String EBI_NCBIBLAST_URL = "https://www.ebi.ac.uk/Tools/services/rest/ncbiblast";
+
+	private static final HttpClient httpClient = new HttpClient();
+	private static final ObjectMapper mapper = new ObjectMapper();
 
 	@Override
 	protected Model createOutputModel()
@@ -85,82 +98,121 @@ public class BlastUniProtServiceServlet extends SimpleAsynchronousServiceServlet
 	{
 		String sequence = input.getRequiredProperty(SIO.has_value).getString();
 		log.debug(String.format("processing input %s with sequence\n%s", input, sequence));
-		BlastData<UniProtEntry> blastResults = runBlast(sequence, output);
+		JsonNode blastResults = runBlast(sequence);
 		Resource blastProcessNode = createBlastProcessNode(output.getModel(), blastResults);
-		for (BlastHit<UniProtEntry> blastHit : blastResults.getBlastHits()) {
-			Resource blastHitNode = createBlastHit(output, blastHit.getHit());
+		for (JsonNode hit: blastResults.get("hits")) {
+			Resource blastHitNode = createBlastHit(output, hit);
 			blastHitNode.addProperty(SIO.is_output_of, blastProcessNode);
 		}
 	}
 
-	protected static BlastData<UniProtEntry> runBlast(String sequence, Resource output)
+	protected static JsonNode runBlast(String sequence)
 	{
-		UniProtQueryService service = UniProtJAPI.factory.getUniProtQueryService();
-		BlastInput input = new BlastInput(DatabaseOptions.UNIPROTKB, sequence, MaxNumberResultsOptions.FIVE_HUNDRED);
+		try {
+			Map<String, String> params = new HashMap<String, String>();
+			params.put("email", CONTACT_EMAIL);
+			params.put("program", "blastp");
+			params.put("stype", "protein");
+			params.put("database", "uniprotkb");
+			params.put("matrix", "BLOSUM62");
+			params.put("exp", "10");
+			params.put("alignments", String.valueOf(MAX_ALIGNMENTS));
+			params.put("scores", String.valueOf(MAX_ALIGNMENTS));
+			params.put("sequence", sequence);
 
-		log.debug("submitting job to UniProt BLAST service");
-		String jobid = service.submitBlast(input);
-		log.debug(String.format("submitted job id %s", jobid));
+			log.debug("submitting job to EBI BLAST service");
+			String jobId = post(new URL(EBI_NCBIBLAST_URL + "/run"), params).trim();
+			log.debug(String.format("submitted job id %s", jobId));
 
-		while (service.checkStatus(jobid) != JobStatus.FINISHED) {
-			log.debug(String.format("polling job id %s", jobid));
-			try {
-				Thread.sleep(BLAST_POLLING_INTERVAL);
-			} catch (InterruptedException e) {
-				log.warn(String.format("thread %d: ignoring InterruptedException", Thread.currentThread().getId()));
-			}
+			String status;
+			do {
+				try {
+					Thread.sleep(BLAST_POLLING_INTERVAL);
+				} catch (InterruptedException e) {
+					log.warn(String.format("thread %d: ignoring InterruptedException", Thread.currentThread().getId()));
+				}
+				status = get(new URL(String.format("%s/status/%s", EBI_NCBIBLAST_URL, jobId))).trim();
+				log.debug(String.format("polling job id %s: %s", jobId, status));
+			} while ("RUNNING".equals(status) || "QUEUED".equals(status) || "NOT_FOUND".equals(status));
+
+			if (!"FINISHED".equals(status))
+				throw new IOException(String.format("EBI BLAST job %s ended with status %s", jobId, status));
+
+			log.debug(String.format("finished job id %s", jobId));
+			String json = get(new URL(String.format("%s/result/%s/json", EBI_NCBIBLAST_URL, jobId)));
+			return mapper.readTree(json);
+		} catch (IOException | ParseException e) {
+			throw new RuntimeException("error running BLAST query against the EBI Job Dispatcher", e);
 		}
-		log.debug(String.format("finished job id %s", jobid));
-		return service.getResults(jobid);
 	}
 
-	private Resource createBlastProcessNode(Model model, BlastData<?> blastResults)
+	private static String get(URL url) throws IOException, ParseException
+	{
+		CloseableHttpResponse response = httpClient.GET(url);
+		try {
+			String body = EntityUtils.toString(response.getEntity());
+			if (response.getCode() != 200)
+				throw new IOException(String.format("HTTP error %d from %s:\n%s", response.getCode(), url, body));
+			return body;
+		} finally {
+			response.close();
+		}
+	}
+
+	private static String post(URL url, Map<String, String> params) throws IOException, ParseException
+	{
+		CloseableHttpResponse response = httpClient.POST(url, params);
+		try {
+			String body = EntityUtils.toString(response.getEntity());
+			if (response.getCode() != 200)
+				throw new IOException(String.format("HTTP error %d from %s:\n%s", response.getCode(), url, body));
+			return body;
+		} finally {
+			response.close();
+		}
+	}
+
+	private Resource createBlastProcessNode(Model model, JsonNode blastResults)
 	{
 		Resource blastProcessNode = model.createResource(null, SIO.software_execution);
 		Resource blastProgramNode = model.createResource(null, SIO.software_application);
 		blastProcessNode.addProperty(SIO.has_agent, blastProgramNode);
-		JobInformation info = blastResults.getJobInformation();
-		blastProgramNode.addLiteral(RDFS.label, info.getProgram());
-		SIOUtils.createAttribute(blastProgramNode, SIO.version_identifier, info.getVersion());
-		String citation = info.getCitation();
-		if (citation != null) {
-			Resource citationNode = model.createResource();
-			citationNode.addLiteral(RDFS.label, citation);
-			blastProgramNode.addProperty(SIO.has_reference, citationNode);
-		}
-		String database = info.getDatabase();
-		if (database != null) {
-			Resource databaseNode = model.createResource();
-			databaseNode.addLiteral(RDFS.label, database);
-			blastProcessNode.addProperty(SIO.has_input, databaseNode);
-		}
-		Literal startTime = model.createTypedLiteral(info.getStartTime(), XSDDatatype.XSDdateTime);
+		blastProgramNode.addLiteral(RDFS.label, blastResults.get("program").asText());
+		SIOUtils.createAttribute(blastProgramNode, SIO.version_identifier, blastResults.get("version").asText());
+		String database = blastResults.get("dbs").get(0).get("name").asText();
+		Resource databaseNode = model.createResource();
+		databaseNode.addLiteral(RDFS.label, database);
+		blastProcessNode.addProperty(SIO.has_input, databaseNode);
+		Literal startTime = model.createTypedLiteral(blastResults.get("start").asText(), XSDDatatype.XSDdateTime);
 		SIOUtils.createAttribute(blastProcessNode, SIO.start_time, startTime);
-		Literal stopTime = model.createTypedLiteral(info.getStartTime(), XSDDatatype.XSDdateTime);
+		Literal stopTime = model.createTypedLiteral(blastResults.get("end").asText(), XSDDatatype.XSDdateTime);
 		SIOUtils.createAttribute(blastProcessNode, SIO.end_time, stopTime);
 		return blastProcessNode;
 	}
 
-	private static Resource createBlastHit(Resource querySequenceNode, Hit hit)
+	private static Resource createBlastHit(Resource querySequenceNode, JsonNode hit)
 	{
 		Model model = querySequenceNode.getModel();
 		Resource uniprotSequenceNode = getUniProtSequenceNode(model, hit);
 		Resource blastHitNode = model.createResource(null, Vocab.blast_hit);
-		for (LocalAlignment alignment: hit.getAlignments()) {
-			Resource alignmentNode = createAlignmentNode(querySequenceNode, uniprotSequenceNode, alignment);
+		for (JsonNode hsp: hit.get("hit_hsps")) {
+			Resource alignmentNode = createAlignmentNode(querySequenceNode, uniprotSequenceNode, hsp);
 			blastHitNode.addProperty(SIO.has_part, alignmentNode);
 		}
 		return blastHitNode;
 	}
 
-	private static Resource getUniProtSequenceNode(Model model, Hit hit)
+	private static Resource getUniProtSequenceNode(Model model, JsonNode hit)
 	{
-		String uri = getUniProtUri(hit.getAc());
+		String uniprotId = hit.get("hit_acc").asText();
+		String uri = getUniProtUri(uniprotId);
 		Resource uniprotNode = model.getResource(uri);
 		if (!uniprotNode.hasProperty(RDF.type)) {
 			// first time here, so create the id structure...
-			uniprotNode = LSRNUtils.createInstance(model, LSRNUtils.getClass("UniProt"), hit.getAc());
-			for (String taxonID: hit.getOrganisms()) {
+			uniprotNode = LSRNUtils.createInstance(model, LSRNUtils.getClass("UniProt"), uniprotId);
+			JsonNode taxonIdNode = hit.get("hit_uni_ox");
+			if (taxonIdNode != null) {
+				String taxonID = taxonIdNode.asText();
 				Resource taxon = model.getResource(LSRNUtils.getURI("taxon", taxonID));
 				if (!taxon.hasProperty(RDF.type)) {
 					// first time here, so create the id structure...
@@ -178,29 +230,30 @@ public class BlastUniProtServiceServlet extends SimpleAsynchronousServiceServlet
 		return uniprotSequenceNode;
 	}
 
-	private static Resource createAlignmentNode(Resource querySequence, Resource matchSequence, LocalAlignment alignment)
+	private static Resource createAlignmentNode(Resource querySequence, Resource matchSequence, JsonNode hsp)
 	{
 		Resource querySubsequence = createSubsequence(querySequence,
-				alignment.getStartQuerySeq(),
-				alignment.getEndQuerySeq(),
-				alignment.getQuerySeq());
+				hsp.get("hsp_query_from").asInt(),
+				hsp.get("hsp_query_to").asInt(),
+				hsp.get("hsp_qseq").asText());
 
 		Resource matchSubsequence = createSubsequence(matchSequence,
-				alignment.getStartMatchSeq(),
-				alignment.getEndMatchSeq(),
-				alignment.getMatchSeq());
+				hsp.get("hsp_hit_from").asInt(),
+				hsp.get("hsp_hit_to").asInt(),
+				hsp.get("hsp_hseq").asText());
 
 		Resource alignmentNode = querySequence.getModel().createResource(null, Vocab.sequence_alignment);
 		/* e value has to be decimal because doubles aren't precise enough;
 		 * the fact that the API returns a double is a bug...
 		 */
-		Literal e = ResourceFactory.createTypedLiteral(alignment.getExpectation().toString(), XSDDatatype.XSDdecimal);
+		BigDecimal expectation = new BigDecimal(hsp.get("hsp_expect").asText());
+		Literal e = ResourceFactory.createTypedLiteral(expectation.toPlainString(), XSDDatatype.XSDdecimal);
 		SIOUtils.createAttribute(alignmentNode, Vocab.expectation, e);
 		// this identity value is not a percentage identity, so it violates our OWL...
-		//SIOUtils.createAttribute(alignmentNode, Vocab.identity, alignment.getIdentity());
-		SIOUtils.createAttribute(alignmentNode, Vocab.bits, alignment.getBits());
-		SIOUtils.createAttribute(alignmentNode, Vocab.score, alignment.getScore());
-		SIOUtils.createAttribute(alignmentNode, Vocab.consensus_sequence, alignment.getPattern());
+		//SIOUtils.createAttribute(alignmentNode, Vocab.identity, hsp.get("hsp_identity").asDouble());
+		SIOUtils.createAttribute(alignmentNode, Vocab.bits, hsp.get("hsp_bit_score").asDouble());
+		SIOUtils.createAttribute(alignmentNode, Vocab.score, hsp.get("hsp_score").asInt());
+		SIOUtils.createAttribute(alignmentNode, Vocab.consensus_sequence, hsp.get("hsp_mseq").asText());
 		alignmentNode.addProperty(SIO.has_part, querySubsequence);
 		alignmentNode.addProperty(SIO.has_part, matchSubsequence);
 		return alignmentNode;

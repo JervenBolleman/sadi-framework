@@ -3,24 +3,24 @@ package org.sadiframework.service.example;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.apache.commons.math.stat.regression.SimpleRegression;
 import org.joda.time.DateTime;
 import org.joda.time.Interval;
 import org.joda.time.format.DateTimeFormatter;
 import org.joda.time.format.ISODateTimeFormat;
 
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.rdf.model.Statement;
-import com.hp.hpl.jena.rdf.model.StmtIterator;
-import com.hp.hpl.jena.vocabulary.RDF;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.rdf.model.StmtIterator;
+import org.apache.jena.vocabulary.RDF;
 
 public class RegressionUtils
 {
-	private static final Log log = LogFactory.getLog(RegressionUtils.class);
+	private static final Logger log = LoggerFactory.getLogger(RegressionUtils.class);
 
 	public static final Resource PairedValue = ResourceFactory.createProperty("http://sadiframework.org/examples/regression.owl#PairedValue");
 	public static final Resource DatedValue = ResourceFactory.createProperty("http://sadiframework.org/examples/regression.owl#DatedValue");

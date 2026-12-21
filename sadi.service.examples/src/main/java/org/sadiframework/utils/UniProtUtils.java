@@ -1,57 +1,74 @@
 package org.sadiframework.utils;
 
+import java.io.IOException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import net.sf.ehcache.Cache;
 import net.sf.ehcache.CacheManager;
 import net.sf.ehcache.Element;
 
-import org.apache.commons.collections.BidiMap;
-import org.apache.commons.collections.bidimap.DualHashBidiMap;
-import org.apache.commons.collections.bidimap.UnmodifiableBidiMap;
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
+import org.apache.hc.core5.http.Header;
+import org.apache.hc.core5.http.ParseException;
+import org.apache.hc.core5.http.io.entity.EntityUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-import uk.ac.ebi.kraken.interfaces.uniprot.DatabaseCrossReference;
-import uk.ac.ebi.kraken.interfaces.uniprot.DatabaseType;
-import uk.ac.ebi.kraken.interfaces.uniprot.UniProtAccession;
-import uk.ac.ebi.kraken.interfaces.uniprot.UniProtEntry;
-import uk.ac.ebi.kraken.interfaces.uniprot.dbx.ensembl.Ensembl;
-import uk.ac.ebi.kraken.interfaces.uniprot.dbx.flybase.FlyBase;
-import uk.ac.ebi.kraken.interfaces.uniprot.dbx.geneid.GeneId;
-import uk.ac.ebi.kraken.interfaces.uniprot.dbx.hgnc.Hgnc;
-import uk.ac.ebi.kraken.interfaces.uniprot.dbx.kegg.Kegg;
-import uk.ac.ebi.kraken.interfaces.uniprot.dbx.mgi.Mgi;
-import uk.ac.ebi.kraken.interfaces.uniprot.dbx.rgd.Rgd;
-import uk.ac.ebi.kraken.interfaces.uniprot.dbx.sgd.Sgd;
-import uk.ac.ebi.kraken.interfaces.uniprot.dbx.zfin.Zfin;
-import uk.ac.ebi.kraken.interfaces.uniprot.description.Field;
-import uk.ac.ebi.kraken.uuw.services.remoting.Query;
-import uk.ac.ebi.kraken.uuw.services.remoting.UniProtJAPI;
-import uk.ac.ebi.kraken.uuw.services.remoting.UniProtQueryBuilder;
-import uk.ac.ebi.kraken.uuw.services.remoting.UniProtQueryService;
+import org.sadiframework.utils.http.HttpClient;
+import org.sadiframework.utils.uniprot.Citation;
+import org.sadiframework.utils.uniprot.DatabaseCrossReference;
+import org.sadiframework.utils.uniprot.DatabaseType;
+import org.sadiframework.utils.uniprot.Gene;
+import org.sadiframework.utils.uniprot.Name;
+import org.sadiframework.utils.uniprot.Organism;
+import org.sadiframework.utils.uniprot.ProteinDescription;
+import org.sadiframework.utils.uniprot.Sequence;
+import org.sadiframework.utils.uniprot.UniProtEntry;
+import org.sadiframework.utils.uniprot.Value;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import ca.elmonline.util.BatchIterator;
 
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
 
+/**
+ * Utility methods for retrieving UniProt records, via the UniProt REST API
+ * (<a href="https://www.uniprot.org/help/api">https://www.uniprot.org/help/api</a>).
+ * This used to call the (now unobtainable) uniprotjapi library instead.
+ */
 public class UniProtUtils
 {
-	private static final Log log = LogFactory.getLog(UniProtUtils.class);
+	private static final Logger log = LoggerFactory.getLogger(UniProtUtils.class);
 	private static final Cache cache = getCache();
+	private static final HttpClient httpClient = new HttpClient();
+	private static final ObjectMapper mapper = new ObjectMapper();
+
+	private static final String UNIPROTKB_ACCESSIONS_URL = "https://rest.uniprot.org/uniprotkb/accessions";
+	private static final String UNIPROTKB_SEARCH_URL = "https://rest.uniprot.org/uniprotkb/search";
+	private static final int SEARCH_PAGE_SIZE = 500;
+	private static final int MAX_SEARCH_PAGES = 50;
+	private static final Pattern LINK_NEXT_PATTERN = Pattern.compile("<([^>]+)>;\\s*rel=\"next\"");
 
 	public static final Resource UniProt_Identifier = ResourceFactory.createResource("http://purl.oclc.org/SADI/LSRN/UniProt_Identifier");
 
 	/**
-	 * The maximum number of IDs per request to the UniProt API.
+	 * The maximum number of accessions per request to the UniProt REST API's
+	 * batch retrieval endpoint.
 	 */
-	public static int MAX_IDS_PER_REQUEST = 1024;
+	public static int MAX_IDS_PER_REQUEST = 100;
 
 	public static Pattern[] URI_PATTERNS = new Pattern[] {
 		Pattern.compile("http://purl.uniprot.org/uniprot/([^\\s\\.\\?]*)"),
@@ -65,9 +82,10 @@ public class UniProtUtils
 	 * This list of mappings is not exhaustive; more database types may be
 	 * added as necessary.
 	 */
-	private static final BidiMap databaseTypeToLSRNNamespace;
+	private static final Map<DatabaseType, String> databaseTypeToLSRNNamespace;
+	private static final Map<String, DatabaseType> lsrnNamespaceToDatabaseType;
 	static {
-		BidiMap map = new DualHashBidiMap();
+		Map<DatabaseType, String> map = new EnumMap<DatabaseType, String>(DatabaseType.class);
 		map.put(DatabaseType.ENSEMBL, "ENSEMBL");
 		map.put(DatabaseType.FLYBASE, "FLYBASE");
 		map.put(DatabaseType.GENEID, "GeneID");
@@ -77,22 +95,12 @@ public class UniProtUtils
 		map.put(DatabaseType.RGD, "RGD");
 		map.put(DatabaseType.SGD, "SGD");
 		map.put(DatabaseType.ZFIN, "ZFIN");
-		databaseTypeToLSRNNamespace = UnmodifiableBidiMap.decorate(map);
-	}
+		databaseTypeToLSRNNamespace = Collections.unmodifiableMap(map);
 
-	/**
-	 *
-	 * @param fields
-	 * @return
-	 */
-	public static final String getFieldString(List<Field> fields)
-	{
-		if (fields.isEmpty())
-			return null;
-		else if (fields.size() == 1)
-			return fields.get(0).getValue();
-		else
-			return StringUtils.join(fields, ", ");
+		Map<String, DatabaseType> inverse = new HashMap<String, DatabaseType>();
+		for (Map.Entry<DatabaseType, String> entry: map.entrySet())
+			inverse.put(entry.getValue(), entry.getKey());
+		lsrnNamespaceToDatabaseType = Collections.unmodifiableMap(inverse);
 	}
 
 	/**
@@ -137,85 +145,255 @@ public class UniProtUtils
 		}
 
 		if (!uncachedIds.isEmpty()) {
-			log.debug(String.format("calling UniProt query service on %d uncached UniProt records", uncachedIds.size()));
-			UniProtQueryService uniProtQueryService = UniProtJAPI.factory.getUniProtQueryService();
+			log.debug(String.format("calling UniProt REST API for %d uncached UniProt records", uncachedIds.size()));
 			for (Collection<String> batch: BatchIterator.batches(uncachedIds, MAX_IDS_PER_REQUEST)) {
-				log.trace("building UniProt query");
-				Query query = UniProtQueryBuilder.buildIDListQuery((List<String>)batch);
-				log.trace("executing UniProt query");
-				for (UniProtEntry entry: uniProtQueryService.getEntryIterator(query)) {
+				for (UniProtEntry entry: fetchBatch(batch)) {
 					String id = entry.getPrimaryUniProtAccession().getValue();
 					if (ids.contains(id)) {
 						entries.put(id, entry);
+						cache.put(new Element(id, entry));
 					} else {
-						for (UniProtAccession acc: entry.getSecondaryUniProtAccessions()) {
-							id = acc.getValue();
-							if (ids.contains(id))
+						for (Value<String> secondaryAccession: entry.getSecondaryUniProtAccessions()) {
+							id = secondaryAccession.getValue();
+							if (ids.contains(id)) {
 								entries.put(id, entry);
+								cache.put(new Element(id, entry));
+							}
 						}
 					}
 				}
-				log.trace("finished executing UniProt query");
 			}
 		}
 
 		return entries;
 	}
 
+	private static List<UniProtEntry> fetchBatch(Collection<String> ids)
+	{
+		Map<String, String> params = new HashMap<String, String>();
+		params.put("accessions", StringUtils.join(ids, ","));
+		params.put("format", "json");
+		try {
+			CloseableHttpResponse response = httpClient.GET(new URL(UNIPROTKB_ACCESSIONS_URL), params);
+			try {
+				String json = EntityUtils.toString(response.getEntity());
+				if (response.getCode() != 200)
+					throw new IOException(String.format("HTTP error %d from %s:\n%s", response.getCode(), UNIPROTKB_ACCESSIONS_URL, json));
+				List<UniProtEntry> results = new ArrayList<UniProtEntry>();
+				for (JsonNode entryNode: mapper.readTree(json).get("results"))
+					results.add(parseEntry(entryNode));
+				return results;
+			} finally {
+				response.close();
+			}
+		} catch (IOException | ParseException e) {
+			log.error(String.format("error retrieving UniProt entries for %s", ids), e);
+			return Collections.emptyList();
+		}
+	}
+
+	/**
+	 * Returns the UniProt entries whose cross-references include the
+	 * specified database type and id (e.g. DatabaseType.GENEID, "6928").
+	 * @param databaseType the cross-referenced database
+	 * @param id the id of the record in the cross-referenced database
+	 * @return the matching UniProt entries
+	 */
+	public static List<UniProtEntry> searchByDatabaseCrossReference(DatabaseType databaseType, String id)
+	{
+		return search(buildCrossReferenceQuery(databaseType, id));
+	}
+
+	public static String buildCrossReferenceQuery(DatabaseType databaseType, String id)
+	{
+		return String.format("(xref:%s-%s)", databaseType.getRestDatabaseName().toLowerCase(), id);
+	}
+
+	/**
+	 * Runs a UniProt REST API search query (e.g. built from
+	 * {@link #buildCrossReferenceQuery(DatabaseType, String)}), following
+	 * cursor-based pagination via the response's {@code Link} header, and
+	 * returns all matching entries.
+	 * @param query the UniProt query string
+	 * @return the matching UniProt entries
+	 */
+	public static List<UniProtEntry> search(String query)
+	{
+		List<UniProtEntry> results = new ArrayList<UniProtEntry>();
+		try {
+			Map<String, String> params = new HashMap<String, String>();
+			params.put("query", query);
+			params.put("format", "json");
+			params.put("size", String.valueOf(SEARCH_PAGE_SIZE));
+			URL url = new URL(UNIPROTKB_SEARCH_URL);
+			for (int page = 0; url != null; ++page) {
+				if (page >= MAX_SEARCH_PAGES) {
+					log.warn(String.format("truncating search results for query '%s' after %d pages", query, page));
+					break;
+				}
+				CloseableHttpResponse response = (page == 0) ? httpClient.GET(url, params) : httpClient.GET(url);
+				try {
+					String json = EntityUtils.toString(response.getEntity());
+					if (response.getCode() != 200)
+						throw new IOException(String.format("HTTP error %d from %s:\n%s", response.getCode(), url, json));
+					for (JsonNode entryNode: mapper.readTree(json).get("results"))
+						results.add(parseEntry(entryNode));
+					url = getNextPageUrl(response);
+				} finally {
+					response.close();
+				}
+			}
+		} catch (IOException | ParseException e) {
+			log.error(String.format("error executing UniProt search query '%s'", query), e);
+		}
+		return results;
+	}
+
+	private static URL getNextPageUrl(CloseableHttpResponse response) throws IOException
+	{
+		Header header = response.getFirstHeader("Link");
+		if (header == null)
+			return null;
+		Matcher matcher = LINK_NEXT_PATTERN.matcher(header.getValue());
+		return matcher.find() ? new URL(matcher.group(1)) : null;
+	}
+
+	private static UniProtEntry parseEntry(JsonNode node)
+	{
+		String primaryAccession = textOrNull(node.get("primaryAccession"));
+
+		List<String> secondaryAccessions = new ArrayList<String>();
+		if (node.has("secondaryAccessions"))
+			for (JsonNode n: node.get("secondaryAccessions"))
+				secondaryAccessions.add(n.asText());
+
+		ProteinDescription proteinDescription = parseProteinDescription(node.get("proteinDescription"));
+
+		List<Gene> genes = new ArrayList<Gene>();
+		if (node.has("genes"))
+			for (JsonNode geneNode: node.get("genes")) {
+				JsonNode geneNameNode = geneNode.get("geneName");
+				if (geneNameNode != null)
+					genes.add(new Gene(textOrNull(geneNameNode.get("value"))));
+			}
+
+		JsonNode organismNode = node.get("organism");
+		Organism organism = organismNode == null ? null : new Organism(textOrNull(organismNode.get("scientificName")));
+		List<String> taxonomyIds = new ArrayList<String>();
+		if (organismNode != null && organismNode.has("taxonId"))
+			taxonomyIds.add(String.valueOf(organismNode.get("taxonId").asLong()));
+
+		JsonNode sequenceNode = node.get("sequence");
+		Sequence sequence = sequenceNode == null ? null : new Sequence(textOrNull(sequenceNode.get("value")));
+
+		List<DatabaseCrossReference> xrefs = new ArrayList<DatabaseCrossReference>();
+		List<org.sadiframework.utils.uniprot.GoTerm> goTerms = new ArrayList<org.sadiframework.utils.uniprot.GoTerm>();
+		if (node.has("uniProtKBCrossReferences")) {
+			for (JsonNode xrefNode: node.get("uniProtKBCrossReferences")) {
+				DatabaseType type = DatabaseType.fromRestDatabaseName(textOrNull(xrefNode.get("database")));
+				if (type == null)
+					continue;
+				String id = textOrNull(xrefNode.get("id"));
+				Map<String, String> properties = new HashMap<String, String>();
+				if (xrefNode.has("properties"))
+					for (JsonNode propertyNode: xrefNode.get("properties"))
+						properties.put(textOrNull(propertyNode.get("key")), textOrNull(propertyNode.get("value")));
+				xrefs.add(new DatabaseCrossReference(type, id, properties));
+				if (type == DatabaseType.GO) {
+					String goTermProperty = properties.get("GoTerm");
+					if (goTermProperty != null && goTermProperty.length() > 2 && goTermProperty.charAt(1) == ':')
+						goTerms.add(new org.sadiframework.utils.uniprot.GoTerm(id, goTermProperty.charAt(0), goTermProperty.substring(2)));
+				}
+			}
+		}
+
+		List<Citation> citations = new ArrayList<Citation>();
+		if (node.has("references")) {
+			for (JsonNode referenceNode: node.get("references")) {
+				JsonNode citationNode = referenceNode.get("citation");
+				if (citationNode == null)
+					continue;
+				String citationType = textOrNull(citationNode.get("citationType"));
+				String title = textOrNull(citationNode.get("title"));
+				List<String> authors = new ArrayList<String>();
+				if (citationNode.has("authors"))
+					for (JsonNode a: citationNode.get("authors"))
+						authors.add(a.asText());
+				List<String> authoringGroup = new ArrayList<String>();
+				if (citationNode.has("authoringGroup"))
+					for (JsonNode a: citationNode.get("authoringGroup"))
+						authoringGroup.add(a.asText());
+				String pubmedId = null;
+				if (citationNode.has("citationCrossReferences"))
+					for (JsonNode xrefNode: citationNode.get("citationCrossReferences"))
+						if ("PubMed".equalsIgnoreCase(textOrNull(xrefNode.get("database")))) {
+							pubmedId = textOrNull(xrefNode.get("id"));
+							break;
+						}
+				citations.add(new Citation(citationType, title, authors, authoringGroup, pubmedId));
+			}
+		}
+
+		return new UniProtEntry(primaryAccession, secondaryAccessions, proteinDescription, genes, organism,
+				taxonomyIds, sequence, xrefs, goTerms, citations);
+	}
+
+	private static ProteinDescription parseProteinDescription(JsonNode node)
+	{
+		if (node == null)
+			return null;
+		Name recommendedName = parseName(node.get("recommendedName"));
+		List<Name> alternativeNames = new ArrayList<Name>();
+		if (node.has("alternativeNames"))
+			for (JsonNode n: node.get("alternativeNames")) {
+				Name name = parseName(n);
+				if (name != null)
+					alternativeNames.add(name);
+			}
+		return new ProteinDescription(recommendedName, alternativeNames);
+	}
+
+	private static Name parseName(JsonNode node)
+	{
+		if (node == null)
+			return null;
+		JsonNode fullNameNode = node.get("fullName");
+		String fullName = fullNameNode == null ? null : textOrNull(fullNameNode.get("value"));
+		JsonNode shortNamesNode = node.get("shortNames");
+		String shortName = (shortNamesNode != null && shortNamesNode.isArray() && !shortNamesNode.isEmpty())
+				? textOrNull(shortNamesNode.get(0).get("value")) : null;
+		return new Name(fullName, shortName);
+	}
+
+	private static String textOrNull(JsonNode node)
+	{
+		return (node == null || node.isNull()) ? null : node.asText();
+	}
+
 	public static String getLSRNNamespace(DatabaseType databaseType)
 	{
-		return (String)databaseTypeToLSRNNamespace.get(databaseType);
+		return databaseTypeToLSRNNamespace.get(databaseType);
 	}
 
 	public static DatabaseType getDatabaseType(String lsrnNamespace)
 	{
-		return (DatabaseType)databaseTypeToLSRNNamespace.inverseBidiMap().get(lsrnNamespace);
+		return lsrnNamespaceToDatabaseType.get(lsrnNamespace);
 	}
 
 	public static String getDatabaseId(DatabaseCrossReference xref)
 	{
-		DatabaseType databaseType = xref.getDatabase();
-		String id;
-
-		switch (databaseType) {
-		case ENSEMBL:
-			id = ((Ensembl)xref).getEnsemblGeneIdentifier().getValue();
-			break;
-		case FLYBASE:
-			id = ((FlyBase)xref).getFlyBaseAccessionNumber().getValue();
-			break;
-		case GENEID:
-			id = ((GeneId)xref).getGeneIdAccessionNumber().getValue();
-			break;
-		case HGNC:
-			id = ((Hgnc)xref).getHgncAccessionNumber().getValue();
-			id = StringUtils.removeStart(id, "HGNC:");
-			break;
-		case KEGG:
-			id = ((Kegg)xref).getKeggAccessionNumber().getValue();
-			break;
-		case MGI:
-			id = ((Mgi)xref).getMgiAccessionNumber().getValue();
-			id = StringUtils.removeStart(id, "MGI:");
-			break;
-		case RGD:
-			id = ((Rgd)xref).getRgdAccessionNumber().getValue();
-			break;
-		case SGD:
-			id = ((Sgd)xref).getSgdAccessionNumber().getValue();
-			break;
-		case ZFIN:
-			id = ((Zfin)xref).getZfinAccessionNumber().getValue();
-			break;
-		default:
-			id = null;
-			break;
-		}
-
+		String id = xref.getId().getValue();
 		if (id == null)
 			return null;
 
-		return id;
+		switch (xref.getDatabase()) {
+		case HGNC:
+			return StringUtils.removeStart(id, "HGNC:");
+		case MGI:
+			return StringUtils.removeStart(id, "MGI:");
+		default:
+			return id;
+		}
 	}
 
 	private static Cache getCache()

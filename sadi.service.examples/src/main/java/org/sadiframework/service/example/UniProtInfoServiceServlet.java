@@ -1,27 +1,25 @@
 package org.sadiframework.service.example;
 
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.utils.SIOUtils;
-import org.sadiframework.utils.UniProtUtils;
 import org.sadiframework.vocab.Properties;
 import org.sadiframework.vocab.SIO;
 
-import uk.ac.ebi.kraken.interfaces.common.Sequence;
-import uk.ac.ebi.kraken.interfaces.uniprot.Gene;
-import uk.ac.ebi.kraken.interfaces.uniprot.NcbiTaxonomyId;
-import uk.ac.ebi.kraken.interfaces.uniprot.ProteinDescription;
-import uk.ac.ebi.kraken.interfaces.uniprot.UniProtEntry;
-import uk.ac.ebi.kraken.interfaces.uniprot.description.FieldType;
-import uk.ac.ebi.kraken.interfaces.uniprot.description.Name;
+import org.sadiframework.utils.uniprot.Gene;
+import org.sadiframework.utils.uniprot.Name;
+import org.sadiframework.utils.uniprot.ProteinDescription;
+import org.sadiframework.utils.uniprot.Sequence;
+import org.sadiframework.utils.uniprot.UniProtEntry;
+import org.sadiframework.utils.uniprot.Value;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
 
 @ContactEmail("info@sadiframework.org")
 @TestCases(
@@ -34,7 +32,7 @@ public class UniProtInfoServiceServlet extends UniProtServiceServlet
 {
 	private static final long serialVersionUID = 1L;
 	@SuppressWarnings("unused")
-	private static final Log log = LogFactory.getLog(UniProtInfoServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(UniProtInfoServiceServlet.class);
 
 	private static final Resource Taxon_Type = ResourceFactory.createResource("http://purl.oclc.org/SADI/LSRN/taxon_Record");
 	private static final Resource Taxon_Identifier = ResourceFactory.createResource("http://purl.oclc.org/SADI/LSRN/taxon_Identifier");
@@ -86,12 +84,12 @@ public class UniProtInfoServiceServlet extends UniProtServiceServlet
 
 	private String getFullName(Name name)
 	{
-		return UniProtUtils.getFieldString(name.getFieldsByType(FieldType.FULL));
+		return name.getFullName();
 	}
 
 	private String getShortName(Name name)
 	{
-		return UniProtUtils.getFieldString(name.getFieldsByType(FieldType.SHORT));
+		return name.getShortName();
 	}
 
 	private void attachSequence(Resource uniprotNode, Sequence sequence)
@@ -105,7 +103,7 @@ public class UniProtInfoServiceServlet extends UniProtServiceServlet
 
 	private void attachOrganism(Resource uniprotNode, UniProtEntry input)
 	{
-		for (NcbiTaxonomyId taxonId: input.getNcbiTaxonomyIds()) {
+		for (Value<String> taxonId: input.getNcbiTaxonomyIds()) {
 			Resource taxonNode = uniprotNode.getModel().createResource(Taxon_Type);
 			SIOUtils.createAttribute(taxonNode, Taxon_Identifier, taxonId.getValue());
 			SIOUtils.createAttribute(taxonNode, Properties.hasName, SIO.scientific_name, StringUtils.defaultString(getScientificName(input), "null"));

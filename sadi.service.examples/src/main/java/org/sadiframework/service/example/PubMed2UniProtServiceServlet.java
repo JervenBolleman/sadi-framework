@@ -6,8 +6,8 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.AsynchronousServiceServlet;
 import org.sadiframework.service.ServiceCall;
 import org.sadiframework.service.annotations.ContactEmail;
@@ -23,14 +23,14 @@ import org.sadiframework.utils.SPARQLStringUtils;
 import org.sadiframework.vocab.LSRN;
 import org.sadiframework.vocab.SIO;
 
-import com.hp.hpl.jena.query.QueryExecution;
-import com.hp.hpl.jena.query.QueryExecutionFactory;
-import com.hp.hpl.jena.query.QuerySolution;
-import com.hp.hpl.jena.query.ResultSet;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.RDFNode;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
+import org.apache.jena.query.QueryExecution;
+import org.apache.jena.query.QuerySolution;
+import org.apache.jena.query.ResultSet;
+import org.apache.jena.sparql.exec.http.QueryExecutionHTTP;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.RDFNode;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
 
 @URI("http://sadiframework.org/examples/pubmed2uniprot")
 @Name("PubMed2UniProt")
@@ -47,7 +47,7 @@ import com.hp.hpl.jena.rdf.model.ResourceFactory;
 public class PubMed2UniProtServiceServlet extends AsynchronousServiceServlet
 {
 	private static final long serialVersionUID = 1L;
-	private static final Log log = LogFactory.getLog(PubMed2UniProtServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(PubMed2UniProtServiceServlet.class);
 	private static final Property is_reference_for = ResourceFactory.createProperty(SIO.NS, "SIO_000252");
 
 	private static final String SPARQL_ENDPOINT = "http://beta.sparql.uniprot.org/";
@@ -107,7 +107,7 @@ public class PubMed2UniProtServiceServlet extends AsynchronousServiceServlet
 		}
 		String query = SPARQLStringUtils.strFromTemplate(queryTemplate, where.toString());
 
-		QueryExecution qe = QueryExecutionFactory.sparqlService(SPARQL_ENDPOINT, query);
+		QueryExecution qe = QueryExecutionHTTP.service(SPARQL_ENDPOINT, query);
 		ResultSet resultSet = qe.execSelect();
 		while (resultSet.hasNext()) {
 			QuerySolution binding = resultSet.nextSolution();

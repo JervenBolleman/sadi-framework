@@ -6,21 +6,20 @@ import java.util.Map;
 import java.util.Set;
 import java.util.Map.Entry;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.AsynchronousServiceServlet;
 import org.sadiframework.service.ServiceCall;
 import org.sadiframework.utils.UniProtUtils;
+import org.sadiframework.utils.uniprot.UniProtEntry;
 
-import uk.ac.ebi.kraken.interfaces.uniprot.UniProtEntry;
-
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Resource;
 
 public abstract class UniProtServiceServlet extends AsynchronousServiceServlet
 {
 	private static final long serialVersionUID = 1L;
-	private static final Log log = LogFactory.getLog(UniProtServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(UniProtServiceServlet.class);
 	
 	@Override
 	protected Model createOutputModel()
@@ -35,8 +34,8 @@ public abstract class UniProtServiceServlet extends AsynchronousServiceServlet
 	@Override
 	public int getInputBatchSize()
 	{
-		// override input batch size to 1024, the maximum for the UniProt API...
-		return 1024;
+		// override input batch size to match UniProtUtils.MAX_IDS_PER_REQUEST...
+		return UniProtUtils.MAX_IDS_PER_REQUEST;
 	}
 	
 	@Override

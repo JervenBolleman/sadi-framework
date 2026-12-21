@@ -1,30 +1,29 @@
 package org.sadiframework.utils;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import java.util.Arrays;
+import java.util.Map;
 
-import org.apache.log4j.Logger;
-import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.Test;
 
-import uk.ac.ebi.kraken.interfaces.uniprot.UniProtEntry;
-import uk.ac.ebi.kraken.uuw.services.remoting.Query;
-import uk.ac.ebi.kraken.uuw.services.remoting.UniProtJAPI;
-import uk.ac.ebi.kraken.uuw.services.remoting.UniProtQueryBuilder;
-import uk.ac.ebi.kraken.uuw.services.remoting.UniProtQueryService;
+import org.sadiframework.utils.uniprot.UniProtEntry;
 
 public class UniProtUtilsIT
 {
-	private static final Logger log = Logger.getLogger(UniProtUtilsIT.class);
-	
+	private static final Logger log = LoggerFactory.getLogger(UniProtUtilsIT.class);
+
 	@Test
-	public void testUniProtJAPI()
+	public void testGetUniProtEntries()
 	{
-		log.info("getting UniProt query service");
-		UniProtQueryService uniProtQueryService = UniProtJAPI.factory.getUniProtQueryService();
-		log.info("building UniProt query");
-		Query query = UniProtQueryBuilder.buildIDListQuery(Arrays.asList(new String[]{"P12345"}));
-		log.info("executing UniProt query");
-		for (UniProtEntry entry: uniProtQueryService.getEntryIterator(query)) {
-			log.info(String.format("found entry %s", entry.getUniProtId()));
-		}
+		log.info("querying UniProt REST API for P12345");
+		Map<String, UniProtEntry> entries = UniProtUtils.getUniProtEntries(Arrays.asList("P12345"));
+		UniProtEntry entry = entries.get("P12345");
+		assertNotNull(entry, "no entry returned for P12345");
+		assertEquals("P12345", entry.getPrimaryUniProtAccession().getValue(), "incorrect primary accession");
+		log.info(String.format("found entry %s", entry.getPrimaryUniProtAccession().getValue()));
 	}
 }

@@ -2,9 +2,9 @@ package org.sadiframework.service.example;
 
 import java.util.Map;
 
-import org.apache.commons.lang.text.StrTokenizer;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.apache.commons.lang3.text.StrTokenizer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
@@ -13,7 +13,7 @@ import org.sadiframework.utils.LSRNUtils;
 import org.sadiframework.vocab.LSRN;
 import org.sadiframework.vocab.SIO;
 
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Resource;
 
 @ContactEmail("info@sadiframework.org")
 @TestCases(
@@ -26,7 +26,7 @@ public class KeggGene2PathwayServiceServlet extends KeggServiceServlet
 {
 	private static final long serialVersionUID = 1L;
 	@SuppressWarnings("unused")
-	private static final Log log = LogFactory.getLog(KeggGene2PathwayServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(KeggGene2PathwayServiceServlet.class);
 	private static final String PATHWAY_RECORD_SECTION = "PATHWAY";
 
 	@Override

@@ -13,11 +13,11 @@ import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.service.annotations.URI;
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.sparql.vocabulary.FOAF;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.sparql.vocabulary.FOAF;
 
 /**
  * A slightly less simple "Hello, World" service that reads a name and
@@ -56,7 +56,7 @@ public class AsyncParameterizedHelloWorldServiceServlet extends AsynchronousServ
 	private static final long serialVersionUID = 1L;
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.service.ServiceServlet#prepareOutputModel(com.hp.hpl.jena.rdf.model.Model)
+	 * @see org.sadiframework.service.ServiceServlet#prepareOutputModel(org.apache.jena.rdf.model.Model)
 	 */
 	@Override
 	protected Model prepareOutputModel(Model inputModel)
@@ -67,7 +67,7 @@ public class AsyncParameterizedHelloWorldServiceServlet extends AsynchronousServ
 	}
 
 	/* (non-Javadoc)
-	 * @see org.sadiframework.service.AsynchronousServiceServlet#processInput(com.hp.hpl.jena.rdf.model.Resource, com.hp.hpl.jena.rdf.model.Resource, com.hp.hpl.jena.rdf.model.Resource)
+	 * @see org.sadiframework.service.AsynchronousServiceServlet#processInput(org.apache.jena.rdf.model.Resource, org.apache.jena.rdf.model.Resource, org.apache.jena.rdf.model.Resource)
 	 */
 	@Override
 	public void processInput(Resource input, Resource output, Resource parameters)

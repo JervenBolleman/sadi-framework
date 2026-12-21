@@ -10,8 +10,9 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.util.Iterator;
 
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
+import org.apache.commons.lang3.StringUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.utils.ContentType;
 import org.sadiframework.utils.MinimalModelDecomposer;
 import org.sadiframework.utils.RdfUtils;
@@ -22,20 +23,20 @@ import org.sadiframework.vocab.SIO;
 
 import ca.elmonline.util.TextFile.TextStreamIterator;
 
-import com.hp.hpl.jena.ontology.Individual;
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntModel;
-import com.hp.hpl.jena.ontology.OntModelSpec;
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.ModelFactory;
-import com.hp.hpl.jena.rdf.model.Property;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.util.LocationMapper;
-import com.hp.hpl.jena.util.ResourceUtils;
+import org.apache.jena.ontology.Individual;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntModel;
+import org.apache.jena.ontology.OntModelSpec;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.ModelFactory;
+import org.apache.jena.rdf.model.Property;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.util.LocationMapper;
+import org.apache.jena.util.ResourceUtils;
 
 public class MakePatientData
 {
-	private static final Logger log = Logger.getLogger(MakePatientData.class);
+	private static final Logger log = LoggerFactory.getLogger(MakePatientData.class);
 	
 	private static final String NS = "http://sadiframework.org/examples/patients.rdf#";
 

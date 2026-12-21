@@ -2,8 +2,8 @@ package org.sadiframework.service.example;
 
 import org.sadiframework.service.simple.SimpleSynchronousServiceServlet;
 
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.util.ResourceUtils;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.util.ResourceUtils;
 
 @SuppressWarnings("serial")
 public class EchoServiceServlet extends SimpleSynchronousServiceServlet

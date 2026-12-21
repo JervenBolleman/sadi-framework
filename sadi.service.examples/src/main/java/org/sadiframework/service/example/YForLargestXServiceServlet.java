@@ -17,7 +17,7 @@ import org.sadiframework.vocab.Regression;
 import org.sadiframework.vocab.SIO;
 
 
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Resource;
 
 @URI("http://sadiframework.org/examples/y4x")
 @Name("Y-for-largest-X")

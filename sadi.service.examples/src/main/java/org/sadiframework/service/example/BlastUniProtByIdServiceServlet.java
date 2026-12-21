@@ -12,11 +12,10 @@ import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.service.annotations.URI;
 import org.sadiframework.utils.SIOUtils;
 import org.sadiframework.utils.UniProtUtils;
+import org.sadiframework.utils.uniprot.UniProtEntry;
 import org.sadiframework.vocab.SIO;
 
-import uk.ac.ebi.kraken.interfaces.uniprot.UniProtEntry;
-
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Resource;
 
 @URI("http://sadiframework.org/examples/blastUniprotById")
 @Name("UniProt BLAST by UniProt ID")

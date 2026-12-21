@@ -5,12 +5,12 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Hashtable;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.AsynchronousServiceServlet;
 import org.sadiframework.service.ServiceCall;
 import org.sadiframework.service.annotations.ContactEmail;
@@ -19,21 +19,15 @@ import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.utils.LSRNUtils;
 import org.sadiframework.utils.RdfUtils;
 import org.sadiframework.utils.UniProtUtils;
+import org.sadiframework.utils.uniprot.DatabaseCrossReference;
+import org.sadiframework.utils.uniprot.DatabaseType;
+import org.sadiframework.utils.uniprot.UniProtEntry;
 import org.sadiframework.vocab.LSRN;
 import org.sadiframework.vocab.SIO;
 
-import uk.ac.ebi.kraken.interfaces.uniprot.DatabaseCrossReference;
-import uk.ac.ebi.kraken.interfaces.uniprot.DatabaseType;
-import uk.ac.ebi.kraken.interfaces.uniprot.UniProtEntry;
-import uk.ac.ebi.kraken.uuw.services.remoting.EntryIterator;
-import uk.ac.ebi.kraken.uuw.services.remoting.Query;
-import uk.ac.ebi.kraken.uuw.services.remoting.UniProtJAPI;
-import uk.ac.ebi.kraken.uuw.services.remoting.UniProtQueryBuilder;
-import uk.ac.ebi.kraken.uuw.services.remoting.UniProtQueryService;
-
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.Statement;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Statement;
 
 @ContactEmail("info@sadiframework.org")
 @TestCases(
@@ -45,7 +39,7 @@ import com.hp.hpl.jena.rdf.model.Statement;
 public class Gene2UniProtServiceServlet extends AsynchronousServiceServlet
 {
 	private static final long serialVersionUID = 1L;
-	private static final Log log = LogFactory.getLog(Gene2UniProtServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(Gene2UniProtServiceServlet.class);
 
 	private static final Set<Resource> inputLSRNTypes;
 	static {
@@ -60,21 +54,6 @@ public class Gene2UniProtServiceServlet extends AsynchronousServiceServlet
 		set.add(LSRNUtils.getClass("SGD"));
 		set.add(LSRNUtils.getClass("ZFIN"));
 		inputLSRNTypes = Collections.synchronizedSet(Collections.unmodifiableSet(set));
-	}
-
-	private static final Map<DatabaseType, String> databaseTypeToQueryOp;
-	static {
-		Map<DatabaseType, String> map = new Hashtable<DatabaseType, String>();
-		map.put(DatabaseType.ENSEMBL, "xref.ensembl");
-		map.put(DatabaseType.FLYBASE, "xref.flybase");
-		map.put(DatabaseType.GENEID, "xref.geneid");
-		map.put(DatabaseType.HGNC, "xref.hgnc");
-		map.put(DatabaseType.KEGG, "xref.kegg");
-		map.put(DatabaseType.MGI, "xref.mgi");
-		map.put(DatabaseType.RGD, "xref.rgd");
-		map.put(DatabaseType.SGD, "xref.sgd");
-		map.put(DatabaseType.ZFIN, "xref.zfin");
-		databaseTypeToQueryOp = Collections.unmodifiableMap(map);
 	}
 
 	@Override
@@ -111,11 +90,11 @@ public class Gene2UniProtServiceServlet extends AsynchronousServiceServlet
 		Set<String> visitedUniprotIds = new HashSet<String>();
 
 		/*
-		 * Build a Lucene query for all UniProt records
+		 * Build a combined cross-reference query for all UniProt records
 		 * that correspond to at least one input gene.
 		 */
 
-		StringBuilder luceneQuery = new StringBuilder();
+		StringBuilder combinedQuery = new StringBuilder();
 
 		for (Resource inputNode : inputNodes) {
 			for (Resource type : RdfUtils.getTypes(inputNode).toList()) {
@@ -125,22 +104,17 @@ public class Gene2UniProtServiceServlet extends AsynchronousServiceServlet
 					DatabaseType databaseType = UniProtUtils.getDatabaseType(namespace);
 					if (databaseType == null)
 						continue;
-					String queryOp = databaseTypeToQueryOp.get(databaseType);
-					if (queryOp == null)
-						continue;
 					String id = LSRNUtils.getID(inputNode, idType);
 					if (id == null)
 						continue;
-					if (luceneQuery.length() > 0)
-						luceneQuery.append(" OR ");
-					luceneQuery.append(queryOp);
-					luceneQuery.append(":");
-					luceneQuery.append(id);
+					if (combinedQuery.length() > 0)
+						combinedQuery.append(" OR ");
+					combinedQuery.append(UniProtUtils.buildCrossReferenceQuery(databaseType, id));
 				}
 			}
 		}
 
-		if(luceneQuery.length() == 0) {
+		if(combinedQuery.length() == 0) {
 			log.warn("no valid inputs found for service");
 			return;
 		}
@@ -169,12 +143,10 @@ public class Gene2UniProtServiceServlet extends AsynchronousServiceServlet
 		 * Run the query and build the output.
 		 */
 
-		UniProtQueryService uniProtQueryService = UniProtJAPI.factory.getUniProtQueryService();
-		Query query = UniProtQueryBuilder.buildQuery(luceneQuery.toString());
-		log.info(String.format("submitting Lucene query to UniProt: '%s'", luceneQuery.toString()));
-		EntryIterator<UniProtEntry> entryIterator = uniProtQueryService.getEntryIterator(query);
+		log.info(String.format("submitting query to UniProt: '%s'", combinedQuery.toString()));
+		List<UniProtEntry> entries = UniProtUtils.search(combinedQuery.toString());
 
-		for (UniProtEntry uniprotEntry : entryIterator) {
+		for (UniProtEntry uniprotEntry : entries) {
 			String uniprotId = uniprotEntry.getPrimaryUniProtAccession().getValue();
 			for (DatabaseCrossReference xref : uniprotEntry.getDatabaseCrossReferences()) {
 				/* use the canonical LSRN URI to map back to correct output node */

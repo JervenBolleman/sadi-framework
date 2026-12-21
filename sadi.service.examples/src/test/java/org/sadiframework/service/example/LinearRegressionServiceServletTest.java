@@ -1,27 +1,28 @@
 package org.sadiframework.service.example;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.apache.log4j.Logger;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.sadiframework.SADIException;
 import org.sadiframework.utils.OwlUtils;
 
 
-import com.hp.hpl.jena.ontology.OntClass;
-import com.hp.hpl.jena.ontology.OntModel;
+import org.apache.jena.ontology.OntClass;
+import org.apache.jena.ontology.OntModel;
 
 public class LinearRegressionServiceServletTest
 {
-	private static final Logger log = Logger.getLogger(LinearRegressionServiceServletTest.class);
+	private static final Logger log = LoggerFactory.getLogger(LinearRegressionServiceServletTest.class);
 	
 	private static final String NS = "http://sadiframework.org/examples/regression.owl#";
 	
 	private OntModel model;
 	
-	@Before
+	@BeforeEach
 	public void before() throws SADIException
 	{
 		model = OwlUtils.createDefaultReasoningModel();
@@ -36,7 +37,7 @@ public class LinearRegressionServiceServletTest
 		log.debug("done");
 	}
 	
-	@After
+	@AfterEach
 	public void after()
 	{
 		model.close();
@@ -53,6 +54,6 @@ public class LinearRegressionServiceServletTest
 	}
 	private void findInstances(OntClass c)
 	{
-		assertTrue(String.format("failed to identify dynamic instances of %s", c), c.listInstances().hasNext());
+		assertTrue(c.listInstances().hasNext(), String.format("failed to identify dynamic instances of %s", c));
 	}
 }

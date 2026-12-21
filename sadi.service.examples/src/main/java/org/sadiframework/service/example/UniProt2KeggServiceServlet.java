@@ -1,22 +1,20 @@
 package org.sadiframework.service.example;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.utils.SIOUtils;
+import org.sadiframework.utils.uniprot.DatabaseCrossReference;
+import org.sadiframework.utils.uniprot.DatabaseType;
+import org.sadiframework.utils.uniprot.UniProtEntry;
 import org.sadiframework.vocab.SIO;
 
-import uk.ac.ebi.kraken.interfaces.uniprot.DatabaseCrossReference;
-import uk.ac.ebi.kraken.interfaces.uniprot.DatabaseType;
-import uk.ac.ebi.kraken.interfaces.uniprot.UniProtEntry;
-import uk.ac.ebi.kraken.interfaces.uniprot.dbx.kegg.Kegg;
-
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Resource;
-import com.hp.hpl.jena.rdf.model.ResourceFactory;
-import com.hp.hpl.jena.vocabulary.RDFS;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.vocabulary.RDFS;
 
 @ContactEmail("info@sadiframework.org")
 @TestCases(
@@ -29,7 +27,7 @@ public class UniProt2KeggServiceServlet extends UniProtServiceServlet
 {
 	private static final long serialVersionUID = 1L;
 	@SuppressWarnings("unused")
-	private static final Log log = LogFactory.getLog(UniProt2KeggServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(UniProt2KeggServiceServlet.class);
 
 	private static final String KEGG_PREFIX = "http://lsrn.org/KEGG:";
 	private static final Resource KEGG_Type = ResourceFactory.createResource("http://purl.oclc.org/SADI/LSRN/KEGG_Record");
@@ -39,17 +37,17 @@ public class UniProt2KeggServiceServlet extends UniProtServiceServlet
 	public void processInput(UniProtEntry input, Resource output)
 	{
 		for (DatabaseCrossReference xref: input.getDatabaseCrossReferences(DatabaseType.KEGG)) {
-			Resource keggNode = createKeggNode(output.getModel(), (Kegg)xref);
+			Resource keggNode = createKeggNode(output.getModel(), xref);
 			output.addProperty(SIO.is_encoded_by, keggNode);
 		}
 	}
 
-	private Resource createKeggNode(Model model, Kegg kegg)
+	private Resource createKeggNode(Model model, DatabaseCrossReference kegg)
 	{
 		Resource keggNode = model.createResource(getKeggUri(kegg), KEGG_Type);
 
 		// add identifier structure...
-		SIOUtils.createAttribute(keggNode, KEGG_Identifier, kegg.getKeggAccessionNumber().getValue());
+		SIOUtils.createAttribute(keggNode, KEGG_Identifier, kegg.getId().getValue());
 
 		// add label...
 		keggNode.addProperty(RDFS.label, getLabel(kegg));
@@ -57,13 +55,13 @@ public class UniProt2KeggServiceServlet extends UniProtServiceServlet
 		return keggNode;
 	}
 
-	private static String getKeggUri(Kegg prosite)
+	private static String getKeggUri(DatabaseCrossReference kegg)
 	{
-		String keggId = prosite.getKeggAccessionNumber().getValue();
+		String keggId = kegg.getId().getValue();
 		return String.format("%s%s", KEGG_PREFIX, keggId);
 	}
 
-	private static String getLabel(Kegg kegg)
+	private static String getLabel(DatabaseCrossReference kegg)
 	{
 		return kegg.toString();
 	}

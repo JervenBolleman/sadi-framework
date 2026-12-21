@@ -18,8 +18,8 @@ import org.sadiframework.vocab.Regression;
 import org.sadiframework.vocab.SIO;
 
 
-import com.hp.hpl.jena.rdf.model.Model;
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Model;
+import org.apache.jena.rdf.model.Resource;
 
 @URI("http://sadiframework.org/examples/linear")
 @Name("Linear regression")

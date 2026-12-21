@@ -1,7 +1,7 @@
 package org.sadiframework.utils;
 
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -9,13 +9,15 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Map;
 
-import org.apache.log4j.Logger;
-import org.junit.Test;
+import org.apache.commons.lang3.exception.ExceptionUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.junit.jupiter.api.Test;
 
 public class KeggUtilsIT
 {
 	@SuppressWarnings("unused")
-	private static final Logger log = Logger.getLogger(KeggUtilsIT.class);
+	private static final Logger log = LoggerFactory.getLogger(KeggUtilsIT.class);
 	
 	// Note: This test will fail if KEGG is down.
 	@Test
@@ -46,7 +48,7 @@ public class KeggUtilsIT
 		Collection<String> ids = Arrays.asList(new String[]{"ncbi-geneid:6928", "ncbi-geneid:7157"});
 		Map<String, String> idMap = KeggUtils.getKeggIdMap("genes", ids);
 		//log.info(idMap.toString());
-		assertTrue("missing ncbi-geneid:6928 => hsa:6928", idMap.get("ncbi-geneid:6928").equals("hsa:6928"));
-		assertTrue("missing ncbi-geneid:7157 => hsa:7157", idMap.get("ncbi-geneid:7157").equals("hsa:7157"));
+		assertTrue(idMap.get("ncbi-geneid:6928").equals("hsa:6928"), "missing ncbi-geneid:6928 => hsa:6928");
+		assertTrue(idMap.get("ncbi-geneid:7157").equals("hsa:7157"), "missing ncbi-geneid:7157 => hsa:7157");
 	}
 }

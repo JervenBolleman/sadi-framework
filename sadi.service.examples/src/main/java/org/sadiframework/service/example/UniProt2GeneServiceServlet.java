@@ -4,20 +4,19 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.utils.LSRNUtils;
 import org.sadiframework.utils.UniProtUtils;
+import org.sadiframework.utils.uniprot.DatabaseCrossReference;
+import org.sadiframework.utils.uniprot.UniProtEntry;
 import org.sadiframework.vocab.LSRN;
 import org.sadiframework.vocab.SIO;
 
-import uk.ac.ebi.kraken.interfaces.uniprot.DatabaseCrossReference;
-import uk.ac.ebi.kraken.interfaces.uniprot.UniProtEntry;
-
-import com.hp.hpl.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.Resource;
 
 @ContactEmail("info@sadiframework.org")
 @TestCases(
@@ -30,7 +29,7 @@ public class UniProt2GeneServiceServlet extends UniProtServiceServlet
 {
 	private static final long serialVersionUID = 1L;
 	@SuppressWarnings("unused")
-	private static final Log log = LogFactory.getLog(UniProt2GeneServiceServlet.class);
+	private static final Logger log = LoggerFactory.getLogger(UniProt2GeneServiceServlet.class);
 
 	private static Set<Resource> lsrnGeneRecordTypes;
 	static {

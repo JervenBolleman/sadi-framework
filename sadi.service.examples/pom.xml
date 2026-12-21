@@ -25,15 +25,6 @@
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <version>${maven-compiler-plugin.version}</version>
-        <configuration>
-          <source>1.7</source>
-          <target>1.7</target>
-        </configuration>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-war-plugin</artifactId>
         <version>${maven-war-plugin.version}</version>
         <configuration>
@@ -55,19 +46,6 @@
           </webResources>
         </configuration>
       </plugin>
-      <plugin>
-      	<groupId>org.mortbay.jetty</groupId>
-      	<artifactId>jetty-maven-plugin</artifactId>
-      	<version>${jetty-maven-plugin.version}</version>
-        <configuration>
-          <systemProperties>
-            <systemProperty>
-              <name>sadi.service.ignoreForcedURL</name>
-              <value>true</value>
-            </systemProperty>
-          </systemProperties>
-        </configuration>
-      </plugin>
     </plugins>
   </build>
   <repositories>
@@ -76,11 +54,6 @@
       <name>local-repo</name>
       <url>file:${project.basedir}/lib</url>
     </repository>
-  	<repository>
-    	<id>ebi-repo</id>
-    	<name>ebi-repo</name>
-    	<url>http://www.ebi.ac.uk/~maven/m2repo</url>
-	</repository>
   </repositories>
   <dependencies>
     <dependency>
@@ -104,16 +77,16 @@
       <version>1.7.2</version>
     </dependency>
     <dependency>
-    	<groupId>uk.ac.ebi.uniprot.kraken</groupId>
-    	<artifactId>uniprotjapi</artifactId>
-   		<version>2013.12</version>
-   		<exclusions>
-          <exclusion>
-            <groupId>log4j</groupId>
-            <artifactId>log4j</artifactId>
-          </exclusion>
-        </exclusions>
-	</dependency>
+      <!-- ehcache-core:1.7.2 transitively pulls in the ancient slf4j-api:1.5.8; pin it explicitly -->
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>2.0.20</version>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>2.23.1</version>
+    </dependency>
   	<dependency>
   		<groupId>ubic.ermineJ</groupId>
   		<artifactId>ermineJ-app</artifactId>
@@ -126,10 +99,9 @@
     </dependency>
     <dependency>
   	  <groupId>org.slf4j</groupId>
-  	  <artifactId>slf4j-log4j12</artifactId>
-  	  <version>1.5.8</version>
+  	  <artifactId>slf4j-reload4j</artifactId>
+  	  <version>2.0.20</version>
   	</dependency>
-    
     <dependency>
 	  <groupId>org.reflections</groupId>
 	  <artifactId>reflections</artifactId>
@@ -138,34 +110,36 @@
     </dependency>
     <dependency>
       <groupId>org.apache.velocity</groupId>
-      <artifactId>velocity</artifactId>
-      <version>1.6.2</version>
+      <artifactId>velocity-engine-core</artifactId>
+      <version>2.5</version>
 	  <scope>compile</scope>
     </dependency>
-    
     <dependency>
-      <groupId>javax.servlet</groupId>
-      <artifactId>servlet-api</artifactId>
-      <version>2.4</version>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <version>6.1.0</version>
       <scope>provided</scope>
     </dependency>
-    
     <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>4.1</version>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.platform</groupId>
+      <artifactId>junit-platform-launcher</artifactId>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.sadiframework</groupId>
       <artifactId>sadi-client</artifactId>
-      <version>0.3.0</version>
+      <version>0.3.1-SNAPSHOT</version>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>org.sadiframework</groupId>
       <artifactId>sadi-tester</artifactId>
-      <version>0.3.0</version>
+      <version>0.3.1-SNAPSHOT</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
