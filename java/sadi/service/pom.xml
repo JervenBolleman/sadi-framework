@@ -1,0 +1,23 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.sadiframework</groupId>
+    <artifactId>sadi-parent</artifactId>
+    <version>0.3.1-SNAPSHOT</version>
+  </parent>
+  <artifactId>sadi-service-parent</artifactId>
+  <packaging>pom</packaging>
+  <name>SADI service modules</name>
+  <modules>
+    <module>core</module>
+    <module>archetype</module>
+    <module>blast</module>
+    <module>examples</module>
+    <module>generator</module>
+    <module>idmapper</module>
+    <module>nlp</module>
+    <module>opencitations</module>
+    <module>proxy</module>
+    <module>tester</module>
+  </modules>
+</project>
