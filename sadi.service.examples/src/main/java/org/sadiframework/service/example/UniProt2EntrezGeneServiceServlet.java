@@ -5,11 +5,10 @@ import org.slf4j.LoggerFactory;
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
-import org.sadiframework.utils.LSRNUtils;
+import org.sadiframework.utils.XrefUtils;
 import org.sadiframework.utils.uniprot.DatabaseCrossReference;
 import org.sadiframework.utils.uniprot.DatabaseType;
 import org.sadiframework.utils.uniprot.UniProtEntry;
-import org.sadiframework.vocab.LSRN;
 import org.sadiframework.vocab.SIO;
 
 import org.apache.jena.rdf.model.Resource;
@@ -35,7 +34,7 @@ public class UniProt2EntrezGeneServiceServlet extends UniProtServiceServlet
 
 			String entrezGeneId = xref.getId().getValue();
 
-			Resource entrezGeneNode = LSRNUtils.createInstance(output.getModel(), LSRNUtils.getClass(LSRN.Namespace.ENTREZ_GENE), entrezGeneId);
+			Resource entrezGeneNode = XrefUtils.getEntrezGeneResource(output.getModel(), entrezGeneId);
 			entrezGeneNode.addProperty(RDFS.label, xref.toString());
 
 			output.addProperty(SIO.is_encoded_by, entrezGeneNode);

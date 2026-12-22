@@ -10,6 +10,7 @@ import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.utils.KeggUtils;
 import org.sadiframework.utils.LSRNUtils;
+import org.sadiframework.utils.XrefUtils;
 import org.sadiframework.vocab.LSRN;
 import org.sadiframework.vocab.Properties;
 import org.apache.jena.rdf.model.Resource;
@@ -40,7 +41,7 @@ public class KeggCompound2PubChemServiceServlet extends KeggServiceServlet
 
 		if(crossRefs.containsKey(PUBCHEM_CROSSREFS_LABEL)) {
 			for(String pubChemId : crossRefs.get(PUBCHEM_CROSSREFS_LABEL)) {
-				Resource pubchemNode = LSRNUtils.createInstance(output.getModel(), LSRNUtils.getClass(LSRN.Namespace.PUBCHEM_SUBSTANCE), pubChemId);
+				Resource pubchemNode = XrefUtils.getPubChemSubstanceResource(output.getModel(), pubChemId);
 				output.addProperty(Properties.isSubstance, pubchemNode);
 			}
 		}

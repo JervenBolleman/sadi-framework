@@ -14,6 +14,7 @@ import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.utils.KeggUtils;
 import org.sadiframework.utils.LSRNUtils;
+import org.sadiframework.utils.XrefUtils;
 
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
@@ -60,7 +61,7 @@ public class EntrezGene2KeggServiceServlet extends AsynchronousServiceServlet
 			String entrezGeneId = entry.getKey();
 			String keggGeneId = entry.getValue();
 
-			Resource keggGeneNode = LSRNUtils.createInstance(outputModel, LSRNUtils.getClass("KEGG"), keggGeneId);
+			Resource keggGeneNode = XrefUtils.getKeggGeneResource(outputModel, keggGeneId);
 			idToOutputNode.get(entrezGeneId).addProperty(OWL.sameAs, keggGeneNode);
 
 		}

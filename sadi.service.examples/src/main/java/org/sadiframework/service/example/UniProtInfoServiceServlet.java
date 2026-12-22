@@ -7,6 +7,7 @@ import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.utils.SIOUtils;
+import org.sadiframework.utils.XrefUtils;
 import org.sadiframework.vocab.Properties;
 import org.sadiframework.vocab.SIO;
 
@@ -33,9 +34,6 @@ public class UniProtInfoServiceServlet extends UniProtServiceServlet
 	private static final long serialVersionUID = 1L;
 	@SuppressWarnings("unused")
 	private static final Logger log = LoggerFactory.getLogger(UniProtInfoServiceServlet.class);
-
-	private static final Resource Taxon_Type = ResourceFactory.createResource("http://purl.oclc.org/SADI/LSRN/taxon_Record");
-	private static final Resource Taxon_Identifier = ResourceFactory.createResource("http://purl.oclc.org/SADI/LSRN/taxon_Identifier");
 
 	@Override
 	protected Model createOutputModel()
@@ -104,8 +102,7 @@ public class UniProtInfoServiceServlet extends UniProtServiceServlet
 	private void attachOrganism(Resource uniprotNode, UniProtEntry input)
 	{
 		for (Value<String> taxonId: input.getNcbiTaxonomyIds()) {
-			Resource taxonNode = uniprotNode.getModel().createResource(Taxon_Type);
-			SIOUtils.createAttribute(taxonNode, Taxon_Identifier, taxonId.getValue());
+			Resource taxonNode = XrefUtils.getTaxonResource(uniprotNode.getModel(), taxonId.getValue());
 			SIOUtils.createAttribute(taxonNode, Properties.hasName, SIO.scientific_name, StringUtils.defaultString(getScientificName(input), "null"));
 //			uniprotNode.addProperty(SIO.is_located_in, taxonNode);
 			uniprotNode.addProperty(Properties.fromOrganism, taxonNode);

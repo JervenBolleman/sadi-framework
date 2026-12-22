@@ -10,6 +10,7 @@ import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.utils.KeggUtils;
 import org.sadiframework.utils.LSRNUtils;
+import org.sadiframework.utils.XrefUtils;
 import org.sadiframework.vocab.LSRN;
 import org.sadiframework.vocab.SIO;
 
@@ -43,7 +44,7 @@ public class KeggGene2PathwayServiceServlet extends KeggServiceServlet
 		if(recordSections.containsKey(PATHWAY_RECORD_SECTION)) {
 			for(String line : recordSections.get(PATHWAY_RECORD_SECTION).split("\\r?\\n")) {
 				String keggPathwayId = tokenizer.reset(line).nextToken();
-				Resource keggPathwayNode = LSRNUtils.createInstance(output.getModel(), LSRNUtils.getClass(LSRN.Namespace.KEGG_PATHWAY), keggPathwayId);
+				Resource keggPathwayNode = XrefUtils.getKeggPathwayResource(output.getModel(), keggPathwayId);
 				output.addProperty(SIO.is_participant_in, keggPathwayNode);
 			}
 		}

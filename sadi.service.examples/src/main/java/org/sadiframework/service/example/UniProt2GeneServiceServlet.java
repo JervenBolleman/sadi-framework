@@ -9,8 +9,8 @@ import org.slf4j.LoggerFactory;
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
-import org.sadiframework.utils.LSRNUtils;
 import org.sadiframework.utils.UniProtUtils;
+import org.sadiframework.utils.XrefUtils;
 import org.sadiframework.utils.uniprot.DatabaseCrossReference;
 import org.sadiframework.utils.uniprot.UniProtEntry;
 import org.sadiframework.vocab.LSRN;
@@ -31,19 +31,19 @@ public class UniProt2GeneServiceServlet extends UniProtServiceServlet
 	@SuppressWarnings("unused")
 	private static final Logger log = LoggerFactory.getLogger(UniProt2GeneServiceServlet.class);
 
-	private static Set<Resource> lsrnGeneRecordTypes;
+	private static Set<String> geneRecordNamespaces;
 	static {
-		Set<Resource> set = new HashSet<Resource>();
-		set.add(LSRNUtils.getClass(LSRN.Namespace.ENSEMBL));
-		set.add(LSRNUtils.getClass(LSRN.Namespace.FLYBASE));
-		set.add(LSRNUtils.getClass(LSRN.Namespace.ENTREZ_GENE));
-		set.add(LSRNUtils.getClass(LSRN.Namespace.HGNC));
-		set.add(LSRNUtils.getClass(LSRN.Namespace.KEGG_GENE));
-		set.add(LSRNUtils.getClass(LSRN.Namespace.MGI));
-		set.add(LSRNUtils.getClass(LSRN.Namespace.RGD));
-		set.add(LSRNUtils.getClass(LSRN.Namespace.SGD));
-		set.add(LSRNUtils.getClass(LSRN.Namespace.ZFIN));
-		lsrnGeneRecordTypes = Collections.synchronizedSet(Collections.unmodifiableSet(set));
+		Set<String> set = new HashSet<String>();
+		set.add(LSRN.Namespace.ENSEMBL);
+		set.add(LSRN.Namespace.FLYBASE);
+		set.add(LSRN.Namespace.ENTREZ_GENE);
+		set.add(LSRN.Namespace.HGNC);
+		set.add(LSRN.Namespace.KEGG_GENE);
+		set.add(LSRN.Namespace.MGI);
+		set.add(LSRN.Namespace.RGD);
+		set.add(LSRN.Namespace.SGD);
+		set.add(LSRN.Namespace.ZFIN);
+		geneRecordNamespaces = Collections.synchronizedSet(Collections.unmodifiableSet(set));
 	}
 
 	@Override
@@ -52,18 +52,16 @@ public class UniProt2GeneServiceServlet extends UniProtServiceServlet
 		for (DatabaseCrossReference xref: input.getDatabaseCrossReferences()) {
 
 			String lsrnNamespace = UniProtUtils.getLSRNNamespace(xref.getDatabase());
-			if (lsrnNamespace == null)
-				continue;
-
-			Resource type = LSRNUtils.getClass(lsrnNamespace);
-			if (!lsrnGeneRecordTypes.contains(type))
+			if (lsrnNamespace == null || !geneRecordNamespaces.contains(lsrnNamespace))
 				continue;
 
 			String databaseId = UniProtUtils.getDatabaseId(xref);
 			if (databaseId == null)
 				continue;
 
-			Resource xrefNode = LSRNUtils.createInstance(output.getModel(), type, databaseId);
+			Resource xrefNode = XrefUtils.getResource(lsrnNamespace, output.getModel(), databaseId);
+			if (xrefNode == null)
+				continue;
 			output.addProperty(SIO.is_encoded_by, xrefNode);
 
 		}

@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiFunction;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,8 +13,10 @@ import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.utils.KeggUtils;
 import org.sadiframework.utils.LSRNUtils;
+import org.sadiframework.utils.XrefUtils;
 import org.sadiframework.vocab.LSRN;
 
+import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.vocabulary.OWL;
 
@@ -33,19 +36,21 @@ public class KeggGene2GeneXrefsServiceServlet extends KeggServiceServlet
 	// Note: This list is not comprehensive. KEGG has a separate record for a gene
 	// in each species, and it covers hundreds of different species.
 
-	protected static final Map<String, Resource> KEGG_XREF_TO_LSRN;
+	protected static final Map<String, BiFunction<Model, String, Resource>> KEGG_XREF_TO_RESOURCE;
 	static {
-		Map<String, Resource> map = new HashMap<String, Resource>();
-		map.put("DictyBase", LSRNUtils.getClass(LSRN.Namespace.DDB));
-		map.put("EcoGene", LSRNUtils.getClass(LSRN.Namespace.ECOGENE));
-		map.put("Ensembl", LSRNUtils.getClass(LSRN.Namespace.ENSEMBL));
-		map.put("FlyBase", LSRNUtils.getClass(LSRN.Namespace.FLYBASE));
-		map.put("HGNC", LSRNUtils.getClass(LSRN.Namespace.HGNC));
-		map.put("MGI", LSRNUtils.getClass(LSRN.Namespace.MGI));
-		map.put("NCBI-GeneID", LSRNUtils.getClass(LSRN.Namespace.ENTREZ_GENE));
-		map.put("OMIM", LSRNUtils.getClass(LSRN.Namespace.OMIM));
-		map.put("RGD", LSRNUtils.getClass(LSRN.Namespace.RGD));
-		map.put("SGD", LSRNUtils.getClass(LSRN.Namespace.SGD));
+		Map<String, BiFunction<Model, String, Resource>> map = new HashMap<String, BiFunction<Model, String, Resource>>();
+		map.put("DictyBase", XrefUtils::getDictyBaseResource);
+		// EcoGene: UniProt stopped tracking this cross-reference around 2018
+		// and no working native URL exists for it anymore; omitted, same as
+		// the WormBase case below.
+		map.put("Ensembl", XrefUtils::getEnsemblResource);
+		map.put("FlyBase", XrefUtils::getFlybaseResource);
+		map.put("HGNC", XrefUtils::getHgncResource);
+		map.put("MGI", XrefUtils::getMgiResource);
+		map.put("NCBI-GeneID", XrefUtils::getEntrezGeneResource);
+		map.put("OMIM", XrefUtils::getOmimResource);
+		map.put("RGD", XrefUtils::getRgdResource);
+		map.put("SGD", XrefUtils::getSgdResource);
 
 		// TODO:
 		//
@@ -56,8 +61,8 @@ public class KeggGene2GeneXrefsServiceServlet extends KeggServiceServlet
 		//
 		//map.put("WormBase", LSRN.WormBase);
 
-		map.put("ZFIN", LSRNUtils.getClass(LSRN.Namespace.ZFIN));
-		KEGG_XREF_TO_LSRN = Collections.unmodifiableMap(map);
+		map.put("ZFIN", XrefUtils::getZfinResource);
+		KEGG_XREF_TO_RESOURCE = Collections.unmodifiableMap(map);
 	}
 
 	@Override
@@ -70,11 +75,11 @@ public class KeggGene2GeneXrefsServiceServlet extends KeggServiceServlet
 	{
 		Map<String,List<String>> xrefs = KeggUtils.getCrossReferences(keggGeneRecord);
 
-		for (String xref : KEGG_XREF_TO_LSRN.keySet()) {
+		for (String xref : KEGG_XREF_TO_RESOURCE.keySet()) {
 			if (xrefs.containsKey(xref)) {
 				for(String id : xrefs.get(xref)) {
-					Resource type = KEGG_XREF_TO_LSRN.get(xref);
-					Resource geneRecordNode = LSRNUtils.createInstance(output.getModel(), type, id);
+					BiFunction<Model, String, Resource> builder = KEGG_XREF_TO_RESOURCE.get(xref);
+					Resource geneRecordNode = builder.apply(output.getModel(), id);
 					output.addProperty(OWL.sameAs, geneRecordNode);
 				}
 			}

@@ -6,72 +6,30 @@
     xmlns:sadi="http://sadiframework.org/ontologies/properties.owl#"
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
   <j.0:AnnotatedUniProtRecord rdf:about="http://lsrn.org/UniProt:B7ZA85">
-    <sio:SIO_000061>
-      <lsrn:GO_Record rdf:about="http://lsrn.org/GO:0005634">
-        <sio:SIO_000008>
-          <lsrn:GO_Identifier>
-            <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
-            >GO:0005634</sio:SIO_000300>
-          </lsrn:GO_Identifier>
-        </sio:SIO_000008>
-        <rdfs:label>nucleus</rdfs:label>
-      </lsrn:GO_Record>
-    </sio:SIO_000061>
-    <sio:SIO_000225>
-      <lsrn:GO_Record rdf:about="http://lsrn.org/GO:0003677">
-        <sio:SIO_000008>
-          <lsrn:GO_Identifier>
-            <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
-            >GO:0003677</sio:SIO_000300>
-          </lsrn:GO_Identifier>
-        </sio:SIO_000008>
-        <rdfs:label>DNA binding</rdfs:label>
-      </lsrn:GO_Record>
-    </sio:SIO_000225>
-    <sio:SIO_000225>
-      <lsrn:GO_Record rdf:about="http://lsrn.org/GO:0004842">
-        <sio:SIO_000008>
-          <lsrn:GO_Identifier>
-            <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
-            >GO:0004842</sio:SIO_000300>
-          </lsrn:GO_Identifier>
-        </sio:SIO_000008>
-        <rdfs:label>ubiquitin-protein ligase activity</rdfs:label>
-      </lsrn:GO_Record>
-    </sio:SIO_000225>
-    <sio:SIO_000225>
-      <lsrn:GO_Record rdf:about="http://lsrn.org/GO:0008270">
-        <sio:SIO_000008>
-          <lsrn:GO_Identifier>
-            <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
-            >GO:0008270</sio:SIO_000300>
-          </lsrn:GO_Identifier>
-        </sio:SIO_000008>
-        <rdfs:label>zinc ion binding</rdfs:label>
-      </lsrn:GO_Record>
-    </sio:SIO_000225>
-    <sio:SIO_000062>
-      <lsrn:GO_Record rdf:about="http://lsrn.org/GO:0006281">
-        <sio:SIO_000008>
-          <lsrn:GO_Identifier>
-            <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
-            >GO:0006281</sio:SIO_000300>
-          </lsrn:GO_Identifier>
-        </sio:SIO_000008>
-        <rdfs:label>DNA repair</rdfs:label>
-      </lsrn:GO_Record>
-    </sio:SIO_000062>
-    <sio:SIO_000062>
-      <lsrn:GO_Record rdf:about="http://lsrn.org/GO:0016567">
-        <sio:SIO_000008>
-          <lsrn:GO_Identifier>
-            <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
-            >GO:0016567</sio:SIO_000300>
-          </lsrn:GO_Identifier>
-        </sio:SIO_000008>
-        <rdfs:label>protein ubiquitination</rdfs:label>
-      </lsrn:GO_Record>
-    </sio:SIO_000062>
+    <sio:SIO_000061 rdf:resource="http://purl.obolibrary.org/obo/GO_0005634"/>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0005634">
+    <rdfs:label>nucleus</rdfs:label>
+  </rdf:Description>
+    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0003677"/>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0003677">
+    <rdfs:label>DNA binding</rdfs:label>
+  </rdf:Description>
+    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0004842"/>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0004842">
+    <rdfs:label>ubiquitin-protein ligase activity</rdfs:label>
+  </rdf:Description>
+    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0008270"/>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0008270">
+    <rdfs:label>zinc ion binding</rdfs:label>
+  </rdf:Description>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006281"/>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0006281">
+    <rdfs:label>DNA repair</rdfs:label>
+  </rdf:Description>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0016567"/>
+  <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0016567">
+    <rdfs:label>protein ubiquitination</rdfs:label>
+  </rdf:Description>
   </j.0:AnnotatedUniProtRecord>
   <j.0:AnnotatedUniProtRecord rdf:about="http://lsrn.org/UniProt:Q8IZK3"/>
 </rdf:RDF>

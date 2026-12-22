@@ -10,6 +10,7 @@ import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.utils.KeggUtils;
 import org.sadiframework.utils.LSRNUtils;
+import org.sadiframework.utils.XrefUtils;
 import org.sadiframework.vocab.LSRN;
 import org.sadiframework.vocab.SIO;
 
@@ -49,7 +50,7 @@ public class KeggPathway2CompoundServiceServlet extends KeggServiceServlet
 		if(recordSections.containsKey(COMPOUND_RECORD_SECTION)) {
 			for(String line : recordSections.get(COMPOUND_RECORD_SECTION).split("\\r?\\n")) {
 				String keggCompoundId = String.format("%s%s", KeggUtils.COMPOUND_ID_PREFIX, tokenizer.reset(line).nextToken());
-				Resource keggCompoundNode = LSRNUtils.createInstance(output.getModel(), LSRNUtils.getClass(LSRN.Namespace.KEGG_COMPOUND), keggCompoundId);
+				Resource keggCompoundNode = XrefUtils.getKeggCompoundResource(output.getModel(), keggCompoundId);
 				output.addProperty(SIO.has_participant, keggCompoundNode);
 			}
 		}

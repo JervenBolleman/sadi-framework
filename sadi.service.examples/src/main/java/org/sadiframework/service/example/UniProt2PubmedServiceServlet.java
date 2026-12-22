@@ -9,7 +9,7 @@ import org.slf4j.LoggerFactory;
 import org.sadiframework.service.annotations.ContactEmail;
 import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
-import org.sadiframework.utils.SIOUtils;
+import org.sadiframework.utils.XrefUtils;
 import org.sadiframework.utils.uniprot.Citation;
 import org.sadiframework.utils.uniprot.UniProtEntry;
 import org.sadiframework.utils.uniprot.Value;
@@ -17,7 +17,6 @@ import org.sadiframework.vocab.SIO;
 
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
-import org.apache.jena.rdf.model.ResourceFactory;
 import org.apache.jena.vocabulary.RDFS;
 
 @ContactEmail("info@sadiframework.org")
@@ -33,10 +32,6 @@ public class UniProt2PubmedServiceServlet extends UniProtServiceServlet
 	private static final long serialVersionUID = 1L;
 	@SuppressWarnings("unused")
 	private static final Logger log = LoggerFactory.getLogger(UniProt2PubmedServiceServlet.class);
-
-	private static final String PUBMED_PREFIX = "http://lsrn.org/PMID:";
-	private final Resource PubMed_Type = ResourceFactory.createResource("http://purl.oclc.org/SADI/LSRN/PMID_Record");
-	private final Resource PubMed_Identifier = ResourceFactory.createResource("http://purl.oclc.org/SADI/LSRN/PMID_Identifier");
 
 	@Override
 	public void processInput(UniProtEntry input, Resource output)
@@ -56,21 +51,12 @@ public class UniProt2PubmedServiceServlet extends UniProtServiceServlet
 		if (pmId == null || StringUtils.isEmpty(pmId.getValue()))
 			return null;
 
-		Resource pubmedNode = model.createResource(getPubMedUri(pmId), PubMed_Type);
-
-		// add identifier structure...
-		SIOUtils.createAttribute(pubmedNode, PubMed_Identifier, pmId.getValue());
+		Resource pubmedNode = XrefUtils.getPubmedResource(model, pmId.getValue());
 
 		// add label...
 		pubmedNode.addProperty(RDFS.label, getLabel(article));
 
 		return pubmedNode;
-	}
-
-	private static String getPubMedUri(Value<String> pmId)
-	{
-		String pdbId = pmId.getValue();
-		return String.format("%s%s", PUBMED_PREFIX, pdbId);
 	}
 
 	private static String getLabel(Citation article)

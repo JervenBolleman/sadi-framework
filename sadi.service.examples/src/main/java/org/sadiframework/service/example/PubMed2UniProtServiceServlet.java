@@ -18,6 +18,7 @@ import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.service.annotations.URI;
 import org.sadiframework.utils.LSRNUtils;
 import org.sadiframework.utils.SPARQLStringUtils;
+import org.sadiframework.utils.XrefUtils;
 import org.sadiframework.vocab.LSRN;
 import org.sadiframework.vocab.SIO;
 
@@ -80,7 +81,7 @@ public class PubMed2UniProtServiceServlet extends AsynchronousServiceServlet
 			if (pubmedID == null) {
 				log.warn(String.format("unable to determine PubMed ID for %s", inputNode));
 			} else {
-				String uniprotPubMedURL = String.format("http://purl.uniprot.org/pubmed/%s", pubmedID);
+				String uniprotPubMedURL = XrefUtils.getPubmedUri(pubmedID);
 				input2output.put(uniprotPubMedURL, outputNode);
 			}
 		}

@@ -10,6 +10,7 @@ import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.utils.KeggUtils;
 import org.sadiframework.utils.LSRNUtils;
+import org.sadiframework.utils.XrefUtils;
 import org.sadiframework.vocab.LSRN;
 import org.sadiframework.vocab.SIO;
 
@@ -59,7 +60,7 @@ public class KeggPathway2GeneServiceServlet extends KeggServiceServlet
 		if(recordSections.containsKey(GENE_RECORD_SECTION)) {
 			for(String line : recordSections.get(GENE_RECORD_SECTION).split("\\r?\\n")) {
 				String keggGeneId = String.format("%s:%s", organismCode, tokenizer.reset(line).nextToken());
-				Resource keggGeneNode = LSRNUtils.createInstance(output.getModel(), LSRNUtils.getClass(LSRN.Namespace.KEGG_GENE), keggGeneId);
+				Resource keggGeneNode = XrefUtils.getKeggGeneResource(output.getModel(), keggGeneId);
 				output.addProperty(SIO.has_participant, keggGeneNode);
 			}
 		}

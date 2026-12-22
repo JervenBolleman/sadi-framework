@@ -17,10 +17,10 @@ import org.sadiframework.service.annotations.TestCase;
 import org.sadiframework.service.annotations.TestCases;
 import org.sadiframework.service.annotations.URI;
 import org.sadiframework.service.simple.SimpleAsynchronousServiceServlet;
-import org.sadiframework.utils.LSRNUtils;
 import org.sadiframework.utils.RdfUtils;
 import org.sadiframework.utils.SIOUtils;
 import org.sadiframework.utils.UniProtUtils;
+import org.sadiframework.utils.XrefUtils;
 import org.sadiframework.utils.http.HttpClient;
 import org.sadiframework.vocab.Properties;
 import org.sadiframework.vocab.SIO;
@@ -37,7 +37,6 @@ import org.apache.jena.rdf.model.Literal;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.rdf.model.ResourceFactory;
-import org.apache.jena.vocabulary.RDF;
 import org.apache.jena.vocabulary.RDFS;
 
 /**
@@ -211,13 +210,8 @@ public class BlastUniProtServiceServlet extends SimpleAsynchronousServiceServlet
 			// first time here, so wire up its organism (if known)...
 			JsonNode taxonIdNode = hit.get("hit_uni_ox");
 			if (taxonIdNode != null) {
-				String taxonID = taxonIdNode.asText();
-				Resource taxon = model.getResource(LSRNUtils.getURI("taxon", taxonID));
-				if (!taxon.hasProperty(RDF.type)) {
-					// first time here, so create the id structure...
-					taxon = LSRNUtils.createInstance(model.getResource(LSRNUtils.getClassURI("taxon")), taxonID);
-					uniprotNode.addProperty(Properties.fromOrganism, taxon);
-				}
+				Resource taxon = XrefUtils.getTaxonResource(model, taxonIdNode.asText());
+				uniprotNode.addProperty(Properties.fromOrganism, taxon);
 			}
 		}
 		Resource uniprotSequenceNode = RdfUtils.getPropertyValue(uniprotNode, SIO.has_attribute, SIO.protein_sequence);

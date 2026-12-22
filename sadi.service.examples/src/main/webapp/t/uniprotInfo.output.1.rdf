@@ -12,22 +12,7 @@
         >AT-hook-containing transcription factor</sio:SIO_000300>
       </sio:SIO_000117>
     </sadi:hasName>
-    <sadi:fromOrganism>
-      <lsrn:taxon_Record>
-        <sio:SIO_000008>
-          <lsrn:taxon_Identifier>
-            <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
-            >9606</sio:SIO_000300>
-          </lsrn:taxon_Identifier>
-        </sio:SIO_000008>
-        <sadi:hasName>
-          <sio:SIO_000120>
-            <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
-            >Homo sapiens</sio:SIO_000300>
-          </sio:SIO_000120>
-        </sadi:hasName>
-      </lsrn:taxon_Record>
-    </sadi:fromOrganism>
+    <sadi:fromOrganism rdf:resource="http://purl.uniprot.org/taxonomy/9606"/>
     <sio:SIO_000008>
       <sio:SIO_000105>
         <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
@@ -41,6 +26,14 @@
       </sio:SIO_010015>
     </sadi:hasSequence>
   </uniprotInfo:AnnotatedUniProtRecord>
+  <rdf:Description rdf:about="http://purl.uniprot.org/taxonomy/9606">
+    <sadi:hasName>
+      <sio:SIO_000120>
+        <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
+        >Homo sapiens</sio:SIO_000300>
+      </sio:SIO_000120>
+    </sadi:hasName>
+  </rdf:Description>
   <uniprotInfo:AnnotatedUniProtRecord rdf:about="http://purl.uniprot.org/uniprot/P12345">
     <sadi:hasName>
       <sio:SIO_000116>
@@ -72,22 +65,7 @@
         >Kynurenine aminotransferase 4</sio:SIO_000300>
       </sio:SIO_000116>
     </sadi:hasName>
-    <sadi:fromOrganism>
-      <lsrn:taxon_Record>
-        <sio:SIO_000008>
-          <lsrn:taxon_Identifier>
-            <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
-            >9986</sio:SIO_000300>
-          </lsrn:taxon_Identifier>
-        </sio:SIO_000008>
-        <sadi:hasName>
-          <sio:SIO_000120>
-            <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
-            >Oryctolagus cuniculus</sio:SIO_000300>
-          </sio:SIO_000120>
-        </sadi:hasName>
-      </lsrn:taxon_Record>
-    </sadi:fromOrganism>
+    <sadi:fromOrganism rdf:resource="http://purl.uniprot.org/taxonomy/9986"/>
     <sadi:hasSequence>
       <sio:SIO_010015>
         <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
@@ -146,4 +124,12 @@
     </sadi:hasName>
     <sadi:hasName rdf:nodeID="A2"/>
   </uniprotInfo:AnnotatedUniProtRecord>
+  <rdf:Description rdf:about="http://purl.uniprot.org/taxonomy/9986">
+    <sadi:hasName>
+      <sio:SIO_000120>
+        <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
+        >Oryctolagus cuniculus</sio:SIO_000300>
+      </sio:SIO_000120>
+    </sadi:hasName>
+  </rdf:Description>
 </rdf:RDF>

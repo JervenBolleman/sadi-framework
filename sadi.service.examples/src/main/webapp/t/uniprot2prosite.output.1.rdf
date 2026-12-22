@@ -6,27 +6,13 @@
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
     xmlns:j.0="http://sadiframework.org/examples/uniprot2prosite.owl#">
   <j.0:AnnotatedUniProtRecord rdf:about="http://purl.uniprot.org/uniprot/P86277">
-    <sadi:hasMotif>
-      <lsrn:Prosite_Record rdf:about="http://lsrn.org/Prosite:PS00162">
-        <sio:SIO_000008>
-          <lsrn:Prosite_Identifier>
-            <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
-            >PS00162</sio:SIO_000300>
-          </lsrn:Prosite_Identifier>
-        </sio:SIO_000008>
-        <rdfs:label>PS00162:ALPHA_CA_1:FALSE_NEG;</rdfs:label>
-      </lsrn:Prosite_Record>
-    </sadi:hasMotif>
-    <sadi:hasMotif>
-      <lsrn:Prosite_Record rdf:about="http://lsrn.org/Prosite:PS51144">
-        <sio:SIO_000008>
-          <lsrn:Prosite_Identifier>
-            <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"
-            >PS51144</sio:SIO_000300>
-          </lsrn:Prosite_Identifier>
-        </sio:SIO_000008>
-        <rdfs:label>PS51144:ALPHA_CA_2:1;</rdfs:label>
-      </lsrn:Prosite_Record>
-    </sadi:hasMotif>
+    <sadi:hasMotif rdf:resource="https://purl.expasy.org/prosite/signature/PS00162"/>
+  <rdf:Description rdf:about="https://purl.expasy.org/prosite/signature/PS00162">
+    <rdfs:label>PS00162:ALPHA_CA_1:FALSE_NEG;</rdfs:label>
+  </rdf:Description>
+    <sadi:hasMotif rdf:resource="https://purl.expasy.org/prosite/signature/PS51144"/>
+  <rdf:Description rdf:about="https://purl.expasy.org/prosite/signature/PS51144">
+    <rdfs:label>PS51144:ALPHA_CA_2:1;</rdfs:label>
+  </rdf:Description>
   </j.0:AnnotatedUniProtRecord>
 </rdf:RDF>
