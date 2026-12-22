@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:mygrid="http://www.mygrid.org.uk/mygrid-moby-service#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+  <mygrid:serviceDescription rdf:about="http://sadiframework.org/test/undefined-output-class">
+    <mygrid:hasOperation>
+      <mygrid:operation>
+        <mygrid:inputParameter>
+          <mygrid:parameter>
+            <mygrid:objectType rdf:resource="http://sadiframework.org/examples/regression.owl#InputClass"/>
+          </mygrid:parameter>
+        </mygrid:inputParameter>
+        <mygrid:outputParameter>
+          <mygrid:parameter>
+            <mygrid:objectType rdf:resource="http://sadiframework.org/test/empty.owl#OutputClass"/>
+          </mygrid:parameter>
+        </mygrid:outputParameter>
+      </mygrid:operation>
+    </mygrid:hasOperation>
+    <mygrid:hasServiceNameText>Undefined output class test service</mygrid:hasServiceNameText>
+    <mygrid:hasServiceDescriptionText>A dummy service whose output class is never defined, for RegistryIT.</mygrid:hasServiceDescriptionText>
+  </mygrid:serviceDescription>
+</rdf:RDF>

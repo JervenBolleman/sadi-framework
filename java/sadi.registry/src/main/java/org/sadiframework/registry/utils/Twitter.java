@@ -50,21 +50,8 @@ public class Twitter
 	
 	public static String getUpdateMessage(ServiceBean service)
 	{
-		String shortURL = null;
-		try {
-			shortURL = BitLy.getShortURL(String.format("http://sadiframework.org/registry/service.jsp?serviceURI=%s", service.getURI()));
-		} catch (IOException e) {
-			log.error("error shortening URL", e);
-		}
-		StringBuilder buf = new StringBuilder();
-		buf.append("new SADI service \"");
-		buf.append(service.getName());
-		buf.append("\" registered!");
-		if (shortURL != null) {
-			buf.append(" ");
-			buf.append(shortURL);
-		}
-		return buf.toString();
+		String url = String.format("http://sadiframework.org/registry/service.jsp?serviceURI=%s", service.getURI());
+		return String.format("new SADI service \"%s\" registered! %s", service.getName(), url);
 	}
 	
 	public static twitter4j.Twitter getTwitter() throws Exception

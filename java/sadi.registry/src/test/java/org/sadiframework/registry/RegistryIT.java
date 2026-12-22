@@ -18,15 +18,35 @@ import org.sadiframework.utils.RdfUtils;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.ResourceFactory;
+import org.apache.jena.riot.system.streammgr.StreamManager;
 
 public class RegistryIT
 {
 	static Registry registry;
 	static final String SERVICE_URI = "http://sadiframework.org/examples/linear-async";
 
+	/* sadiframework.org blocks automated clients, and linear-async only ever
+	 * existed as a live deployment with no local source in this repo, so
+	 * redirect all of these to local fixtures instead */
 	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
+		StreamManager.get().locationMapper().addAltEntry(
+				"http://sadiframework.org/examples/linear-async",
+				RegistryIT.class.getResource("linear-async.rdf").toExternalForm());
+		StreamManager.get().locationMapper().addAltEntry(
+				"http://sadiframework.org/test/undefined-input-class",
+				RegistryIT.class.getResource("undefined-input-class.rdf").toExternalForm());
+		StreamManager.get().locationMapper().addAltEntry(
+				"http://sadiframework.org/test/undefined-output-class",
+				RegistryIT.class.getResource("undefined-output-class.rdf").toExternalForm());
+		StreamManager.get().locationMapper().addAltEntry(
+				"http://sadiframework.org/test/empty.owl",
+				RegistryIT.class.getResource("empty.owl").toExternalForm());
+		StreamManager.get().locationMapper().addAltEntry(
+				"http://sadiframework.org/examples/regression.owl",
+				RegistryIT.class.getResource("/regression.owl").toExternalForm());
+
 		Model model = ModelFactory.createDefaultModel();
 		registry = new Registry(model);
 	}
