@@ -43,7 +43,7 @@ public class NCBIBLASTClient extends NCBIClient
 		
 		// initial request...
 		String response = readStream(
-			makeRequest("POST", "http://www.ncbi.nlm.nih.gov/blast/Blast.cgi", 
+			makeRequest("POST", "https://blast.ncbi.nlm.nih.gov/Blast.cgi", 
 				"CMD", "Put", "PROGRAM", program, "DATABASE", database, "QUERY", query));//URLEncoder.encode(query, "UTF-8")));
 		if (log.isTraceEnabled())
 			log.trace(String.format("response to initial request\n%s", response));
@@ -69,7 +69,7 @@ public class NCBIBLASTClient extends NCBIClient
 			 * makeRequest method will ensure we don't hit NCBI too often...
 			 */
 			response = readStream(
-				makeRequest("GET", "http://www.ncbi.nlm.nih.gov/blast/Blast.cgi", 
+				makeRequest("GET", "https://blast.ncbi.nlm.nih.gov/Blast.cgi", 
 					"CMD", "Get", "FORMAT_OBJECT", "SearchInfo", "RID", requestID));
 			if (log.isTraceEnabled())
 				log.trace(String.format("response to poll request\n%s", response));
@@ -85,7 +85,7 @@ public class NCBIBLASTClient extends NCBIClient
 			}
 		} while (!done);
 		
-		return makeRequest("GET", "http://www.ncbi.nlm.nih.gov/blast/Blast.cgi", 
+		return makeRequest("GET", "https://blast.ncbi.nlm.nih.gov/Blast.cgi", 
 				"CMD", "Get", "FORMAT_TYPE", "XML", "RID", requestID);
 	}
 }

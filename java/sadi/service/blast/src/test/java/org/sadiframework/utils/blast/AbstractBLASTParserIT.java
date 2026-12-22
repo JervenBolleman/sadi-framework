@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.sadiframework.utils.OwlUtils;
@@ -16,9 +17,21 @@ import org.apache.jena.ontology.OntModelSpec;
 import org.apache.jena.ontology.OntResource;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.riot.system.streammgr.StreamManager;
 
 public class AbstractBLASTParserIT
 {
+	/* sadiframework.org blocks automated clients, so redirect to the local
+	 * checkout of the site under ../../../../sadiframework.org (a sibling of
+	 * the java/ directory, four levels up from this module) */
+	@BeforeAll
+	public static void setUpBeforeClass()
+	{
+		StreamManager.get().locationMapper().addAltEntry(
+				"http://sadiframework.org/ontologies/blast.owl",
+				"file:../../../../sadiframework.org/ontologies/blast.owl");
+	}
+
 	@BeforeEach
 	public void setUp() throws Exception
 	{
