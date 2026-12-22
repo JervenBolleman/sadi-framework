@@ -29,7 +29,7 @@ UniProt:A3KNI7          => ZFIN:ZDB-GENE-070410-17, GeneID:553373, KEGG:dre:5533
 
     <!-- make sure service also works with properly formed LSRN structures -->
 
-	<lsrn:UniProt_Record rdf:about="urn:not-an-lsrn-uri">
+	<lsrn:UniProt_Record rdf:about="http://example.com/not-an-lsrn-uri">
         <sio:SIO_000671>
           <lsrn:UniProt_Identifier>
             <sio:SIO_000300 rdf:datatype="http://www.w3.org/2001/XMLSchema#string"

@@ -69,7 +69,7 @@
       </lsrn:GeneID_Record>
     </sio:SIO_010079>
   </j.0:OutputClass>
-  <j.0:OutputClass rdf:about="urn:not-an-lsrn-uri">
+  <j.0:OutputClass rdf:about="http://example.com/not-an-lsrn-uri">
     <sio:SIO_010079>
       <lsrn:KEGG_Record rdf:about="http://lsrn.org/KEGG:dre:553373">
         <sio:SIO_000671>

@@ -38,7 +38,7 @@
   <gene2uniprot:OutputClass rdf:about="http://lsrn.org/FLYBASE:FBgn0085434">
     <sio:SIO_010078 rdf:resource="http://purl.uniprot.org/uniprot/Q9W0Y8"/>
   </gene2uniprot:OutputClass>
-  <gene2uniprot:OutputClass rdf:about="urn:not-an-lsrn-uri">
+  <gene2uniprot:OutputClass rdf:about="http://example.com/not-an-lsrn-uri">
     <sio:SIO_010078 rdf:resource="http://purl.uniprot.org/uniprot/F1Q8S7"/>
     <sio:SIO_010078 rdf:resource="http://purl.uniprot.org/uniprot/A3KNI7"/>
   </gene2uniprot:OutputClass>

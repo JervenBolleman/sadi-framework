@@ -64,7 +64,7 @@ others are computer-generated (TrEMBL) entries.
 
     <!-- make sure service also works with properly formed LSRN structures -->
 
-	<lsrn:ZFIN_Record rdf:about="urn:not-an-lsrn-uri">
+	<lsrn:ZFIN_Record rdf:about="http://example.com/not-an-lsrn-uri">
        <rdf:type rdf:resource="&gene2uniprot;InputClass"/>
         <sio:SIO_000671>
           <lsrn:ZFIN_Identifier>
