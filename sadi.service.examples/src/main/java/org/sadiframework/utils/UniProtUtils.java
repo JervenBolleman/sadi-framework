@@ -237,7 +237,9 @@ public class UniProtUtils
 
 	public static String buildCrossReferenceQuery(DatabaseType databaseType, String id)
 	{
-		return String.format("(xref:%s-%s)", databaseType.getRestDatabaseName().toLowerCase(), id);
+		// quoted because unquoted ids containing a colon (e.g. KEGG's
+		// organism-prefixed "hsa:1991") are rejected by UniProt's query parser
+		return String.format("(xref:\"%s-%s\")", databaseType.getRestDatabaseName().toLowerCase(), id);
 	}
 
 	/**
