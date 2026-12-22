@@ -1,12 +1,15 @@
 <rdf:RDF
     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
     xmlns:j.0="http://semanticscience.org/resource/"
-    xmlns:j.2="http://sadiframework.org/examples/entrezGene2Uniprot.owl#"
+    xmlns:j.1="http://sadiframework.org/examples/entrezGene2Uniprot.owl#"
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
-  <j.2:OutputClass rdf:about="http://lsrn.org/GeneID:7157">
+  <j.1:OutputClass rdf:about="http://lsrn.org/GeneID:7157">
     <j.0:SIO_010078 rdf:resource="http://purl.uniprot.org/uniprot/P04637"/>
     <j.0:SIO_010078 rdf:resource="http://purl.uniprot.org/uniprot/K7PPA8"/>
+    <j.0:SIO_010078 rdf:resource="http://purl.uniprot.org/uniprot/A0A087X1Q1"/>
     <j.0:SIO_010078 rdf:resource="http://purl.uniprot.org/uniprot/H2EHT1"/>
     <j.0:SIO_010078 rdf:resource="http://purl.uniprot.org/uniprot/Q53GA5"/>
-  </j.2:OutputClass>
+    <j.0:SIO_010078 rdf:resource="http://purl.uniprot.org/uniprot/A0A087WT22"/>
+    <j.0:SIO_010078 rdf:resource="http://purl.uniprot.org/uniprot/A0A087WXZ1"/>
+  </j.1:OutputClass>
 </rdf:RDF>

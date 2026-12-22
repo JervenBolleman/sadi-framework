@@ -1,14 +1,14 @@
 <rdf:RDF
     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-    xmlns:j.0="http://sadiframework.org/examples/keggPathway2Gene.owl#"
-    xmlns:j.1="http://semanticscience.org/resource/"
-    xmlns:j.2="http://purl.oclc.org/SADI/LSRN/"
+    xmlns:j.0="http://semanticscience.org/resource/"
+    xmlns:j.1="http://sadiframework.org/examples/keggPathway2Gene.owl#"
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
-  <j.0:OutputClass rdf:about="http://lsrn.org/KEGG_PATHWAY:hsa00232">
-    <j.1:SIO_000132 rdf:resource="http://purl.uniprot.org/kegg/hsa:1544"/>
-    <j.1:SIO_000132 rdf:resource="http://purl.uniprot.org/kegg/hsa:10"/>
-    <j.1:SIO_000132 rdf:resource="http://purl.uniprot.org/kegg/hsa:9"/>
-    <j.1:SIO_000132 rdf:resource="http://purl.uniprot.org/kegg/hsa:1548"/>
-    <j.1:SIO_000132 rdf:resource="http://purl.uniprot.org/kegg/hsa:7498"/>
-  </j.0:OutputClass>
+  <j.1:OutputClass rdf:about="http://lsrn.org/KEGG_PATHWAY:hsa00232">
+    <j.0:SIO_000132 rdf:resource="http://purl.uniprot.org/kegg/hsa:10"/>
+    <j.0:SIO_000132 rdf:resource="http://purl.uniprot.org/kegg/hsa:1544"/>
+    <j.0:SIO_000132 rdf:resource="http://purl.uniprot.org/kegg/hsa:1548"/>
+    <j.0:SIO_000132 rdf:resource="http://purl.uniprot.org/kegg/hsa:1549"/>
+    <j.0:SIO_000132 rdf:resource="http://purl.uniprot.org/kegg/hsa:7498"/>
+    <j.0:SIO_000132 rdf:resource="http://purl.uniprot.org/kegg/hsa:9"/>
+  </j.1:OutputClass>
 </rdf:RDF>

@@ -1,18 +1,15 @@
 <rdf:RDF
     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-    xmlns:sio="http://semanticscience.org/resource/"
-    xmlns:lsrn="http://purl.oclc.org/SADI/LSRN/"
     xmlns:sadi="http://sadiframework.org/ontologies/properties.owl#"
+    xmlns:sio="http://semanticscience.org/resource/"
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:lsrn="http://purl.oclc.org/SADI/LSRN/"
     xmlns:j.0="http://sadiframework.org/examples/uniprot2prosite.owl#">
   <j.0:AnnotatedUniProtRecord rdf:about="http://purl.uniprot.org/uniprot/P86277">
-    <sadi:hasMotif rdf:resource="https://purl.expasy.org/prosite/signature/PS00162"/>
-    <sadi:hasMotif rdf:resource="https://purl.expasy.org/prosite/signature/PS51144"/>
+    <sadi:hasMotif>
+      <rdf:Description rdf:about="https://purl.expasy.org/prosite/signature/PS51144">
+        <rdfs:label>PS51144</rdfs:label>
+      </rdf:Description>
+    </sadi:hasMotif>
   </j.0:AnnotatedUniProtRecord>
-  <rdf:Description rdf:about="https://purl.expasy.org/prosite/signature/PS00162">
-    <rdfs:label>PS00162:ALPHA_CA_1:FALSE_NEG;</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="https://purl.expasy.org/prosite/signature/PS51144">
-    <rdfs:label>PS51144:ALPHA_CA_2:1;</rdfs:label>
-  </rdf:Description>
 </rdf:RDF>

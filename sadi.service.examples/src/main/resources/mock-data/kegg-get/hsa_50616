@@ -1,0 +1,66 @@
+ENTRY       50616             CDS       T01001
+SYMBOL      IL22, IL-21, IL-22, IL-D110, IL-TIF, ILTIF, TIFIL-23, TIFa, zcyto18
+NAME        (RefSeq) interleukin-22 precursor
+ORTHOLOGY   K05445  interleukin 22
+ORGANISM    hsa  Homo sapiens (human)
+PATHWAY     hsa04060  Cytokine-cytokine receptor interaction
+            hsa04630  JAK-STAT signaling pathway
+            hsa04659  Th17 cell differentiation
+            hsa05321  Inflammatory bowel disease
+NETWORK     nt06167  Human cytomegalovirus (HCMV)
+            nt06227  Nuclear receptor signaling (cancer)
+            nt06360  Cushing syndrome
+            nt06518  JAK-STAT signaling
+  ELEMENT   N00317  AhR signaling pathway
+            N00415  IL10 family to Jak-STAT signaling pathway
+DRUG_TARGET Donzakimig: D13155
+            Efmarodocokin alfa: D11953
+            Fezakinumab: D09615
+BRITE       KEGG Orthology (KO) [BR:hsa00001]
+             09130 Environmental Information Processing
+              09132 Signal transduction
+               04630 JAK-STAT signaling pathway
+                50616 (IL22)
+              09133 Signaling molecules and interaction
+               04060 Cytokine-cytokine receptor interaction
+                50616 (IL22)
+             09150 Organismal Systems
+              09151 Immune system
+               04659 Th17 cell differentiation
+                50616 (IL22)
+             09160 Human Diseases
+              09163 Immune disease
+               05321 Inflammatory bowel disease
+                50616 (IL22)
+             09180 Brite Hierarchies
+              09183 Protein families: signaling and cellular processes
+               04052 Cytokines and neuropeptides [BR:hsa04052]
+                50616 (IL22)
+            Cytokines and neuropeptides [BR:hsa04052]
+             Cytokines
+              Interleukins
+               50616 (IL22)
+POSITION    12:complement(68248242..68253604)
+MOTIF       Pfam: IL22 IL10 IL28A
+DBLINKS     NCBI-GeneID: 50616
+            NCBI-ProteinID: NP_065386
+            OMIM: 605330
+            HGNC: 14900
+            Ensembl: ENSP00000442424.1
+            UniProt: Q9GZX6
+STRUCTURE   PDB
+AASEQ       179
+            MAALQKSVSSFLMGTLATSCLLLLALLVQGGAAAPISSHCRLDKSNFQQPYITNRTFMLA
+            KEASLADNNTDVRLIGEKLFHGVSMSERCYLMKQVLNFTLEEVLFPQSDRFQPYMQEVVP
+            FLARLSNRLSTCHIEGDDLHIQRNVQKLKDTVKKLGESGEIKAIGELDLLFMSLRNACI
+NTSEQ       540
+            atggccgccctgcagaaatctgtgagctctttccttatggggaccctggccaccagctgc
+            ctccttctcttggccctcttggtacagggaggagcagctgcgcccatcagctcccactgc
+            aggcttgacaagtccaacttccagcagccctatatcaccaaccgcaccttcatgctggct
+            aaggaggctagcttggctgataacaacacagacgttcgtctcattggggagaaactgttc
+            cacggagtcagtatgagtgagcgctgctatctgatgaagcaggtgctgaacttcaccctt
+            gaagaagtgctgttccctcaatctgataggttccagccttatatgcaggaggtggtgccc
+            ttcctggccaggctcagcaacaggctaagcacatgtcatattgaaggtgatgacctgcat
+            atccagaggaatgtgcaaaagctgaaggacacagtgaaaaagcttggagagagtggagag
+            atcaaagcaattggagaactggatttgctgtttatgtctctgagaaatgcctgcatttga
+///

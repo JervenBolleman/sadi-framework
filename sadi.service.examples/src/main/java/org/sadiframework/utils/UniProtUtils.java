@@ -191,22 +191,32 @@ public class UniProtUtils
 
 	private static List<UniProtEntry> fetchBatch(Collection<String> ids)
 	{
-		Map<String, String> params = new HashMap<String, String>();
-		params.put("accessions", StringUtils.join(ids, ","));
-		params.put("format", "json");
+		List<String> sortedIds = new ArrayList<String>(ids);
+		Collections.sort(sortedIds);
+		String key = StringUtils.join(sortedIds, ",");
 		try {
-			CloseableHttpResponse response = httpClient.GET(new URL(UNIPROTKB_ACCESSIONS_URL), params);
-			try {
-				String json = EntityUtils.toString(response.getEntity());
-				if (response.getCode() != 200)
-					throw new IOException(String.format("HTTP error %d from %s:\n%s", response.getCode(), UNIPROTKB_ACCESSIONS_URL, json));
-				List<UniProtEntry> results = new ArrayList<UniProtEntry>();
-				for (JsonNode entryNode: mapper.readTree(json).get("results"))
-					results.add(parseEntry(entryNode));
-				return results;
-			} finally {
-				response.close();
+			String json;
+			if (MockHttp.MODE == MockHttp.Mode.REPLAY) {
+				json = MockHttp.replay("uniprot-accessions", key);
+			} else {
+				Map<String, String> params = new HashMap<String, String>();
+				params.put("accessions", StringUtils.join(ids, ","));
+				params.put("format", "json");
+				CloseableHttpResponse response = httpClient.GET(new URL(UNIPROTKB_ACCESSIONS_URL), params);
+				try {
+					json = EntityUtils.toString(response.getEntity());
+					if (response.getCode() != 200)
+						throw new IOException(String.format("HTTP error %d from %s:\n%s", response.getCode(), UNIPROTKB_ACCESSIONS_URL, json));
+				} finally {
+					response.close();
+				}
+				if (MockHttp.MODE == MockHttp.Mode.RECORD)
+					MockHttp.record("uniprot-accessions", key, json);
 			}
+			List<UniProtEntry> results = new ArrayList<UniProtEntry>();
+			for (JsonNode entryNode: mapper.readTree(json).get("results"))
+				results.add(parseEntry(entryNode));
+			return results;
 		} catch (IOException | ParseException e) {
 			log.error(String.format("error retrieving UniProt entries for %s", ids), e);
 			return Collections.emptyList();
@@ -242,6 +252,19 @@ public class UniProtUtils
 	{
 		List<UniProtEntry> results = new ArrayList<UniProtEntry>();
 		try {
+			if (MockHttp.MODE == MockHttp.Mode.REPLAY) {
+				for (int page = 0; page < MAX_SEARCH_PAGES; ++page) {
+					String json;
+					try {
+						json = MockHttp.replay("uniprot-search", query + "__page" + page);
+					} catch (IOException e) {
+						break; // no (more) recorded pages
+					}
+					for (JsonNode entryNode: mapper.readTree(json).get("results"))
+						results.add(parseEntry(entryNode));
+				}
+				return results;
+			}
 			Map<String, String> params = new HashMap<String, String>();
 			params.put("query", query);
 			params.put("format", "json");
@@ -257,6 +280,8 @@ public class UniProtUtils
 					String json = EntityUtils.toString(response.getEntity());
 					if (response.getCode() != 200)
 						throw new IOException(String.format("HTTP error %d from %s:\n%s", response.getCode(), url, json));
+					if (MockHttp.MODE == MockHttp.Mode.RECORD)
+						MockHttp.record("uniprot-search", query + "__page" + page, json);
 					for (JsonNode entryNode: mapper.readTree(json).get("results"))
 						results.add(parseEntry(entryNode));
 					url = getNextPageUrl(response);

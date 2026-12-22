@@ -123,7 +123,16 @@ public class HttpClient
 
 			String queryString = mergedParams.isEmpty() ? null : WWWFormCodec.format(mergedParams, StandardCharsets.UTF_8);
 
-			uri = new URI(url.getProtocol(), url.getAuthority(), url.getPath(), queryString, url.getRef());
+			// queryString is already percent-encoded by WWWFormCodec; the multi-arg
+			// URI constructor would re-escape its '%' characters (e.g. "%2C" ->
+			// "%252C"), so assemble the URI as a string instead, like urlToUri() does.
+			StringBuilder uriString = new StringBuilder();
+			uriString.append(inputUri.getScheme()).append("://").append(inputUri.getRawAuthority()).append(inputUri.getRawPath());
+			if (queryString != null)
+				uriString.append('?').append(queryString);
+			if (inputUri.getRawFragment() != null)
+				uriString.append('#').append(inputUri.getRawFragment());
+			uri = new URI(uriString.toString());
 
 		} catch(URISyntaxException e) {
 			throw new IOException(e);

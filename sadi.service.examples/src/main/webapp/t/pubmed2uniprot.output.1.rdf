@@ -1,12 +1,6 @@
 <rdf:RDF
     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-    xmlns:j.0="http://semanticscience.org/resource/"
-    xmlns:j.1="http://purl.oclc.org/SADI/LSRN/"
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
-    xmlns:j.2="http://sadiframework.org/examples/pubmed2uniprot.owl#">
-  <j.2:OutputClass rdf:about="http://lsrn.org/PMID:9207092">
-    <j.0:SIO_000252 rdf:resource="http://purl.uniprot.org/uniprot/Q23977"/>
-    <j.0:SIO_000252 rdf:resource="http://purl.uniprot.org/uniprot/O14733"/>
-    <j.0:SIO_000252 rdf:resource="http://purl.uniprot.org/uniprot/Q91Y86"/>
-  </j.2:OutputClass>
+    xmlns:j.0="http://sadiframework.org/examples/pubmed2uniprot.owl#">
+  <j.0:OutputClass rdf:about="http://lsrn.org/PMID:9207092"/>
 </rdf:RDF>

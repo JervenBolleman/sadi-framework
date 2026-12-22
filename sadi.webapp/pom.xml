@@ -22,6 +22,7 @@
     <jetty.host>0.0.0.0</jetty.host>
     <jetty.port>8080</jetty.port>
     <jetty.stop-port>8081</jetty.stop-port>
+    <sadi.service.externalApiMode>REPLAY</sadi.service.externalApiMode>
   </properties>
   <scm>
     <url>https://github.com/sadiframework/svn-import</url>
@@ -48,6 +49,7 @@
           <stopKey>(worker hello)</stopKey>
           <systemProperties>
             <sadi.service.ignoreForcedURL>true</sadi.service.ignoreForcedURL>
+            <sadi.service.externalApiMode>${sadi.service.externalApiMode}</sadi.service.externalApiMode>
           </systemProperties>
         </configuration>
       	<executions>

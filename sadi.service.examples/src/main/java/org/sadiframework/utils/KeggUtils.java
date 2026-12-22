@@ -51,12 +51,23 @@ public class KeggUtils
 	private final static Pattern LEADING_WHITESPACE_REGEX = Pattern.compile("^[ \t]+", Pattern.MULTILINE); 
 
 	protected static String kegg_get(String ids) throws IOException {
+		if (MockHttp.MODE == MockHttp.Mode.REPLAY)
+			return MockHttp.replay("kegg-get", ids);
 		String url = String.format("http://rest.kegg.jp/get/%s", ids);
-		return IOUtils.toString(HttpUtils.getReader(url));
+		String result = IOUtils.toString(HttpUtils.getReader(url));
+		if (MockHttp.MODE == MockHttp.Mode.RECORD)
+			MockHttp.record("kegg-get", ids, result);
+		return result;
 	}
 	protected static String kegg_conv(String fromto, String ids) throws IOException {
+		String key = fromto + "/" + ids;
+		if (MockHttp.MODE == MockHttp.Mode.REPLAY)
+			return MockHttp.replay("kegg-conv", key);
 		String url = String.format("http://rest.kegg.jp/conv/%s/%s", fromto, ids);
-		return IOUtils.toString(HttpUtils.getReader(url));
+		String result = IOUtils.toString(HttpUtils.getReader(url));
+		if (MockHttp.MODE == MockHttp.Mode.RECORD)
+			MockHttp.record("kegg-conv", key, result);
+		return result;
 	}
 	
 	public synchronized static Map<String, String> getKeggIdMap(String ns, Collection<String> ids) throws IOException

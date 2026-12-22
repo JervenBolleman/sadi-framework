@@ -1,45 +1,42 @@
 <rdf:RDF
     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-    xmlns:j.0="http://semanticscience.org/resource/"
+    xmlns:j.0="http://sadiframework.org/examples/keggGene2GeneXrefs.owl#"
     xmlns:owl="http://www.w3.org/2002/07/owl#"
-    xmlns:j.1="http://purl.oclc.org/SADI/LSRN/"
-    xmlns:j.2="http://sadiframework.org/examples/keggGene2GeneXrefs.owl#"
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
-  <j.2:OutputClass rdf:about="http://lsrn.org/KEGG:ddi:DDB_G0283673">
-    <owl:sameAs rdf:resource="http://purl.uniprot.org/geneid/8624197"/>
-    <owl:sameAs rdf:resource="http://purl.uniprot.org/dictybase/DDB_G0283673"/>
-  </j.2:OutputClass>
-  <j.2:OutputClass rdf:about="http://lsrn.org/KEGG:dre:246094">
-    <owl:sameAs rdf:resource="http://purl.uniprot.org/geneid/246094"/>
-    <owl:sameAs rdf:resource="http://rdf.ebi.ac.uk/resource/ensembl/ENSDARG00000012987"/>
-    <owl:sameAs rdf:resource="http://purl.uniprot.org/zfin/ZDB-GENE-020513-2"/>
-  </j.2:OutputClass>
-  <j.2:OutputClass rdf:about="http://lsrn.org/KEGG:eco:b1723">
-    <owl:sameAs rdf:resource="http://purl.uniprot.org/geneid/946230"/>
-  </j.2:OutputClass>
-  <j.2:OutputClass rdf:about="http://lsrn.org/KEGG:cel:F33H1.2"/>
-  <j.2:OutputClass rdf:about="http://lsrn.org/KEGG:mmu:12183">
-    <owl:sameAs rdf:resource="http://purl.uniprot.org/geneid/12183"/>
-    <owl:sameAs rdf:resource="http://rdf.ebi.ac.uk/resource/ensembl/ENSMUSG00000038871"/>
-    <owl:sameAs rdf:resource="http://purl.uniprot.org/mgi/1098242"/>
-  </j.2:OutputClass>
-  <j.2:OutputClass rdf:about="http://lsrn.org/KEGG:sce:YMR099C">
+  <j.0:OutputClass rdf:about="http://lsrn.org/KEGG:cel:F33H1.2"/>
+  <j.0:OutputClass rdf:about="http://lsrn.org/KEGG:sce:YMR099C">
     <owl:sameAs rdf:resource="http://purl.uniprot.org/geneid/855125"/>
     <owl:sameAs rdf:resource="http://purl.uniprot.org/sgd/S000004705"/>
-  </j.2:OutputClass>
-  <j.2:OutputClass rdf:about="http://lsrn.org/KEGG:dme:Dmel_CG31692">
-    <owl:sameAs rdf:resource="http://purl.uniprot.org/geneid/35265"/>
+  </j.0:OutputClass>
+  <j.0:OutputClass rdf:about="http://lsrn.org/KEGG:dme:Dmel_CG31692">
     <owl:sameAs rdf:resource="http://purl.uniprot.org/flybase/FBgn0032820"/>
-  </j.2:OutputClass>
-  <j.2:OutputClass rdf:about="http://lsrn.org/KEGG:hsa:7157">
-    <owl:sameAs rdf:resource="http://purl.uniprot.org/geneid/7157"/>
-    <owl:sameAs rdf:resource="http://purl.uniprot.org/mim/191170"/>
-    <owl:sameAs rdf:resource="http://rdf.ebi.ac.uk/resource/ensembl/ENSG00000141510"/>
-    <owl:sameAs rdf:resource="http://purl.uniprot.org/hgnc/11998"/>
-  </j.2:OutputClass>
-  <j.2:OutputClass rdf:about="http://lsrn.org/KEGG:rno:24385">
+    <owl:sameAs rdf:resource="http://purl.uniprot.org/geneid/35265"/>
+  </j.0:OutputClass>
+  <j.0:OutputClass rdf:about="http://lsrn.org/KEGG:mmu:12183">
+    <owl:sameAs rdf:resource="http://rdf.ebi.ac.uk/resource/ensembl/ENSMUSG00000038871"/>
+    <owl:sameAs rdf:resource="http://purl.uniprot.org/mgi/1098242"/>
+    <owl:sameAs rdf:resource="http://purl.uniprot.org/geneid/12183"/>
+  </j.0:OutputClass>
+  <j.0:OutputClass rdf:about="http://lsrn.org/KEGG:rno:24385">
+    <owl:sameAs rdf:resource="http://rdf.ebi.ac.uk/resource/ensembl/ENSRNOG00000061527"/>
     <owl:sameAs rdf:resource="http://purl.uniprot.org/rgd/2670"/>
     <owl:sameAs rdf:resource="http://purl.uniprot.org/geneid/24385"/>
-    <owl:sameAs rdf:resource="http://rdf.ebi.ac.uk/resource/ensembl/ENSRNOG00000014447"/>
-  </j.2:OutputClass>
+  </j.0:OutputClass>
+  <j.0:OutputClass rdf:about="http://lsrn.org/KEGG:ddi:DDB_G0283673">
+    <owl:sameAs rdf:resource="http://purl.uniprot.org/geneid/8624197"/>
+  </j.0:OutputClass>
+  <j.0:OutputClass rdf:about="http://lsrn.org/KEGG:dre:246094">
+    <owl:sameAs rdf:resource="http://purl.uniprot.org/zfin/ZDB-GENE-020513-2"/>
+    <owl:sameAs rdf:resource="http://rdf.ebi.ac.uk/resource/ensembl/ENSDARG00000012987"/>
+    <owl:sameAs rdf:resource="http://purl.uniprot.org/geneid/246094"/>
+  </j.0:OutputClass>
+  <j.0:OutputClass rdf:about="http://lsrn.org/KEGG:hsa:7157">
+    <owl:sameAs rdf:resource="http://purl.uniprot.org/geneid/7157"/>
+    <owl:sameAs rdf:resource="http://purl.uniprot.org/mim/191170"/>
+    <owl:sameAs rdf:resource="http://rdf.ebi.ac.uk/resource/ensembl/ENSP00000269305.4"/>
+    <owl:sameAs rdf:resource="http://purl.uniprot.org/hgnc/11998"/>
+  </j.0:OutputClass>
+  <j.0:OutputClass rdf:about="http://lsrn.org/KEGG:eco:b1723">
+    <owl:sameAs rdf:resource="http://purl.uniprot.org/geneid/946230"/>
+  </j.0:OutputClass>
 </rdf:RDF>

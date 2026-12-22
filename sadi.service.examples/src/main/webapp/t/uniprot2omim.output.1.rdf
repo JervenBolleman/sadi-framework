@@ -1,42 +1,55 @@
 <rdf:RDF
     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
     xmlns:j.0="http://sadiframework.org/examples/uniprot2omim.owl#"
-    xmlns:sio="http://semanticscience.org/resource/"
-    xmlns:lsrn="http://purl.oclc.org/SADI/LSRN/"
     xmlns:sadi="http://sadiframework.org/ontologies/properties.owl#"
-    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    xmlns:sio="http://semanticscience.org/resource/"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:lsrn="http://purl.oclc.org/SADI/LSRN/">
   <j.0:AnnotatedUniProtRecord rdf:about="http://purl.uniprot.org/uniprot/P04637">
-    <sio:SIO_000243 rdf:resource="http://purl.uniprot.org/mim/133239"/>
-    <sio:SIO_000243 rdf:resource="http://purl.uniprot.org/mim/151623"/>
-    <sio:SIO_000243 rdf:resource="http://purl.uniprot.org/mim/191170"/>
-    <sio:SIO_000243 rdf:resource="http://purl.uniprot.org/mim/202300"/>
-    <sio:SIO_000243 rdf:resource="http://purl.uniprot.org/mim/211980"/>
-    <sio:SIO_000243 rdf:resource="http://purl.uniprot.org/mim/260500"/>
-    <sio:SIO_000243 rdf:resource="http://purl.uniprot.org/mim/275355"/>
-    <sio:SIO_000243 rdf:resource="http://purl.uniprot.org/mim/614740"/>
+    <sio:SIO_000243>
+      <rdf:Description rdf:about="http://purl.uniprot.org/mim/133239">
+        <rdfs:label>133239</rdfs:label>
+      </rdf:Description>
+    </sio:SIO_000243>
+    <sio:SIO_000243>
+      <rdf:Description rdf:about="http://purl.uniprot.org/mim/211980">
+        <rdfs:label>211980</rdfs:label>
+      </rdf:Description>
+    </sio:SIO_000243>
+    <sio:SIO_000243>
+      <rdf:Description rdf:about="http://purl.uniprot.org/mim/151623">
+        <rdfs:label>151623</rdfs:label>
+      </rdf:Description>
+    </sio:SIO_000243>
+    <sio:SIO_000243>
+      <rdf:Description rdf:about="http://purl.uniprot.org/mim/260500">
+        <rdfs:label>260500</rdfs:label>
+      </rdf:Description>
+    </sio:SIO_000243>
+    <sio:SIO_000243>
+      <rdf:Description rdf:about="http://purl.uniprot.org/mim/202300">
+        <rdfs:label>202300</rdfs:label>
+      </rdf:Description>
+    </sio:SIO_000243>
+    <sio:SIO_000243>
+      <rdf:Description rdf:about="http://purl.uniprot.org/mim/614740">
+        <rdfs:label>614740</rdfs:label>
+      </rdf:Description>
+    </sio:SIO_000243>
+    <sio:SIO_000243>
+      <rdf:Description rdf:about="http://purl.uniprot.org/mim/191170">
+        <rdfs:label>191170</rdfs:label>
+      </rdf:Description>
+    </sio:SIO_000243>
+    <sio:SIO_000243>
+      <rdf:Description rdf:about="http://purl.uniprot.org/mim/618165">
+        <rdfs:label>618165</rdfs:label>
+      </rdf:Description>
+    </sio:SIO_000243>
+    <sio:SIO_000243>
+      <rdf:Description rdf:about="http://purl.uniprot.org/mim/275355">
+        <rdfs:label>275355</rdfs:label>
+      </rdf:Description>
+    </sio:SIO_000243>
   </j.0:AnnotatedUniProtRecord>
-  <rdf:Description rdf:about="http://purl.uniprot.org/mim/133239">
-    <rdfs:label>133239:phenotype;</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.uniprot.org/mim/151623">
-    <rdfs:label>151623:phenotype;</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.uniprot.org/mim/191170">
-    <rdfs:label>191170:gene+phenotype;</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.uniprot.org/mim/202300">
-    <rdfs:label>202300:phenotype;</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.uniprot.org/mim/211980">
-    <rdfs:label>211980:phenotype;</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.uniprot.org/mim/260500">
-    <rdfs:label>260500:phenotype;</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.uniprot.org/mim/275355">
-    <rdfs:label>275355:phenotype;</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://purl.uniprot.org/mim/614740">
-    <rdfs:label>614740:phenotype;</rdfs:label>
-  </rdf:Description>
 </rdf:RDF>
