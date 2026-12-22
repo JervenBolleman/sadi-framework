@@ -20,6 +20,7 @@ import org.sadiframework.service.simple.SimpleAsynchronousServiceServlet;
 import org.sadiframework.utils.LSRNUtils;
 import org.sadiframework.utils.RdfUtils;
 import org.sadiframework.utils.SIOUtils;
+import org.sadiframework.utils.UniProtUtils;
 import org.sadiframework.utils.http.HttpClient;
 import org.sadiframework.vocab.Properties;
 import org.sadiframework.vocab.SIO;
@@ -205,11 +206,9 @@ public class BlastUniProtServiceServlet extends SimpleAsynchronousServiceServlet
 	private static Resource getUniProtSequenceNode(Model model, JsonNode hit)
 	{
 		String uniprotId = hit.get("hit_acc").asText();
-		String uri = getUniProtUri(uniprotId);
-		Resource uniprotNode = model.getResource(uri);
-		if (!uniprotNode.hasProperty(RDF.type)) {
-			// first time here, so create the id structure...
-			uniprotNode = LSRNUtils.createInstance(model, LSRNUtils.getClass("UniProt"), uniprotId);
+		Resource uniprotNode = UniProtUtils.getUniProtResource(model, uniprotId);
+		if (!uniprotNode.listProperties().hasNext()) {
+			// first time here, so wire up its organism (if known)...
 			JsonNode taxonIdNode = hit.get("hit_uni_ox");
 			if (taxonIdNode != null) {
 				String taxonID = taxonIdNode.asText();
@@ -270,15 +269,8 @@ public class BlastUniProtServiceServlet extends SimpleAsynchronousServiceServlet
 		return subsequenceNode;
 	}
 
-	private static String getUniProtUri(String uniprotId)
-	{
-		return String.format("%s%s", Vocab.UNIPROT_PREFIX, uniprotId);
-	}
-
 	private static class Vocab
 	{
-		public static final String UNIPROT_PREFIX = "http://lsrn.org/UniProt:";
-
 		public static final Resource blast_hit = ResourceFactory.createResource("http://sadiframework.org/ontologies/blast.owl#BlastHit");
 		public static final Resource sequence_alignment = ResourceFactory.createResource("http://sadiframework.org/ontologies/blast.owl#SequenceAlignment");
 		public static final Resource expectation = ResourceFactory.createResource("http://sadiframework.org/ontologies/blast.owl#expectation");

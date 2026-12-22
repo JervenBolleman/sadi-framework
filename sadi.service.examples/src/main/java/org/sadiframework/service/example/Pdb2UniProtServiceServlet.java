@@ -43,7 +43,7 @@ public class Pdb2UniProtServiceServlet extends SimpleAsynchronousServiceServlet
 
 	    for (UniProtEntry uniprotEntry : entries) {
     		String uniprotId = uniprotEntry.getPrimaryUniProtAccession().getValue();
-	    	Resource uniprotNode = LSRNUtils.createInstance(output.getModel(), LSRNUtils.getClass(LSRN.Namespace.UNIPROT), uniprotId);
+	    	Resource uniprotNode = UniProtUtils.getUniProtResource(output.getModel(), uniprotId);
 	    	output.addProperty(Properties.is3DStructureOf, uniprotNode);
 	    }
 	}

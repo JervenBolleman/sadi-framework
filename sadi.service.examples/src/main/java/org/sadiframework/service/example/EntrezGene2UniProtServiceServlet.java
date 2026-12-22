@@ -61,7 +61,7 @@ public class EntrezGene2UniProtServiceServlet extends SimpleAsynchronousServiceS
 
 	    for (UniProtEntry uniprotEntry : entries) {
 	    	String id = uniprotEntry.getPrimaryUniProtAccession().getValue();
-	    	Resource uniprotNode = LSRNUtils.createInstance(output.getModel(), LSRNUtils.getClass("UniProt"), id);
+	    	Resource uniprotNode = UniProtUtils.getUniProtResource(output.getModel(), id);
 	    	output.addProperty(SIO.encodes, uniprotNode);
 	    }
 	}

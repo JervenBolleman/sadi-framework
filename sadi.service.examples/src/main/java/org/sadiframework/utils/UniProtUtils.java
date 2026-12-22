@@ -41,8 +41,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import ca.elmonline.util.BatchIterator;
 
+import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Resource;
-import org.apache.jena.rdf.model.ResourceFactory;
 
 /**
  * Utility methods for retrieving UniProt records, via the UniProt REST API
@@ -62,7 +62,12 @@ public class UniProtUtils
 	private static final int MAX_SEARCH_PAGES = 50;
 	private static final Pattern LINK_NEXT_PATTERN = Pattern.compile("<([^>]+)>;\\s*rel=\"next\"");
 
-	public static final Resource UniProt_Identifier = ResourceFactory.createResource("http://purl.oclc.org/SADI/LSRN/UniProt_Identifier");
+	/**
+	 * The canonical namespace for UniProt entries. We identify UniProt
+	 * proteins directly by their purl.uniprot.org IRI rather than via an
+	 * LSRN record/identifier indirection.
+	 */
+	public static final String UNIPROT_URI_PREFIX = "http://purl.uniprot.org/uniprot/";
 
 	/**
 	 * The maximum number of accessions per request to the UniProt REST API's
@@ -70,12 +75,28 @@ public class UniProtUtils
 	 */
 	public static int MAX_IDS_PER_REQUEST = 100;
 
-	public static Pattern[] URI_PATTERNS = new Pattern[] {
-		Pattern.compile("http://purl.uniprot.org/uniprot/([^\\s\\.\\?]*)"),
-		Pattern.compile("http://www.uniprot.org/uniprot/([^\\s\\.\\?]*)"),
-		Pattern.compile("http://lsrn.org/UniProt:(\\S*)"),
-		Pattern.compile(".*[/:#]([^\\s\\.]*)") // failsafe best-guess pattern; don't remove this...
-	};
+	/**
+	 * Returns the canonical purl.uniprot.org URI for the given UniProt
+	 * accession (e.g. "P12345" -> "http://purl.uniprot.org/uniprot/P12345").
+	 * @param id the UniProt accession
+	 * @return the canonical URI
+	 */
+	public static String getUniProtUri(String id)
+	{
+		return UNIPROT_URI_PREFIX + id;
+	}
+
+	/**
+	 * Returns (creating it if necessary) the resource identifying the
+	 * UniProt entry with the given accession.
+	 * @param model the model
+	 * @param id the UniProt accession
+	 * @return the resource
+	 */
+	public static Resource getUniProtResource(Model model, String id)
+	{
+		return model.createResource(getUniProtUri(id));
+	}
 
 	/**
 	 * Mappings between UniProt crossreferences and LSRN record types.

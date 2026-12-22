@@ -3,8 +3,6 @@ package org.sadiframework.service.example;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -71,8 +69,7 @@ public class PubMed2UniProtServiceServlet extends AsynchronousServiceServlet
 //			"    ?cite skos:exactMatch <http://purl.uniprot.org/pubmed/10490659>\n" + 
 //			"  }\n" +
 	private static final String whereTemplate = "?cite skos:exactMatch %u%";
-	private static final Pattern uniprotPattern = Pattern.compile(".*/(\\S+)");
-	
+
 	@Override
 	public void processInputBatch(ServiceCall call)
 	{
@@ -119,13 +116,10 @@ public class PubMed2UniProtServiceServlet extends AsynchronousServiceServlet
 				log.warn(String.format("no output node for %s", uniprotPubMedURL));
 			} else {
 				if (p.isURIResource()) {
-					String uniprotURI = p.asResource().getURI();
-					Matcher matcher = uniprotPattern.matcher(uniprotURI);
-					if (matcher.matches()) {
-						String uniprotID = matcher.group(1);
-				    	Resource uniprotNode = LSRNUtils.createInstance(output.getModel(), LSRNUtils.getClass(LSRN.Namespace.UNIPROT), uniprotID);
-				    	output.addProperty(is_reference_for, uniprotNode);
-					}
+					/* ?p is already a purl.uniprot.org/uniprot/ID URI, queried
+					 * directly from UniProt's own SPARQL endpoint */
+					Resource uniprotNode = output.getModel().createResource(p.asResource().getURI());
+					output.addProperty(is_reference_for, uniprotNode);
 				}
 			}
 		}

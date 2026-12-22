@@ -22,7 +22,6 @@ import org.sadiframework.utils.UniProtUtils;
 import org.sadiframework.utils.uniprot.DatabaseCrossReference;
 import org.sadiframework.utils.uniprot.DatabaseType;
 import org.sadiframework.utils.uniprot.UniProtEntry;
-import org.sadiframework.vocab.LSRN;
 import org.sadiframework.vocab.SIO;
 
 import org.apache.jena.rdf.model.Model;
@@ -87,7 +86,6 @@ public class Gene2UniProtServiceServlet extends AsynchronousServiceServlet
 
 		Collection<Resource> inputNodes = call.getInputNodes();
 		Model outputModel = call.getOutputModel();
-		Set<String> visitedUniprotIds = new HashSet<String>();
 
 		/*
 		 * Build a combined cross-reference query for all UniProt records
@@ -156,12 +154,7 @@ public class Gene2UniProtServiceServlet extends AsynchronousServiceServlet
 				Resource outputNode = lsrnToOutputNode.get(lsrnURI);
 				if (outputNode == null)
 					continue;
-				Resource uniprotNode;
-				/* keep track of uniprot IDs we've already added, to avoid creating duplicate blank nodes */
-				if (!visitedUniprotIds.contains(uniprotId))
-					LSRNUtils.createInstance(outputModel, LSRNUtils.getClass(LSRN.Namespace.UNIPROT), uniprotId);
-				visitedUniprotIds.add(uniprotId);
-				uniprotNode = outputModel.getResource(LSRNUtils.getURI(LSRN.Namespace.UNIPROT, uniprotId));
+				Resource uniprotNode = UniProtUtils.getUniProtResource(outputModel, uniprotId);
 				log.debug(String.format("result: <%s> encodes <%s>", outputNode.getURI(), uniprotId));
 				outputModel.add(outputNode, SIO.encodes, uniprotNode);
 			}
