@@ -7,183 +7,183 @@
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
   <j.0:AnnotatedUniProtRecord rdf:about="http://purl.uniprot.org/uniprot/P12345">
     <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0019551"/>
+    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0030170"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006531"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006103"/>
+    <sio:SIO_000061 rdf:resource="http://purl.obolibrary.org/obo/GO_0005739"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0045471"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006532"/>
+    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0016212"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006536"/>
+    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0004069"/>
+    <sio:SIO_000061 rdf:resource="http://purl.obolibrary.org/obo/GO_0005886"/>
+    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0080130"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0015908"/>
+    <sio:SIO_000061 rdf:resource="http://purl.obolibrary.org/obo/GO_0005759"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006107"/>
+    <sio:SIO_000061 rdf:resource="http://purl.obolibrary.org/obo/GO_0005743"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006457"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0019550"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006533"/>
+  </j.0:AnnotatedUniProtRecord>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0019551">
     <rdfs:label>glutamate catabolic process to 2-oxoglutarate</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0030170"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0030170">
     <rdfs:label>pyridoxal phosphate binding</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006531"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0006531">
     <rdfs:label>aspartate metabolic process</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006103"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0006103">
     <rdfs:label>2-oxoglutarate metabolic process</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000061 rdf:resource="http://purl.obolibrary.org/obo/GO_0005739"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0005739">
     <rdfs:label>mitochondrion</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0045471"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0045471">
     <rdfs:label>response to ethanol</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006532"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0006532">
     <rdfs:label>aspartate biosynthetic process</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0016212"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0016212">
     <rdfs:label>kynurenine-oxoglutarate transaminase activity</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006536"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0006536">
     <rdfs:label>glutamate metabolic process</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0004069"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0004069">
     <rdfs:label>L-aspartate:2-oxoglutarate aminotransferase activity</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000061 rdf:resource="http://purl.obolibrary.org/obo/GO_0005886"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0005886">
     <rdfs:label>plasma membrane</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0080130"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0080130">
     <rdfs:label>L-phenylalanine:2-oxoglutarate aminotransferase activity</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0015908"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0015908">
     <rdfs:label>fatty acid transport</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000061 rdf:resource="http://purl.obolibrary.org/obo/GO_0005759"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0005759">
     <rdfs:label>mitochondrial matrix</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006107"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0006107">
     <rdfs:label>oxaloacetate metabolic process</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000061 rdf:resource="http://purl.obolibrary.org/obo/GO_0005743"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0005743">
     <rdfs:label>mitochondrial inner membrane</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006457"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0006457">
     <rdfs:label>protein folding</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0019550"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0019550">
     <rdfs:label>glutamate catabolic process to aspartate</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006533"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0006533">
     <rdfs:label>aspartate catabolic process</rdfs:label>
   </rdf:Description>
-  </j.0:AnnotatedUniProtRecord>
   <j.0:AnnotatedUniProtRecord rdf:about="http://lsrn.org/UniProt:Q99497">
     <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_2001237"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0008344"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0007005"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0007338"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0043524"/>
+    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0051920"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006508"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_2000277"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006914"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0060081"/>
+    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0004601"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006954"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0070301"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0032091"/>
+    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0042803"/>
+    <sio:SIO_000061 rdf:resource="http://purl.obolibrary.org/obo/GO_0005634"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0051899"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0050821"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0050727"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0042743"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0051583"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0008219"/>
+    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0003729"/>
+    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0060765"/>
+    <sio:SIO_000061 rdf:resource="http://purl.obolibrary.org/obo/GO_0005739"/>
+    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0008233"/>
+  </j.0:AnnotatedUniProtRecord>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_2001237">
     <rdfs:label>negative regulation of extrinsic apoptotic signaling pathway</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0008344"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0008344">
     <rdfs:label>adult locomotory behavior</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0007005"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0007005">
     <rdfs:label>mitochondrion organization</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0007338"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0007338">
     <rdfs:label>single fertilization</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0043524"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0043524">
     <rdfs:label>negative regulation of neuron apoptotic process</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0051920"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0051920">
     <rdfs:label>peroxiredoxin activity</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006508"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0006508">
     <rdfs:label>proteolysis</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_2000277"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_2000277">
     <rdfs:label>positive regulation of oxidative phosphorylation uncoupler activity</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006914"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0006914">
     <rdfs:label>autophagy</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0060081"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0060081">
     <rdfs:label>membrane hyperpolarization</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0004601"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0004601">
     <rdfs:label>peroxidase activity</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0006954"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0006954">
     <rdfs:label>inflammatory response</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0070301"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0070301">
     <rdfs:label>cellular response to hydrogen peroxide</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0032091"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0032091">
     <rdfs:label>negative regulation of protein binding</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0042803"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0042803">
     <rdfs:label>protein homodimerization activity</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000061 rdf:resource="http://purl.obolibrary.org/obo/GO_0005634"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0005634">
     <rdfs:label>nucleus</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0051899"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0051899">
     <rdfs:label>membrane depolarization</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0050821"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0050821">
     <rdfs:label>protein stabilization</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0050727"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0050727">
     <rdfs:label>regulation of inflammatory response</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0042743"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0042743">
     <rdfs:label>hydrogen peroxide metabolic process</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0051583"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0051583">
     <rdfs:label>dopamine uptake involved in synaptic transmission</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0008219"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0008219">
     <rdfs:label>cell death</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0003729"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0003729">
     <rdfs:label>mRNA binding</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000062 rdf:resource="http://purl.obolibrary.org/obo/GO_0060765"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0060765">
     <rdfs:label>regulation of androgen receptor signaling pathway</rdfs:label>
   </rdf:Description>
-    <sio:SIO_000061 rdf:resource="http://purl.obolibrary.org/obo/GO_0005739"/>
-    <sio:SIO_000225 rdf:resource="http://purl.obolibrary.org/obo/GO_0008233"/>
   <rdf:Description rdf:about="http://purl.obolibrary.org/obo/GO_0008233">
     <rdfs:label>peptidase activity</rdfs:label>
   </rdf:Description>
-  </j.0:AnnotatedUniProtRecord>
 </rdf:RDF>

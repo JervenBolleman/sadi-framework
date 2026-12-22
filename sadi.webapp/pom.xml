@@ -46,6 +46,9 @@
           </httpConnector>
           <stopPort>${jetty.stop-port}</stopPort>
           <stopKey>(worker hello)</stopKey>
+          <systemProperties>
+            <sadi.service.ignoreForcedURL>true</sadi.service.ignoreForcedURL>
+          </systemProperties>
         </configuration>
       	<executions>
           <execution>

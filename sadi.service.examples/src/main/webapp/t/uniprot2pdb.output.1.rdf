@@ -7,12 +7,12 @@
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
   <j.0:AnnotatedUniProtRecord rdf:about="http://purl.uniprot.org/uniprot/P47989">
     <sadi:has3DStructure rdf:resource="http://rdf.wwpdb.org/pdb/2CKJ"/>
+    <sadi:has3DStructure rdf:resource="http://rdf.wwpdb.org/pdb/2E1Q"/>
+  </j.0:AnnotatedUniProtRecord>
   <rdf:Description rdf:about="http://rdf.wwpdb.org/pdb/2CKJ">
     <rdfs:label>2CKJ:X-ray:3.59 A:A/B/C/D=2-1332;</rdfs:label>
   </rdf:Description>
-    <sadi:has3DStructure rdf:resource="http://rdf.wwpdb.org/pdb/2E1Q"/>
   <rdf:Description rdf:about="http://rdf.wwpdb.org/pdb/2E1Q">
     <rdfs:label>2E1Q:X-ray:2.60 A:A/B/C/D=2-1332;</rdfs:label>
   </rdf:Description>
-  </j.0:AnnotatedUniProtRecord>
 </rdf:RDF>

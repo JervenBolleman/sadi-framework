@@ -7,12 +7,12 @@
     xmlns:j.0="http://sadiframework.org/examples/uniprot2prosite.owl#">
   <j.0:AnnotatedUniProtRecord rdf:about="http://purl.uniprot.org/uniprot/P86277">
     <sadi:hasMotif rdf:resource="https://purl.expasy.org/prosite/signature/PS00162"/>
+    <sadi:hasMotif rdf:resource="https://purl.expasy.org/prosite/signature/PS51144"/>
+  </j.0:AnnotatedUniProtRecord>
   <rdf:Description rdf:about="https://purl.expasy.org/prosite/signature/PS00162">
     <rdfs:label>PS00162:ALPHA_CA_1:FALSE_NEG;</rdfs:label>
   </rdf:Description>
-    <sadi:hasMotif rdf:resource="https://purl.expasy.org/prosite/signature/PS51144"/>
   <rdf:Description rdf:about="https://purl.expasy.org/prosite/signature/PS51144">
     <rdfs:label>PS51144:ALPHA_CA_2:1;</rdfs:label>
   </rdf:Description>
-  </j.0:AnnotatedUniProtRecord>
 </rdf:RDF>

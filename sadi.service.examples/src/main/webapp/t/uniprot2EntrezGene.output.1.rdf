@@ -7,8 +7,8 @@
     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
   <j.0:AnnotatedUniProtRecord rdf:about="http://purl.uniprot.org/uniprot/P04637">
     <sio:SIO_010079 rdf:resource="http://purl.uniprot.org/geneid/7157"/>
+  </j.0:AnnotatedUniProtRecord>
   <rdf:Description rdf:about="http://purl.uniprot.org/geneid/7157">
     <rdfs:label>7157:-;</rdfs:label>
   </rdf:Description>
-  </j.0:AnnotatedUniProtRecord>
 </rdf:RDF>
