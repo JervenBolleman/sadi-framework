@@ -3,6 +3,7 @@ package org.sadiframework.client;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.sadiframework.utils.OwlUtils;
 
@@ -12,6 +13,7 @@ import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.riot.system.streammgr.StreamManager;
 
 /**
  * The network-dependent counterpart of {@link ServiceImplTest}: exercises
@@ -26,6 +28,15 @@ public class ServiceImplIT
 	private static final String DUMMY_INPUT_PREDICATE = DUMMY_NS + "inputProperty";
 	private static final String DIRECT_INSTANCE = "http://localhost/dummy/directInstance";
 	private static final String INFERRED_INSTANCE = "http://localhost/dummy/inferredInstance";
+
+	/* sadiframework.org blocks automated clients, so redirect to a local copy */
+	@BeforeAll
+	public static void setUpBeforeClass()
+	{
+		StreamManager.get().locationMapper().addAltEntry(
+				"http://sadiframework.org/test/dummy.owl",
+				ServiceImplIT.class.getResource("/dummy.owl").toExternalForm());
+	}
 
 	@Test
 	public void testOntology() throws Exception

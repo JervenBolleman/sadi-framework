@@ -23,6 +23,7 @@ import org.sadiframework.client.Service;
 import org.sadiframework.client.ServiceInputPair;
 import org.sadiframework.client.ServiceStatus;
 import org.sadiframework.utils.QueryExecutorFactory;
+import org.sadiframework.utils.QueryExecutorFactory.JenaModelQueryExecutor;
 
 
 import org.apache.jena.ontology.OntClass;
@@ -30,14 +31,12 @@ import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.rdf.model.ResourceFactory;
-import org.apache.jena.util.LocationMapper;
+import org.apache.jena.riot.system.streammgr.StreamManager;
 
 public class RegistryImplIT
 {
 	private static final Logger log = LoggerFactory.getLogger(RegistryImplIT.class);
 	
-	private static final String TEST_REGISTRY_ENDPOINT = "http://biordf.net/sparql";
-	private static final String TEST_REGISTRY_GRAPH = "http://sadiframework.org/test/registry/";
 	private static final String SERVICE_URI = "http://sadiframework.org/examples/linear";
 	private static final String SERVICE_PREDICATE = "http://sadiframework.org/examples/regression.owl#hasRegressionModel";
 	private static final String DIRECT_INPUT_INSTANCE = "http://sadiframework.org/examples/input/regressionDirect";
@@ -52,9 +51,16 @@ public class RegistryImplIT
 	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
-		LocationMapper.get().addAltEntry("http://sadiframework.org/examples/regression.owl", RegistryImplIT.class.getResource("/regression.owl").toExternalForm());
-		registry = new RegistryImpl(QueryExecutorFactory.createSPARQLEndpointQueryExecutor(TEST_REGISTRY_ENDPOINT, TEST_REGISTRY_GRAPH));
-		
+		StreamManager.get().locationMapper().addAltEntry(
+				"http://sadiframework.org/examples/regression.owl",
+				RegistryImplIT.class.getResource("/regression.owl").toExternalForm());
+
+		/* the registry used to be backed by a live SPARQL endpoint
+		 * (biordf.net), long dead; load the same test data locally instead */
+		JenaModelQueryExecutor backend = (JenaModelQueryExecutor)QueryExecutorFactory.createJenaModelQueryExecutor();
+		backend.getModel().read(RegistryImplIT.class.getResourceAsStream("registry-test-data.rdf"), "");
+		registry = new RegistryImpl(backend);
+
 		inputModel = ModelFactory.createDefaultModel();
 		inputModel.read( RegistryImplIT.class.getResourceAsStream("regression-input.rdf"), "");
 	}

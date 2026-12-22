@@ -1,0 +1,34 @@
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:sadi="http://sadiframework.org/ontologies/sadi.owl#"
+    xmlns:mygrid="http://www.mygrid.org.uk/mygrid-moby-service#">
+
+  <rdf:Description rdf:about="http://sadiframework.org/examples/linear">
+    <rdf:type rdf:resource="http://sadiframework.org/ontologies/sadi.owl#Service"/>
+    <mygrid:hasServiceNameText>Linear regression</mygrid:hasServiceNameText>
+    <mygrid:hasServiceDescriptionText>Fits a linear regression model to a collection of paired values.</mygrid:hasServiceDescriptionText>
+    <mygrid:hasOperation>
+      <rdf:Description>
+        <mygrid:inputParameter>
+          <rdf:Description>
+            <rdf:type rdf:resource="http://www.mygrid.org.uk/mygrid-moby-service#parameter"/>
+            <mygrid:objectType rdf:resource="http://sadiframework.org/examples/regression.owl#InputClass"/>
+          </rdf:Description>
+        </mygrid:inputParameter>
+        <mygrid:outputParameter>
+          <rdf:Description>
+            <mygrid:objectType rdf:resource="http://sadiframework.org/examples/regression.owl#OutputClass"/>
+          </rdf:Description>
+        </mygrid:outputParameter>
+      </rdf:Description>
+    </mygrid:hasOperation>
+    <sadi:decoratesWith>
+      <rdf:Description>
+        <owl:onProperty rdf:resource="http://sadiframework.org/examples/regression.owl#hasRegressionModel"/>
+        <owl:someValuesFrom rdf:resource="http://sadiframework.org/examples/regression.owl#RegressionModel"/>
+      </rdf:Description>
+    </sadi:decoratesWith>
+  </rdf:Description>
+
+</rdf:RDF>
