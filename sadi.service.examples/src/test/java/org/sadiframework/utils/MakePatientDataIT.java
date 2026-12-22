@@ -24,20 +24,22 @@ import org.apache.jena.query.QuerySolution;
 import org.apache.jena.query.ResultSet;
 import org.apache.jena.rdf.model.RDFNode;
 import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.riot.system.streammgr.StreamManager;
 
 public class MakePatientDataIT
 {
 	private static OntModel model;
 	
-	private static final String LONG_QUERY = 
-		"PREFIX patients: <http://sadiframework.org/ontologies/patients.owl#> \n" + 
+	// no FROM clauses: QueryExecutionFactory.create(query, model) resolves them
+	// independently of the passed-in model and silently yields no results if
+	// that resolution fails, rather than falling back to model's own content
+	private static final String LONG_QUERY =
+		"PREFIX patients: <http://sadiframework.org/ontologies/patients.owl#> \n" +
 		"PREFIX regress: <http://sadiframework.org/examples/regression.owl#> \n" + 
 		"PREFIX sio: <http://semanticscience.org/resource/> \n" + 
-		"SELECT ?patient ?bun ?creat \n" + 
-		"FROM <http://sadiframework.org/ontologies/patients.rdf>\n" + 
-		"FROM <http://sadiframework.org/ontologies/patients.owl>\n" + 
-		"WHERE {\n" + 
-		"	?patient patients:creatinineLevels ?creats . \n" + 
+		"SELECT ?patient ?bun ?creat \n" +
+		"WHERE {\n" +
+		"	?patient patients:creatinineLevels ?creats . \n" +
 		"	?creats regress:hasRegressionModel ?model . \n" + 
 		"	?model regress:slope ?slope\n" + 
 		"		FILTER ( ?slope > 0 ) .\n" + 
@@ -76,11 +78,9 @@ public class MakePatientDataIT
 	private static final String SHORT_QUERY = 
 		"PREFIX patients: <http://sadiframework.org/ontologies/patients.owl#> \n" + 
 		"PREFIX regress: <http://sadiframework.org/examples/regression.owl#> \n" + 
-		"SELECT ?patient ?bun ?creat \n" + 
-		"FROM <http://sadiframework.org/ontologies/patients.rdf> \n" + 
-		"FROM <http://sadiframework.org/ontologies/patients.owl> \n" + 
-		"WHERE {\n" + 
-		"	?patient a patients:LikelyRejector . \n" + 
+		"SELECT ?patient ?bun ?creat \n" +
+		"WHERE {\n" +
+		"	?patient a patients:LikelyRejector . \n" +
 		"	?patient patients:creatinineLevels ?creats . \n" + 
 		"	?creats regress:yForLargestX ?creat . \n" + 
 		"	?patient patients:BUNLevels ?buns . \n" + 
@@ -90,8 +90,19 @@ public class MakePatientDataIT
 	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
-//		LocationMapper.get().addAltPrefix("http://sadiframework.org/examples/", "file:../sadi.service.examples/src/main/webapp/");
-//		LocationMapper.get().addAltPrefix("http://sadiframework.org/ontologies/", "file:../sadiframework.org/ontologies/");
+		/* sadiframework.org blocks automated clients, so redirect to the local
+		 * checkout of the site under ../sadiframework.org (a sibling of every
+		 * module directory, including this one), and patients.owl's own
+		 * import of regression.owl to this module's webapp copy */
+		StreamManager.get().locationMapper().addAltEntry(
+				"http://sadiframework.org/ontologies/patients.rdf",
+				"file:../sadiframework.org/ontologies/patients.rdf");
+		StreamManager.get().locationMapper().addAltEntry(
+				"http://sadiframework.org/ontologies/patients.owl",
+				"file:../sadiframework.org/ontologies/patients.owl");
+		StreamManager.get().locationMapper().addAltEntry(
+				"http://sadiframework.org/examples/regression.owl",
+				"file:src/main/webapp/regression.owl");
 		model = OwlUtils.createDefaultReasoningModel();
 		model.read("http://sadiframework.org/ontologies/patients.rdf");
 		model.read("http://sadiframework.org/ontologies/patients.owl");
@@ -108,8 +119,6 @@ public class MakePatientDataIT
 	@AfterAll
 	public static void tearDownAfterClass() throws Exception
 	{
-//		LocationMapper.get().removeAltPrefix("http://sadiframework.org/examples/");
-//		LocationMapper.get().removeAltPrefix("http://sadiframework.org/ontologies/");
 		model.close();
 		model = null;
 	}
