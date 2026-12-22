@@ -20,7 +20,7 @@ public class UniProtIdMapperClientIT {
 	{
 		URL url = UniProtIdMapperClientIT.class.getResource("/random.sgd.ids");
 		List<String> sgdIds = FileUtils.readLines(new File(url.getPath()));
-		Map<String, String> mappings = UniProtIdMapperClient.invoke("SGD_ID", "ACC", sgdIds);
+		Map<String, String> mappings = UniProtIdMapperClient.invoke("SGD", "UniProtKB", sgdIds);
 		log.info(String.format("UniProt ID service returned %d mappings for %d input IDs: %s", mappings.size(), sgdIds.size(), mappings));
 	}
 
