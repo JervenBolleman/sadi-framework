@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!DOCTYPE rdf:RDF [
+  <!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <!ENTITY sio "http://semanticscience.org/resource/">
+  <!ENTITY lsrn "http://purl.oclc.org/SADI/LSRN/">
+]>
+<rdf:RDF
+    xmlns:rdf="&rdf;"
+    xmlns:sio="&sio;"
+    xmlns:lsrn="&lsrn;">
+
+  <!-- minimal UniProt record used by MinimalModelDecomposerIT; identified
+       by its purl.uniprot.org IRI rather than the old (now-dead) lsrn.org
+       resolver form -->
+
+  <rdf:Description rdf:about="http://purl.uniprot.org/uniprot/Q9NZD0">
+    <rdf:type rdf:resource="&lsrn;UniProt_Record"/>
+    <sio:SIO_000008>
+      <rdf:Description>
+        <rdf:type rdf:resource="&lsrn;UniProt_Identifier"/>
+        <sio:SIO_000300>Q9NZD0</sio:SIO_000300>
+      </rdf:Description>
+    </sio:SIO_000008>
+  </rdf:Description>
+
+</rdf:RDF>

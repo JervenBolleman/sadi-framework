@@ -26,17 +26,32 @@ import org.apache.jena.rdf.model.ModelFactory;
 import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.rdf.model.ResourceFactory;
 import org.apache.jena.rdf.model.Statement;
+import org.apache.jena.riot.system.streammgr.LocationMapper;
+import org.apache.jena.riot.system.streammgr.StreamManager;
 
 public class MinimalModelDecomposerIT
 {
 	private static final Logger log = LoggerFactory.getLogger(MinimalModelDecomposerIT.class);
-	
+
 	private Model model;
 	private OntModel ontModel;
 
+	/* lsrn.org is now a dead, parked domain, and purl.oclc.org redirects
+	 * the LSRN class PURLs to sadiframework.org, which blocks automated
+	 * clients - redirect all three to local stand-ins instead */
 	@BeforeAll
 	public static void setUpBeforeClass() throws Exception
 	{
+		LocationMapper mapper = StreamManager.get().locationMapper();
+		mapper.addAltEntry(
+				"http://purl.uniprot.org/uniprot/Q9NZD0",
+				MinimalModelDecomposerIT.class.getResource("Q9NZD0.rdf").toExternalForm());
+		mapper.addAltEntry(
+				"http://purl.oclc.org/SADI/LSRN/UniProt_Record",
+				MinimalModelDecomposerIT.class.getResource("UniProt_Record.owl").toExternalForm());
+		mapper.addAltEntry(
+				"http://purl.oclc.org/SADI/LSRN/UniProt_Identifier",
+				MinimalModelDecomposerIT.class.getResource("UniProt_Identifier.owl").toExternalForm());
 	}
 
 	@AfterAll
@@ -65,7 +80,7 @@ public class MinimalModelDecomposerIT
 	{
 		String namespace = "UniProt";
 		String id = "Q9NZD0";
-		String uri = LSRNUtils.getURI(namespace, id);
+		String uri = "http://purl.uniprot.org/uniprot/" + id;
 		model.read(uri);
 		if (log.isTraceEnabled())
 			log.trace(String.format("computing minimal model from\n%s", RdfUtils.logModel(model)));

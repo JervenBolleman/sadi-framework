@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!DOCTYPE rdf:RDF [
+  <!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <!ENTITY owl "http://www.w3.org/2002/07/owl#">
+  <!ENTITY sio "http://semanticscience.org/resource/">
+  <!ENTITY lsrn "http://purl.oclc.org/SADI/LSRN/">
+]>
+<rdf:RDF
+    xmlns:rdf="&rdf;"
+    xmlns:owl="&owl;"
+    xmlns:sio="&sio;"
+    xmlns:lsrn="&lsrn;">
+
+  <!-- stand-in for what http://purl.oclc.org/SADI/LSRN/UniProt_Record used
+       to resolve to; used by MinimalModelDecomposerIT, which no longer
+       depends on lsrn.org/purl.oclc.org being reachable -->
+
+  <owl:Class rdf:about="&lsrn;UniProt_Record">
+    <owl:equivalentClass>
+      <owl:Restriction>
+        <owl:onProperty rdf:resource="&sio;SIO_000008"/> <!-- has_attribute -->
+        <owl:someValuesFrom rdf:resource="&lsrn;UniProt_Identifier"/>
+      </owl:Restriction>
+    </owl:equivalentClass>
+  </owl:Class>
+
+</rdf:RDF>
